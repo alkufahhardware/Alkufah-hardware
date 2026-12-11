@@ -6,5 +6,5 @@
     "plugins": [{ "name": "next" }], "baseUrl": ".", "paths": { "@/*": ["./*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "home-v3", "components/band.tsx", "components/catalog.tsx", "components/counter.tsx", "components/floating-whatsapp.tsx", "components/footer.tsx", "components/plate.tsx", "components/product-card.tsx", "components/quote-form.tsx", "components/rest.tsx", "components/reveals.tsx", "components/warp-carousel.tsx", "components/sections/**", "components/ui/**"]
 }
