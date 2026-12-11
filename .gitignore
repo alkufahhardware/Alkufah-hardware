@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+*.zip
+*.docx
+Claude outputs/
+Insize_Product_Images*/
+home-v3/
+alkufah-home-preview.jpg
