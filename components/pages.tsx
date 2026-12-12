@@ -294,6 +294,8 @@ function ContactBlock() {
             <li><a href={tel(company.mobile)} className="font-semibold hover:text-accent">{company.mobile}</a> <span className="text-muted">mobile</span></li>
             <li><a href={tel(company.phone)} className="font-semibold hover:text-accent">{company.phone}</a> <span className="text-muted">shop</span></li>
             <li><a href={`mailto:${company.email}`} className="font-semibold hover:text-accent">{company.email}</a></li>
+            <li><a href={tel(company.tel2)} className="font-semibold hover:text-accent">{company.tel2}</a> <span className="text-muted">shop</span></li>
+            <li><a href={`mailto:${company.email2}`} className="font-semibold hover:text-accent">{company.email2}</a></li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <a href={waLink("Hello Al Kufah Hardware, ")} target="_blank" rel="noopener noreferrer" className="pill pill-lg pill-dark">WhatsApp<span className="pill-dot"><Icon name="chat" size={15} /></span></a>

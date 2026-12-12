@@ -8,9 +8,8 @@ export const company = {
   phone: "+971 6 539 6952",
   tel2: "+971 6 539 7866",
   fax: "+971 6 539 8110",
-  email: "sales@alkufahhardware.com",
-  email2: "alkufah@emirates.net.ae",
-  email3: "alkufah@gmail.com",
+  email: "Alkufah@emirates.net.ae",
+  email2: "alkufah@gmail.com",
   whatsapp: "971552373623",
   map: "https://www.google.com/maps?cid=9844171817193774699",
 };

@@ -387,7 +387,9 @@ export function Footer() {
             <ul className="mt-3 space-y-2 text-[14.5px] text-white/80 tabular-nums">
               <li><a href={tel(company.mobile)} className="hover:text-white">{company.mobile}</a></li>
               <li><a href={tel(company.phone)} className="hover:text-white">{company.phone}</a></li>
+              <li><a href={tel(company.tel2)} className="hover:text-white">{company.tel2}</a></li>
               <li className="break-all"><a href={`mailto:${company.email}`} className="hover:text-white">{company.email}</a></li>
+              <li className="break-all"><a href={`mailto:${company.email2}`} className="hover:text-white">{company.email2}</a></li>
               <li>Fax {company.fax}</li>
             </ul>
           </div>
