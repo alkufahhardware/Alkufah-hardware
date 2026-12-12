@@ -386,6 +386,7 @@ export function Footer() {
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/50">Contact</p>
             <ul className="mt-3 space-y-2 text-[14.5px] text-white/80 tabular-nums">
               <li><a href={tel(company.mobile)} className="hover:text-white">{company.mobile}</a></li>
+              <li><a href={tel(company.mobile2)} className="hover:text-white">{company.mobile2}</a></li>
               <li><a href={tel(company.phone)} className="hover:text-white">{company.phone}</a></li>
               <li><a href={tel(company.tel2)} className="hover:text-white">{company.tel2}</a></li>
               <li className="break-all"><a href={`mailto:${company.email}`} className="hover:text-white">{company.email}</a></li>

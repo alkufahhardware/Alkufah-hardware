@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { company, tel, type Product } from "@/lib/data";
 import { Icon } from "./Icons";
 import { useStore, waLink, mailLink } from "./store";
@@ -13,19 +13,79 @@ export function SizeProvider({ children }: { children: ReactNode }) {
   return <SizeContext.Provider value={{ size, setSize, needSize, setNeedSize }}>{children}</SizeContext.Provider>;
 }
 
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
 export function Gallery({ src, extra = [], name }: { src?: string; extra?: string[]; name: string }) {
   const all = [src, ...extra].filter(Boolean) as string[];
   const [i, setI] = useState(0);
+  const [z, setZ] = useState(1);
+  const [off, setOff] = useState({ x: 0, y: 0 });
+  const box = useRef<HTMLDivElement>(null);
+  const ptrs = useRef(new Map<number, { x: number; y: number }>());
+  const start = useRef<{ x: number; y: number; ox: number; oy: number; d: number; z: number } | null>(null);
+  const n = all.length;
   const cur = all[i] ?? src;
+
+  const limit = (zz: number) => {
+    const r = box.current?.getBoundingClientRect();
+    return { mx: ((r?.width ?? 0) * (zz - 1)) / 2, my: ((r?.height ?? 0) * (zz - 1)) / 2 };
+  };
+  const apply = (zz: number, o = off) => {
+    const nz = clamp(zz, 1, 4);
+    const { mx, my } = limit(nz);
+    setZ(nz);
+    setOff(nz === 1 ? { x: 0, y: 0 } : { x: clamp(o.x, -mx, mx), y: clamp(o.y, -my, my) });
+  };
+  const show = (k: number) => { setI((k + n) % n); setZ(1); setOff({ x: 0, y: 0 }); };
+
+  const dist = () => { const v = [...ptrs.current.values()]; return v.length > 1 ? Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y) : 0; };
+  const down = (e: React.PointerEvent) => {
+    ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    start.current = { x: e.clientX, y: e.clientY, ox: off.x, oy: off.y, d: dist(), z };
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+  };
+  const move = (e: React.PointerEvent) => {
+    if (!ptrs.current.has(e.pointerId) || !start.current) return;
+    ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.current.size > 1 && start.current.d) { apply(start.current.z * (dist() / start.current.d)); return; }
+    if (z > 1) apply(z, { x: start.current.ox + (e.clientX - start.current.x), y: start.current.oy + (e.clientY - start.current.y) });
+  };
+  const up = (e: React.PointerEvent) => {
+    const s0 = start.current;
+    ptrs.current.delete(e.pointerId);
+    if (ptrs.current.size === 0) start.current = null;
+    if (!s0 || ptrs.current.size > 0) return;
+    const dx = e.clientX - s0.x, dy = e.clientY - s0.y;
+    if (z === 1 && n > 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) show(i + (dx < 0 ? 1 : -1));
+  };
+  const nav = "absolute top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-xl text-ink shadow ring-1 ring-line transition hover:bg-white sm:grid";
+  const ctl = "grid size-9 place-items-center rounded-full bg-white/95 text-lg font-semibold leading-none text-ink shadow ring-1 ring-line transition hover:bg-white disabled:opacity-40";
+  const stop = { onPointerDown: (e: React.PointerEvent) => e.stopPropagation(), onPointerUp: (e: React.PointerEvent) => e.stopPropagation() };
   return (
     <div className="flex flex-col gap-3">
-      <div className="grid aspect-square place-items-center overflow-hidden rounded-2xl bg-white p-[clamp(10px,2vw,24px)] ring-1 ring-line-soft">
-        {cur ? <img key={cur} src={cur} alt={name} fetchPriority="high" className="anim-msg size-full object-contain mix-blend-multiply" /> : <Icon name="box" size={48} className="text-muted" />}
+      <div ref={box} className="relative grid aspect-square place-items-center overflow-hidden rounded-2xl bg-white p-[clamp(10px,2vw,24px)] ring-1 ring-line-soft select-none" style={{ touchAction: z > 1 ? "none" : "pan-y", cursor: z > 1 ? "grab" : "default" }}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onDoubleClick={() => apply(z > 1 ? 1 : 2.5)}
+        onWheel={(e) => { if (e.ctrlKey || z > 1) { e.preventDefault(); apply(z - e.deltaY * 0.004); } }}>
+        {cur ? <img key={cur} src={cur} alt={name} draggable={false} fetchPriority="high" className="size-full object-contain mix-blend-multiply" style={{ transform: `translate(${off.x}px, ${off.y}px) scale(${z})`, transition: start.current ? "none" : "transform .2s ease" }} /> : <Icon name="box" size={48} className="text-muted" />}
+        {n > 1 && z === 1 && (
+          <>
+            <button type="button" aria-label="Previous image" className={`${nav} left-3`} {...stop} onClick={() => show(i - 1)}>‹</button>
+            <button type="button" aria-label="Next image" className={`${nav} right-3`} {...stop} onClick={() => show(i + 1)}>›</button>
+            <span className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 sm:hidden">{all.map((u, k) => <span key={u} className={`size-1.5 rounded-full ${k === i ? "bg-ink" : "bg-ink/25"}`} />)}</span>
+          </>
+        )}
+        {cur && (
+          <div className="absolute bottom-3 right-3 flex gap-1.5" {...stop}>
+            {z > 1 && <button type="button" aria-label="Reset zoom" className={`${ctl} w-auto px-3 text-xs`} onClick={() => apply(1)}>Reset</button>}
+            <button type="button" aria-label="Zoom out" className={ctl} disabled={z <= 1} onClick={() => apply(z - 0.75)}>−</button>
+            <button type="button" aria-label="Zoom in" className={ctl} disabled={z >= 4} onClick={() => apply(z + 0.75)}>+</button>
+          </div>
+        )}
       </div>
-      {all.length > 1 && (
-        <div className="flex gap-2.5">
+      {n > 1 && (
+        <div className="flex gap-2.5 overflow-x-auto">
           {all.map((u, k) => (
-            <button key={u} type="button" aria-label={`Show image ${k + 1}`} aria-pressed={k === i} onClick={() => setI(k)} className={`grid size-[72px] place-items-center overflow-hidden rounded-xl bg-white p-1 ring-1 transition sm:size-20 ${k === i ? "ring-2 ring-ink" : "ring-line hover:ring-ink"}`}>
+            <button key={u} type="button" aria-label={`Show image ${k + 1}`} aria-pressed={k === i} onClick={() => show(k)} className={`grid size-[72px] shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-1 ring-1 transition sm:size-20 ${k === i ? "ring-2 ring-ink" : "ring-line hover:ring-ink"}`}>
               <img src={u} alt="" className="size-full object-contain" />
             </button>
           ))}

@@ -62,7 +62,7 @@ const caliperBrief = [
 
 export const products: Product[] = [
   {
-    id: "1108", code: "1108", name: "Digital vernier caliper", cat: "digital-calipers", img: img("1108"), imgs: [img("1108-2"), img("1108-3")],
+    id: "1108", code: "1108", name: "Digital vernier caliper", cat: "digital-calipers", img: img("1108"), imgs: [img("1108-3"), img("1108-2")],
     short: "The everyday digital caliper for toolroom, inspection and maintenance.",
     sizes: ["1108-150 (0 to 150 mm / 6 in)", "1108-200 (0 to 200 mm / 8 in)", "1108-300 (0 to 300 mm / 12 in)"],
     features: ["Meets DIN 862", ...caliperBrief, "Reads to 0.001 in / 0.02 mm"],
@@ -78,7 +78,7 @@ export const products: Product[] = [
     tags: ["outside", "inside", "depth", "step", "diameter"],
   },
   {
-    id: "1312", code: "1312", name: "Dial caliper", cat: "dial-calipers", img: img("1312"), imgs: [img("1312-2"), img("1312-3"), img("1312-4")],
+    id: "1312", code: "1312", name: "Dial caliper", cat: "dial-calipers", img: img("1312"), imgs: [img("1312-4"), img("1312-3")],
     short: "Shockproof dial indicator for quick, glanceable readings.",
     sizes: ["1312-150A (6 in)", "1312-200A (8 in)", "1312-300A (12 in)"],
     features: ["Shockproof dial indicator", "Made of stainless steel", "Dial graduation 0.02 mm"],
@@ -110,7 +110,7 @@ export const products: Product[] = [
     tags: ["outside", "diameter", "thickness"],
   },
   {
-    id: "3222", code: "3222", name: "Tubular inside micrometer", cat: "inside-micrometers", img: img("3222"), imgs: [img("3222-2"), img("3222-3")],
+    id: "3222", code: "3222", name: "Tubular inside micrometer", cat: "inside-micrometers", img: img("3222"), imgs: [img("3222-3"), img("3222-2")],
     short: "Measures the internal diameter of bores and cylinders beyond the range of a standard inside micrometer.",
     sizes: ["50 to 150 mm", "50 to 300 mm", "50 to 500 mm", "50 to 1000 mm", "50 to 1500 mm"],
     features: ["13 mm head travel, extended in stages by the rods", "Extension rods 13, 25 and 50 mm", "0.01 mm graduation", "Carbide measuring faces", "Supplied with setting standards"],
@@ -125,7 +125,7 @@ export const products: Product[] = [
     tags: ["runout", "flatness", "alignment", "comparison"],
   },
   {
-    id: "2380", code: "2380-08", name: "Dial test indicator", cat: "indicators", img: img("2380"), imgs: [img("2380-2"), img("2380-3")],
+    id: "2380", code: "2380-08", name: "Dial test indicator", cat: "indicators", img: img("2380"), imgs: [img("2380-4"), img("2380-3")],
     short: "Lever-type test indicator for runout, alignment and setup work.",
     features: ["Jeweled bearing", "Carbide contact point", "Anti-magnetic body", "Supplied with two clamps"],
     specs: [["Graduation", "0.01 mm"], ["Standard", "DIN 2270"]],
@@ -184,14 +184,14 @@ export const products: Product[] = [
     tags: ["runout", "setup", "alignment", "flatness"],
   },
   {
-    id: "2274", code: "2274", name: "Combination square set", cat: "squares-protractors", img: img("2274"), imgs: [img("2274-2"), img("2274-3")],
+    id: "2274", code: "2274", name: "Combination square set", cat: "squares-protractors", img: img("2274"), imgs: [img("2274-3"), img("2274-2")],
     short: "Square head, centre head and protractor head on one 300 mm blade.",
     features: ["Square head checks 90 and 45 degrees", "Cast iron centre head finds the centre of round stock", "0 to 180 degree protractor head", "Blade graduated 0.5 mm / 1/32 in and 1 mm / 1/64 in"],
     specs: [["Blade", "300 mm / 12 in"]],
     tags: ["square", "angle", "centre", "marking"],
   },
   {
-    id: "4790", code: "4790", name: "Beveled edge square", cat: "squares-protractors", img: img("4790"), imgs: [img("4790-2"), img("4790-3")],
+    id: "4790", code: "4790", name: "Beveled edge square", cat: "squares-protractors", img: img("4790"), imgs: [img("4790-3"), img("4790-2")],
     short: "Precision stainless steel toolmaker's square for 90 degree checks.",
     sizes: ["100 mm", "150 mm"],
     features: ["Precision grade accuracy", "Beveled edge for fine line contact", "Stainless steel, stable over time", "Suitable as a master reference square"],
@@ -207,7 +207,7 @@ export const products: Product[] = [
     tags: ["angle"],
   },
   {
-    id: "4799", code: "4799", name: "Bevel protractor", cat: "squares-protractors", img: img("4799"), imgs: [img("4799-2"), img("4799-3")],
+    id: "4799", code: "4799", name: "Bevel protractor", cat: "squares-protractors", img: img("4799"), imgs: [img("4799-2")],
     short: "Mechanical vernier bevel protractor. No battery needed.",
     features: ["Vernier dial scale reads finer than whole degrees", "Sliding blade doubles as a ruler", "Clamping screw locks the angle", "Several blade lengths available, ask for yours"],
     specs: [["Type", "Bevel protractor (vernier)"]],
@@ -250,7 +250,7 @@ export const products: Product[] = [
     tags: ["weld", "undercut", "reinforcement", "angle"],
   },
   {
-    id: "4832", code: "4832", name: "Fillet welding gauge", cat: "gauges", img: img("4832"), imgs: [img("4832-2"), img("4832-3")],
+    id: "4832", code: "4832", name: "Fillet welding gauge", cat: "gauges", img: img("4832"), imgs: [img("4832-3"), img("4832-2")],
     short: "Quick check of convex and concave fillet weld leg size and throat.",
     features: ["Throat sizes 4 to 12 mm, leg lengths 4 to 18 mm", "Checks convex and concave profiles", "Hardened steel, compact flat design"],
     specs: [["Throat", "4 to 12 mm"], ["Leg", "4 to 18 mm"]],
