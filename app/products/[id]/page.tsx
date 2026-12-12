@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: Params) {
 
         <section className="pb-16 pt-6">
           <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
-            <Gallery src={p.img} name={`Insize ${p.code} ${p.name}`} />
+            <Gallery src={p.img} extra={p.imgs} name={`Insize ${p.code} ${p.name}`} />
             <SizeProvider>
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-3">

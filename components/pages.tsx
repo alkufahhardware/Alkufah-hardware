@@ -1,7 +1,7 @@
 "use client";
 import { SendButton } from "./send-button";
 import { useMemo, useState } from "react";
-import { byId, company, products, tel } from "@/lib/data";
+import { byId, company, products, tel, waTo } from "@/lib/data";
 import { Icon } from "./Icons";
 import { ProductCard } from "./ProductCard";
 import { Faq } from "./sections";
@@ -387,7 +387,8 @@ export function CartPage() {
               <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={4} className={field} />
             </label>
             <div className="mt-5 grid gap-2.5">
-              <SendButton className="fw-full" solid kind="wa" label="Checkout on WhatsApp" doneLabel="Cart sent on WhatsApp" disabled={!ready} onSend={() => { window.open(waLink(text), "_blank", "noopener"); }} />
+              <SendButton className="fw-full" solid kind="wa" label={`WhatsApp ${company.mobile}`} doneLabel="Cart sent on WhatsApp" disabled={!ready} onSend={() => { window.open(waTo(company.mobile, text), "_blank", "noopener"); }} />
+              <SendButton className="fw-full" solid kind="wa" label={`WhatsApp ${company.mobile2}`} doneLabel="Cart sent on WhatsApp" disabled={!ready} onSend={() => { window.open(waTo(company.mobile2, text), "_blank", "noopener"); }} />
               <a aria-disabled={!ready} href={ready ? mailLink(text) : undefined} className={`pill pill-lg justify-center ${ready ? "pill-dark" : "pointer-events-none bg-chip text-muted"}`}>Checkout by email</a>
             </div>
             <p className="mt-4 text-[13px] text-muted">Your cart is saved on this device until you clear it.</p>

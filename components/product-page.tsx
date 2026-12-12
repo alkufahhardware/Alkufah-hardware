@@ -13,12 +13,24 @@ export function SizeProvider({ children }: { children: ReactNode }) {
   return <SizeContext.Provider value={{ size, setSize, needSize, setNeedSize }}>{children}</SizeContext.Provider>;
 }
 
-export function Gallery({ src, name }: { src?: string; name: string }) {
+export function Gallery({ src, extra = [], name }: { src?: string; extra?: string[]; name: string }) {
+  const all = [src, ...extra].filter(Boolean) as string[];
+  const [i, setI] = useState(0);
+  const cur = all[i] ?? src;
   return (
     <div className="flex flex-col gap-3">
       <div className="grid aspect-square place-items-center overflow-hidden rounded-2xl bg-white p-[clamp(10px,2vw,24px)] ring-1 ring-line-soft">
-        {src ? <img src={src} alt={name} fetchPriority="high" className="anim-msg size-full object-contain mix-blend-multiply" /> : <Icon name="box" size={48} className="text-muted" />}
+        {cur ? <img key={cur} src={cur} alt={name} fetchPriority="high" className="anim-msg size-full object-contain mix-blend-multiply" /> : <Icon name="box" size={48} className="text-muted" />}
       </div>
+      {all.length > 1 && (
+        <div className="flex gap-2.5">
+          {all.map((u, k) => (
+            <button key={u} type="button" aria-label={`Show image ${k + 1}`} aria-pressed={k === i} onClick={() => setI(k)} className={`grid size-[72px] place-items-center overflow-hidden rounded-xl bg-white p-1 ring-1 transition sm:size-20 ${k === i ? "ring-2 ring-ink" : "ring-line hover:ring-ink"}`}>
+              <img src={u} alt="" className="size-full object-contain" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

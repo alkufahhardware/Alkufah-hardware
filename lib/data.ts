@@ -15,6 +15,7 @@ export const company = {
 };
 
 export const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
+export const waTo = (number: string, text: string) => `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 export const wa = (text: string) => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
 
 /* ───────── Categories ───────── */
@@ -47,6 +48,7 @@ export type Product = {
   features?: string[];
   specs?: [string, string][];
   img?: string;
+  imgs?: string[];      // extra gallery images
   tags?: string[];
 };
 
@@ -60,7 +62,7 @@ const caliperBrief = [
 
 export const products: Product[] = [
   {
-    id: "1108", code: "1108", name: "Digital vernier caliper", cat: "digital-calipers", img: img("1108"),
+    id: "1108", code: "1108", name: "Digital vernier caliper", cat: "digital-calipers", img: img("1108"), imgs: [img("1108-2"), img("1108-3")],
     short: "The everyday digital caliper for toolroom, inspection and maintenance.",
     sizes: ["1108-150 (0 to 150 mm / 6 in)", "1108-200 (0 to 200 mm / 8 in)", "1108-300 (0 to 300 mm / 12 in)"],
     features: ["Meets DIN 862", ...caliperBrief, "Reads to 0.001 in / 0.02 mm"],
@@ -68,7 +70,7 @@ export const products: Product[] = [
     tags: ["outside", "inside", "depth", "step", "diameter"],
   },
   {
-    id: "1205", code: "1205", name: "Vernier caliper", cat: "vernier-calipers", img: img("1205"),
+    id: "1205", code: "1205", name: "Vernier caliper", cat: "vernier-calipers", img: img("1205"), imgs: [img("1205-2")],
     short: "Mechanical vernier caliper. Nothing to charge, nothing to replace.",
     sizes: ["1205-1502S (6 in)", "1205-2002S (8 in)", "1205-3002S (12 in)"],
     features: ["Meets DIN 862", ...caliperBrief, "Graduation 0.02 mm / 0.05 mm"],
@@ -76,7 +78,7 @@ export const products: Product[] = [
     tags: ["outside", "inside", "depth", "step", "diameter"],
   },
   {
-    id: "1312", code: "1312", name: "Dial caliper", cat: "dial-calipers", img: img("1312"),
+    id: "1312", code: "1312", name: "Dial caliper", cat: "dial-calipers", img: img("1312"), imgs: [img("1312-2"), img("1312-3"), img("1312-4")],
     short: "Shockproof dial indicator for quick, glanceable readings.",
     sizes: ["1312-150A (6 in)", "1312-200A (8 in)", "1312-300A (12 in)"],
     features: ["Shockproof dial indicator", "Made of stainless steel", "Dial graduation 0.02 mm"],
@@ -84,7 +86,7 @@ export const products: Product[] = [
     tags: ["outside", "inside", "depth", "step", "diameter"],
   },
   {
-    id: "1240", code: "1240", name: "Vernier depth gauge", cat: "depth-thickness", img: img("1240"),
+    id: "1240", code: "1240", name: "Vernier depth gauge", cat: "depth-thickness", img: img("1240"), imgs: [img("1240-2"), img("1240-3"), img("1240-4")],
     short: "Reads the depth of holes, slots, steps and recesses without a battery.",
     sizes: ["1240-1501 (0 to 150 mm)", "1240-2001 (0 to 200 mm)", "1240-3001 (0 to 300 mm)"],
     features: ["Vernier scale gives a direct depth reading", "Wide flat base sits across the feature while the rod drops to the bottom", "Three ranges to suit different part sizes"],
@@ -92,7 +94,7 @@ export const products: Product[] = [
     tags: ["depth"],
   },
   {
-    id: "3203", code: "3203", name: "Outside micrometer", cat: "outside-micrometers", img: img("3203"),
+    id: "3203", code: "3203", name: "Outside micrometer", cat: "outside-micrometers", img: img("3203"), imgs: [img("3203-2")],
     short: "Mechanical outside micrometer, 0.01 mm graduation, in 25 mm steps from 0 to 800 mm.",
     sizes: ["0 to 25 mm", "25 to 50 mm", "50 to 75 mm", "75 to 100 mm", "100 to 125 mm", "125 to 150 mm", "150 to 175 mm", "175 to 200 mm", "200 to 225 mm", "225 to 250 mm", "250 to 275 mm", "275 to 300 mm", "300 to 400 mm", "400 to 500 mm", "500 to 600 mm", "600 to 700 mm", "700 to 800 mm", "0 to 100 mm", "100 to 200 mm", "0 to 150 mm", "0 to 1 in", "1 to 2 in", "2 to 3 in", "3 to 4 in", "0 to 6 in"],
     features: ["Graduation 0.01 mm", "Carbide measuring faces", "Supplied with setting standards (except 0 to 25 mm and 0 to 1 in)"],
@@ -100,7 +102,7 @@ export const products: Product[] = [
     tags: ["outside", "diameter", "thickness"],
   },
   {
-    id: "3109", code: "3109", name: "Digital outside micrometer", cat: "outside-micrometers", img: img("3109"),
+    id: "3109", code: "3109", name: "Digital outside micrometer", cat: "outside-micrometers", img: img("3109"), imgs: [img("3109-2")],
     short: "Digital readout outside micrometer with ON/OFF and ABS/INC buttons.",
     sizes: ["0 to 25 mm", "25 to 50 mm", "50 to 75 mm", "75 to 100 mm", "100 to 125 mm", "125 to 150 mm"],
     features: ["Digital readout to 0.001 mm / 0.00005 in", "ABS/INC and unit buttons on the frame", "Carbide measuring faces", "Setting standards supplied (except 0 to 25 mm)", "Basic type, no data output"],
@@ -108,7 +110,7 @@ export const products: Product[] = [
     tags: ["outside", "diameter", "thickness"],
   },
   {
-    id: "3222", code: "3222", name: "Tubular inside micrometer", cat: "inside-micrometers", img: img("3222"),
+    id: "3222", code: "3222", name: "Tubular inside micrometer", cat: "inside-micrometers", img: img("3222"), imgs: [img("3222-2"), img("3222-3")],
     short: "Measures the internal diameter of bores and cylinders beyond the range of a standard inside micrometer.",
     sizes: ["50 to 150 mm", "50 to 300 mm", "50 to 500 mm", "50 to 1000 mm", "50 to 1500 mm"],
     features: ["13 mm head travel, extended in stages by the rods", "Extension rods 13, 25 and 50 mm", "0.01 mm graduation", "Carbide measuring faces", "Supplied with setting standards"],
@@ -116,80 +118,80 @@ export const products: Product[] = [
     tags: ["inside", "bore", "diameter"],
   },
   {
-    id: "2301", code: "2301-10", name: "Dial indicator", cat: "indicators", img: img("2301"),
+    id: "2301", code: "2301-10", name: "Dial indicator", cat: "indicators", img: img("2301"), imgs: [img("2301-2")],
     short: "Basic dial indicator, 10 mm range, jeweled bearing.",
     features: ["Meets DIN 878", "Jeweled bearing", "Supplied with limit hands and bezel clamp", "Flat back (2301-10F) or lug back with spare flat back (2301-10)"],
     specs: [["Range", "10 mm"], ["Graduation", "0.01 mm"], ["Accuracy", "17 micrometre"]],
     tags: ["runout", "flatness", "alignment", "comparison"],
   },
   {
-    id: "2380", code: "2380-08", name: "Dial test indicator", cat: "indicators", img: img("2380"),
+    id: "2380", code: "2380-08", name: "Dial test indicator", cat: "indicators", img: img("2380"), imgs: [img("2380-2"), img("2380-3")],
     short: "Lever-type test indicator for runout, alignment and setup work.",
     features: ["Jeweled bearing", "Carbide contact point", "Anti-magnetic body", "Supplied with two clamps"],
     specs: [["Graduation", "0.01 mm"], ["Standard", "DIN 2270"]],
     tags: ["runout", "alignment", "setup"],
   },
   {
-    id: "2104", code: "2104", name: "Digital dial indicator", cat: "indicators", img: img("2104"),
+    id: "2104", code: "2104", name: "Digital dial indicator", cat: "indicators", img: img("2104"), imgs: [img("2104-2")],
     short: "Digital indicator with data transmission button and signal light.",
     features: ["Digital LCD display", "Transmission button and signal light", "SPC data output", "Switchable measuring direction", "ABS/INC zero-set", "CR2032 battery, auto power-off"],
     specs: [["Resolution", "0.001 mm / 0.00005 in"]],
     tags: ["runout", "flatness", "alignment", "comparison", "data"],
   },
   {
-    id: "2103", code: "2103", name: "Advanced digital dial indicator", cat: "indicators", img: img("2103"),
+    id: "2103", code: "2103", name: "Advanced digital dial indicator", cat: "indicators", img: img("2103"), imgs: [img("2103-2")],
     short: "Rotatable digital and analogue display with go/no-go tolerance indication.",
     features: ["Digital reading plus analogue bar graph", "Display rotates 320 degrees", "Go/no-go tolerance indication", "SPC data output", "Meets ASME B89.1.10M-2001", "CR2032 battery, auto power-off"],
     specs: [["Resolution", "0.001 mm / 0.00005 in"]],
     tags: ["runout", "flatness", "alignment", "comparison", "data"],
   },
   {
-    id: "2871", code: "2871-10", name: "Digital thickness gauge", cat: "depth-thickness", img: img("2871"),
+    id: "2871", code: "2871-10", name: "Digital thickness gauge", cat: "depth-thickness", img: img("2871"), imgs: [img("2871-2"), img("2871-3")],
     short: "Digital thickness gauge, 0 to 10 mm, with data output.",
     features: ["On/off, inch/mm, zero and data preset buttons", "Switchable measuring direction, absolute and incremental", "Preset data kept after restart", "CR2032 battery, automatic power-off", "Data output"],
     specs: [["Range", "0 to 10 mm / 0 to 0.4 in"], ["Resolution", "0.01 mm / 0.0005 in"], ["Accuracy", "0.02 mm"]],
     tags: ["thickness"],
   },
   {
-    id: "2862", code: "2862-101", name: "Dial thickness gauge", cat: "depth-thickness", img: img("2862"),
+    id: "2862", code: "2862-101", name: "Dial thickness gauge", cat: "depth-thickness", img: img("2862"), imgs: [img("2862-2"), img("2862-3")],
     short: "Dial thickness gauge for sheet, film, paper and tube walls.",
     specs: [["Range", "0 to 10 mm"], ["Graduation", "0.05 mm"], ["Accuracy", "0.1 mm"]],
     tags: ["thickness"],
   },
   {
-    id: "1150", code: "1150", name: "Digital height gauge", cat: "height-gauges", img: img("1150"),
+    id: "1150", code: "1150", name: "Digital height gauge", cat: "height-gauges", img: img("1150"), imgs: [img("1150-2")],
     short: "Digital height gauge for layout and inspection on a surface plate.",
     sizes: ["1150-300 (300 mm / 12 in)", "1150-500 (500 mm / 20 in)", "1150-600 (600 mm / 24 in)", "1150-1000 (1000 mm / 40 in)"],
     tags: ["height", "layout"],
   },
   {
-    id: "1250", code: "1250", name: "Vernier height gauge", cat: "height-gauges", img: img("1250"),
+    id: "1250", code: "1250", name: "Vernier height gauge", cat: "height-gauges", img: img("1250"), imgs: [img("1250-2")],
     short: "Mechanical vernier height gauge for marking and measuring height.",
     sizes: ["1250-300 (300 mm / 12 in)", "1250-600 (600 mm / 24 in)"],
     tags: ["height", "layout"],
   },
   {
-    id: "6208", code: "6208-80A", name: "Universal magnetic stand", cat: "magnetic-stands", img: img("6208"),
+    id: "6208", code: "6208-80A", name: "Universal magnetic stand", cat: "magnetic-stands", img: img("6208"), imgs: [img("6208-2")],
     short: "Articulated stand with fine adjustment for digital and dial indicators and test indicators.",
     specs: [["Magnetic force", "80 kgf"], ["Holding stem", "8 mm"], ["Extras", "Fine adjustment and dovetail groove"]],
     tags: ["runout", "setup", "alignment"],
   },
   {
-    id: "6201", code: "6201-60", name: "Magnetic stand", cat: "magnetic-stands", img: img("6201"),
+    id: "6201", code: "6201-60", name: "Magnetic stand", cat: "magnetic-stands", img: img("6201"), imgs: [img("6201-2"), img("6201-3")],
     short: "Bench stand that holds dial indicators and test indicators on any ferrous surface.",
     features: ["60 kgf switchable magnetic base", "Fine adjustment for precise positioning", "3/8 in clamp hole with 8 mm sleeve, lug back or flat back indicators", "Switch off to reposition, on to lock"],
     specs: [["Magnetic force", "60 kgf"], ["Base", "60 x 50 x 55 mm"]],
     tags: ["runout", "setup", "alignment", "flatness"],
   },
   {
-    id: "2274", code: "2274", name: "Combination square set", cat: "squares-protractors", img: img("2274"),
+    id: "2274", code: "2274", name: "Combination square set", cat: "squares-protractors", img: img("2274"), imgs: [img("2274-2"), img("2274-3")],
     short: "Square head, centre head and protractor head on one 300 mm blade.",
     features: ["Square head checks 90 and 45 degrees", "Cast iron centre head finds the centre of round stock", "0 to 180 degree protractor head", "Blade graduated 0.5 mm / 1/32 in and 1 mm / 1/64 in"],
     specs: [["Blade", "300 mm / 12 in"]],
     tags: ["square", "angle", "centre", "marking"],
   },
   {
-    id: "4790", code: "4790", name: "Beveled edge square", cat: "squares-protractors", img: img("4790"),
+    id: "4790", code: "4790", name: "Beveled edge square", cat: "squares-protractors", img: img("4790"), imgs: [img("4790-2"), img("4790-3")],
     short: "Precision stainless steel toolmaker's square for 90 degree checks.",
     sizes: ["100 mm", "150 mm"],
     features: ["Precision grade accuracy", "Beveled edge for fine line contact", "Stainless steel, stable over time", "Suitable as a master reference square"],
@@ -197,7 +199,7 @@ export const products: Product[] = [
     tags: ["square"],
   },
   {
-    id: "2176", code: "2176", name: "Digital protractor", cat: "squares-protractors", img: img("2176"),
+    id: "2176", code: "2176", name: "Digital protractor", cat: "squares-protractors", img: img("2176"), imgs: [img("2176-2")],
     short: "Digital angle readout from 0 to 360 degrees on a graduated blade.",
     sizes: ["200 mm", "300 mm"],
     features: ["0 to 360 degree digital range", "Zero at any position for relative angles", "Clamping screw locks the blade", "Blade doubles as a ruler in mm and inch"],
@@ -205,14 +207,14 @@ export const products: Product[] = [
     tags: ["angle"],
   },
   {
-    id: "4799", code: "4799", name: "Bevel protractor", cat: "squares-protractors", img: img("4799"),
+    id: "4799", code: "4799", name: "Bevel protractor", cat: "squares-protractors", img: img("4799"), imgs: [img("4799-2"), img("4799-3")],
     short: "Mechanical vernier bevel protractor. No battery needed.",
     features: ["Vernier dial scale reads finer than whole degrees", "Sliding blade doubles as a ruler", "Clamping screw locks the angle", "Several blade lengths available, ask for yours"],
     specs: [["Type", "Bevel protractor (vernier)"]],
     tags: ["angle"],
   },
   {
-    id: "2322", code: "2322", name: "Bore gauge", cat: "gauges", img: img("2322"),
+    id: "2322", code: "2322", name: "Bore gauge", cat: "gauges", img: img("2322"), imgs: [img("2322-2"), img("2322-3")],
     short: "Dial bore gauge with interchangeable rods for holes, cylinders and pipes.",
     sizes: ["18 to 35 mm", "35 to 60 mm", "50 to 160 mm", "150 to 250 mm", "250 to 450 mm"],
     features: ["Ceramic and steel measuring faces", "Interchangeable rods cover a wide range of diameters", "Accuracy 0.018 mm, repeatability 0.003 mm", "Self-centring contact points"],
@@ -220,49 +222,49 @@ export const products: Product[] = [
     tags: ["bore", "inside", "diameter"],
   },
   {
-    id: "4206", code: "4206", name: "Telescoping gauge set", cat: "gauges", img: img("4206"),
+    id: "4206", code: "4206", name: "Telescoping gauge set", cat: "gauges", img: img("4206"), imgs: [img("4206-2"), img("4206-3")],
     short: "Transfers a bore or slot width to an outside micrometer. Range 5/16 in to 6 in.",
     features: ["Spring-loaded telescoping arms", "Hardened contact points", "Lock screw holds the measured width", "Works with an outside micrometer for the final reading"],
     specs: [["Range", "5/16 in to 6 in"], ["Material", "Hardened steel"]],
     tags: ["bore", "inside", "slot"],
   },
   {
-    id: "4830", code: "4830", name: "Welding gauge", cat: "gauges", img: img("4830"),
+    id: "4830", code: "4830", name: "Welding gauge", cat: "gauges", img: img("4830"), imgs: [img("4830-2")],
     short: "Checks fillet size, throat thickness and joint preparation angles on the shop floor.",
     features: ["Crown height 0 to 8 mm, fillet throat 0 to 20 mm", "Angle checks at 60, 70, 80 and 90 degrees", "Hardened steel, corrosion resistant finish", "Clearly marked scales"],
     specs: [["Material", "Hardened steel"]],
     tags: ["weld", "fillet", "angle"],
   },
   {
-    id: "4839", code: "4839", name: "Pipe welding gauge", cat: "gauges", img: img("4839"),
+    id: "4839", code: "4839", name: "Pipe welding gauge", cat: "gauges", img: img("4839"), imgs: [img("4839-2")],
     short: "Verifies weld dimensions and joint geometry against fabrication drawings.",
     features: ["Several common weld checks in one tool", "Hardened steel body", "Clearly marked scales"],
     specs: [["Material", "Hardened steel"]],
     tags: ["weld", "pipe"],
   },
   {
-    id: "4835", code: "4835", name: "Bridge cam welding gauge", cat: "gauges", img: img("4835"),
+    id: "4835", code: "4835", name: "Bridge cam welding gauge", cat: "gauges", img: img("4835"), imgs: [img("4835-2")],
     short: "Measures weld reinforcement height, undercut depth and joint preparation angle.",
     features: ["Bridge cam design combines several weld checks", "Measures reinforcement and undercut", "Angle slots for joint preparation", "Hardened steel"],
     specs: [["Material", "Hardened steel"]],
     tags: ["weld", "undercut", "reinforcement", "angle"],
   },
   {
-    id: "4832", code: "4832", name: "Fillet welding gauge", cat: "gauges", img: img("4832"),
+    id: "4832", code: "4832", name: "Fillet welding gauge", cat: "gauges", img: img("4832"), imgs: [img("4832-2"), img("4832-3")],
     short: "Quick check of convex and concave fillet weld leg size and throat.",
     features: ["Throat sizes 4 to 12 mm, leg lengths 4 to 18 mm", "Checks convex and concave profiles", "Hardened steel, compact flat design"],
     specs: [["Throat", "4 to 12 mm"], ["Leg", "4 to 18 mm"]],
     tags: ["weld", "fillet"],
   },
   {
-    id: "4845", code: "4845", name: "Wet film gauge", cat: "gauges", img: img("4845"),
+    id: "4845", code: "4845", name: "Wet film gauge", cat: "gauges", img: img("4845"), imgs: [img("4845-2")],
     short: "Press and read: checks paint and coating thickness right after application.",
     features: ["Stainless steel comb, no batteries", "Range 25 to 3000 micron across the series", "Meets ISO 2808 and ASTM D4414"],
     specs: [["Range", "25 to 3000 micron"], ["Standard", "ISO 2808 / ASTM D4414"]],
     tags: ["coating", "paint", "thickness"],
   },
   {
-    id: "4809", code: "4809", name: "US standard sheet metal gauge", cat: "gauges", img: img("4809"),
+    id: "4809", code: "4809", name: "US standard sheet metal gauge", cat: "gauges", img: img("4809"), imgs: [img("4809-2")],
     short: "36-leaf disc for identifying sheet, plate and wire thickness at a glance.",
     features: ["Covers US Standard gauge 0 to 36", "Hardened, satin chrome finish", "Each slot marked in mm and inch"],
     specs: [["Range", "Gauge 0 to 36"]],
