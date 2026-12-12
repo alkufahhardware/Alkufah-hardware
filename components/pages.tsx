@@ -292,9 +292,10 @@ function ContactBlock() {
           <p className="mt-3 text-[16px] leading-relaxed text-ink-2">{company.street}<br />{company.area}</p>
           <ul className="mt-4 space-y-2 text-[16px] tabular-nums">
             <li><a href={tel(company.mobile)} className="font-semibold hover:text-accent">{company.mobile}</a> <span className="text-muted">mobile</span></li>
-            <li><a href={tel(company.phone)} className="font-semibold hover:text-accent">{company.phone}</a> <span className="text-muted">shop</span></li>
+            <li><a href={tel(company.mobile2)} className="font-semibold hover:text-accent">{company.mobile2}</a> <span className="text-muted">mobile</span></li>
+            <li><a href={tel(company.phone)} className="font-semibold hover:text-accent">{company.phone}</a> <span className="text-muted">telephone</span></li>
             <li><a href={`mailto:${company.email}`} className="font-semibold hover:text-accent">{company.email}</a></li>
-            <li><a href={tel(company.tel2)} className="font-semibold hover:text-accent">{company.tel2}</a> <span className="text-muted">shop</span></li>
+            <li><a href={tel(company.tel2)} className="font-semibold hover:text-accent">{company.tel2}</a> <span className="text-muted">telephone</span></li>
             <li><a href={`mailto:${company.email2}`} className="font-semibold hover:text-accent">{company.email2}</a></li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2.5">

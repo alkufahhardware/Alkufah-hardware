@@ -385,10 +385,10 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/50">Contact</p>
             <ul className="mt-3 space-y-2 text-[14.5px] text-white/80 tabular-nums">
-              <li><a href={tel(company.mobile)} className="hover:text-white">{company.mobile}</a></li>
-              <li><a href={tel(company.mobile2)} className="hover:text-white">{company.mobile2}</a></li>
-              <li><a href={tel(company.phone)} className="hover:text-white">{company.phone}</a></li>
-              <li><a href={tel(company.tel2)} className="hover:text-white">{company.tel2}</a></li>
+              <li><a href={tel(company.mobile)} className="hover:text-white">{company.mobile}</a> <span className="text-white/50">Mobile</span></li>
+              <li><a href={tel(company.mobile2)} className="hover:text-white">{company.mobile2}</a> <span className="text-white/50">Mobile</span></li>
+              <li><a href={tel(company.phone)} className="hover:text-white">{company.phone}</a> <span className="text-white/50">Telephone</span></li>
+              <li><a href={tel(company.tel2)} className="hover:text-white">{company.tel2}</a> <span className="text-white/50">Telephone</span></li>
               <li className="break-all"><a href={`mailto:${company.email}`} className="hover:text-white">{company.email}</a></li>
               <li className="break-all"><a href={`mailto:${company.email2}`} className="hover:text-white">{company.email2}</a></li>
               <li>Fax {company.fax}</li>
