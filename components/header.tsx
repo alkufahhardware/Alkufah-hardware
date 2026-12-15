@@ -2,13 +2,14 @@
 import { SendButton } from "./send-button";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { announcements, categories, company, products, byId, site, tel, comingSoon } from "@/lib/data";
+import { thumb, announcements, brandInfo, brandName, categories, company, products, byId, site, tel, comingSoon } from "@/lib/data";
 import { Icon } from "./Icons";
 import { mailLink, useStore, waLink } from "./store";
 
 const allLinks: { href: string; label: string; menu?: boolean; hidden?: boolean }[] = [
   { href: "/", label: "Home" },
   { href: "/products/", label: "Products", menu: true },
+  { href: "/brands/", label: "Brands" },
   { href: "/about/", label: "About" },
   { href: "/find-your-tool/", label: "Find your tool", hidden: true }, // hidden for now; page still exists
   { href: "/faq/", label: "FAQ" },
@@ -48,7 +49,7 @@ export function Header() {
           <ul className="relative inline-flex gap-0.5 rounded-lg p-1">
             {links.map((l, n) => (
               <li key={l.href} className="group relative shrink-0">
-                <a href={l.href} className={`liquid liquid-soft inline-flex h-9 items-center gap-1 rounded-md px-3.5 text-[14.5px] transition-colors duration-150 ${l.href === (["/find-your-tool","/products","/about","/faq"].map((x) => x + "/").find((x) => path.startsWith(x.slice(0, -1))) ?? "/") ? "bg-white font-semibold text-ink shadow-[0_1px_2px_rgba(21,23,26,.08)]" : "font-medium text-ink-2 hover:bg-white/70 hover:text-ink group-hover:bg-white/70 group-hover:text-ink"}`}>
+                <a href={l.href} className={`liquid liquid-soft inline-flex h-9 items-center gap-1 rounded-md px-3.5 text-[14.5px] transition-colors duration-150 ${l.href === (["/find-your-tool","/products","/brands","/about","/faq"].map((x) => x + "/").find((x) => path.startsWith(x.slice(0, -1))) ?? "/") ? "bg-white font-semibold text-ink shadow-[0_1px_2px_rgba(21,23,26,.08)]" : "font-medium text-ink-2 hover:bg-white/70 hover:text-ink group-hover:bg-white/70 group-hover:text-ink"}`}>
                   {l.label}
                   {l.menu && <Icon name="chev-down" size={14} strokeWidth={2} className="transition group-hover:rotate-180" />}
                 </a>
@@ -86,24 +87,27 @@ function ProductsMenu() {
     <div className="invisible absolute -left-24 top-full z-50 hidden w-[720px] pt-[22px] opacity-0 transition-opacity duration-150 group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:opacity-100 lg:block">
       <div className="grid grid-cols-[2fr_1fr] gap-6 rounded-lg border border-line bg-white p-5 shadow-[0_24px_48px_rgba(21,23,26,.14)]">
         <div>
-          <p className="eyebrow mb-3 text-muted">Insize products</p>
+          <p className="eyebrow mb-3 text-muted">Product categories</p>
           <ul className="grid grid-cols-2 gap-x-2">
             {categories.map((c) => (
               <li key={c.id}>
-                <a href="/products/" className="-mx-2.5 flex min-h-9 items-center rounded-md px-2.5 text-[14px] text-ink-2 transition-colors duration-150 hover:bg-chip hover:text-ink">{c.name}</a>
+                <a href={`/products/?c=${c.id}`} className="-mx-2.5 flex min-h-9 items-center rounded-md px-2.5 text-[14px] text-ink-2 transition-colors duration-150 hover:bg-chip hover:text-ink">{c.name}</a>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="eyebrow mb-3 text-muted">More brands</p>
+          <p className="eyebrow mb-3 text-muted">Brands</p>
           <ul>
-            {[0, 1, 2, 3].map((n) => (
+            {(["insize", "mitutoyo"] as const).map((b) => (
+              <li key={b}><a href={`/brands/${b}/`} className="-mx-2.5 flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-[14px] font-semibold text-ink-2 transition-colors duration-150 hover:bg-chip hover:text-ink"><img src={brandInfo[b].logo} alt="" className="h-4 w-12 object-contain" />{brandInfo[b].name}</a></li>
+            ))}
+            {[0, 1].map((n) => (
               <li key={n} className="flex min-h-9 items-center text-[14px] text-muted">Brand coming soon</li>
             ))}
           </ul>
           <a href="/products/" className="nudge-host mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-accent">
-            All Insize products
+            All products
             <Icon name="arrow" size={15} strokeWidth={2.2} className="nudge" />
           </a>
         </div>
@@ -169,10 +173,10 @@ function SearchBox() {
               {results.slice(0, 8).map((p) => (
                 <li key={p.id}>
                   <button type="button" onClick={() => pick(p.id)} className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-chip">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1">{p.img && <img src={p.img} alt="" className="size-full object-contain mix-blend-multiply" />}</span>
+                    <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1">{p.img && <img src={thumb(p)} alt="" className="size-full object-contain mix-blend-multiply" />}</span>
                     <span className="min-w-0">
                       <span className="block truncate text-[14.5px] font-semibold">{p.name}</span>
-                      <span className="block text-[12.5px] text-muted">Insize {p.code}</span>
+                      <span className="block text-[12.5px] text-muted">{brandName(p)} {p.code}</span>
                     </span>
                   </button>
                 </li>
@@ -232,10 +236,10 @@ export function Cart() {
               const p = byId(l.id);
               return (
                 <li key={l.key} className="flex gap-3 rounded-xl bg-white p-3 ring-1 ring-line-soft">
-                  <span className="grid size-20 shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1.5">{p.img && <img src={p.img} alt="" className="size-full object-contain mix-blend-multiply" />}</span>
+                  <span className="grid size-20 shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1.5">{p.img && <img src={thumb(p)} alt="" className="size-full object-contain mix-blend-multiply" />}</span>
                   <div className="min-w-0 flex-1">
                     <button type="button" onClick={() => { setPanel(null); open(p.id); }} className="text-left font-semibold leading-snug hover:text-accent">{p.name}</button>
-                    <p className="text-[13px] text-muted">Insize {p.code}{l.size ? `, ${l.size}` : ""}</p>
+                    <p className="text-[13px] text-muted">{brandName(p)} {p.code}{l.size ? `, ${l.size}` : ""}</p>
                     <div className="mt-2 flex items-center gap-1.5">
                       <button type="button" onClick={() => setQty(l.key, l.qty - 1)} className="grid size-9 place-items-center rounded-md bg-chip hover:bg-line" aria-label="Fewer"><Icon name="minus" size={14} /></button>
                       <input aria-label="Quantity" inputMode="numeric" value={l.qty} onChange={(e) => setQty(l.key, parseInt(e.target.value.replace(/\D/g, ""), 10))} className="h-9 w-12 rounded-md bg-chip text-center tabular-nums" />

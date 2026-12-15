@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
-import { company, tel, type Product } from "@/lib/data";
+import { brandName, company, tel, type Product } from "@/lib/data";
 import { Icon } from "./Icons";
 import { useStore, waLink, mailLink } from "./store";
 
@@ -63,10 +63,10 @@ export function Gallery({ src, extra = [], name }: { src?: string; extra?: strin
   const stop = { onPointerDown: (e: React.PointerEvent) => e.stopPropagation(), onPointerUp: (e: React.PointerEvent) => e.stopPropagation() };
   return (
     <div className="flex flex-col gap-3">
-      <div ref={box} className="relative grid aspect-square place-items-center overflow-hidden rounded-2xl bg-white p-[clamp(10px,2vw,24px)] ring-1 ring-line-soft select-none" style={{ touchAction: z > 1 ? "none" : "pan-y", cursor: z > 1 ? "grab" : "default" }}
+      <div ref={box} className="relative aspect-square overflow-hidden rounded-2xl bg-white ring-1 ring-line-soft select-none" style={{ touchAction: z > 1 ? "none" : "pan-y", cursor: z > 1 ? "grab" : "default" }}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onDoubleClick={() => apply(z > 1 ? 1 : 2.5)}
         onWheel={(e) => { if (e.ctrlKey || z > 1) { e.preventDefault(); apply(z - e.deltaY * 0.004); } }}>
-        {cur ? <img key={cur} src={cur} alt={name} draggable={false} fetchPriority="high" className="size-full object-contain mix-blend-multiply" style={{ transform: `translate(${off.x}px, ${off.y}px) scale(${z})`, transition: start.current ? "none" : "transform .2s ease" }} /> : <Icon name="box" size={48} className="text-muted" />}
+        {cur ? <img key={cur} src={cur} alt={name} draggable={false} fetchPriority="high" className="absolute inset-0 size-full object-contain p-[clamp(14px,3vw,36px)] mix-blend-multiply" style={{ transform: `translate(${off.x}px, ${off.y}px) scale(${z})`, transition: start.current ? "none" : "transform .2s ease" }} /> : <Icon name="box" size={48} className="text-muted" />}
         {n > 1 && z === 1 && (
           <>
             <button type="button" aria-label="Previous image" className={`${nav} left-3`} {...stop} onClick={() => show(i - 1)}>‹</button>
@@ -85,8 +85,8 @@ export function Gallery({ src, extra = [], name }: { src?: string; extra?: strin
       {n > 1 && (
         <div className="flex gap-2.5 overflow-x-auto">
           {all.map((u, k) => (
-            <button key={u} type="button" aria-label={`Show image ${k + 1}`} aria-pressed={k === i} onClick={() => show(k)} className={`grid size-[72px] shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-1 ring-1 transition sm:size-20 ${k === i ? "ring-2 ring-ink" : "ring-line hover:ring-ink"}`}>
-              <img src={u} alt="" className="size-full object-contain" />
+            <button key={u} type="button" aria-label={`Show image ${k + 1}`} aria-pressed={k === i} onClick={() => show(k)} className={`relative size-[72px] shrink-0 overflow-hidden rounded-xl bg-white ring-1 transition sm:size-20 ${k === i ? "ring-2 ring-ink" : "ring-line hover:ring-ink"}`}>
+              <img src={u} alt="" className="absolute inset-0 size-full object-contain p-1.5" />
             </button>
           ))}
         </div>
@@ -117,7 +117,7 @@ export function QuoteBox({ p }: { p: Product }) {
   const { size, setNeedSize } = useContext(SizeContext);
   const { add, setPanel } = useStore();
   const sizes = p.sizes ?? [];
-  const title = `Insize ${p.code} ${p.name}${size ? ` (${size})` : ""}`;
+  const title = `${brandName(p)} ${p.code} ${p.name}${size ? ` (${size})` : ""}`;
   const msg = `Hello Al Kufah Hardware, I am interested in ${title}. Please share price and availability.\nhttps://alkufahhardware.com/products/${p.id}/`;
   const setSafe = (n: number) => setQty(Math.max(1, Math.min(9999, Math.round(n) || 1)));
   const need = () => { setNeedSize(true); document.getElementById("size-chooser")?.scrollIntoView({ behavior: "smooth", block: "center" }); };

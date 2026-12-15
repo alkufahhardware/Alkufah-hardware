@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { byId, company, wa } from "@/lib/data";
+import { brandName, byId, company, wa } from "@/lib/data";
 
 export type Line = { key: string; id: string; size: string; qty: number };
 
@@ -62,7 +62,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     (name: string, note: string) => {
       const rows = lines.map((l, n) => {
         const p = byId(l.id);
-        return `${n + 1}. Insize ${p.code} ${p.name}${l.size ? ` (${l.size})` : ""} x ${l.qty}`;
+        return `${n + 1}. ${brandName(p)} ${p.code} ${p.name}${l.size ? ` (${l.size})` : ""} x ${l.qty}`;
       });
       return ["Quotation request for Al Kufah Hardware", ...rows, note && `Note: ${note}`, name && `From: ${name}`].filter(Boolean).join("\n");
     },

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { byId, company, faqs, products, tel } from "@/lib/data";
+import { thumb, brandName, byId, company, faqs, products, tel } from "@/lib/data";
 import { rank, tasks } from "@/lib/finder";
 import { Icon } from "./Icons";
 import { waLink } from "./store";
@@ -20,12 +20,12 @@ const KEYS: Record<string, string[]> = {
 };
 
 const INTENTS: { re: RegExp; reply: () => Msg }[] = [
-  { re: /\b(hi|hello|hey|salam|assalam)\b/, reply: () => ({ from: "bot", text: "Hello! I can help you pick an Insize tool, check delivery, or connect you with our team. What do you need?" }) },
+  { re: /\b(hi|hello|hey|salam|assalam)\b/, reply: () => ({ from: "bot", text: "Hello! I can help you pick a measuring tool, check delivery, or connect you with our team. What do you need?" }) },
   { re: /deliver|shipping|ship\b/, reply: () => ({ from: "bot", text: faqs.find((f) => /deliver/i.test(f.q))?.a ?? "We deliver across the UAE. Orders above AED 500 are delivered free." }) },
   { re: /price|cost|quote|how much|rate/, reply: () => ({ from: "bot", text: faqs[0].a, links: [{ label: "Browse products", href: "/products/" }] }) },
   { re: /where|location|address|shop|visit|map|open|timing|hours/, reply: () => ({ from: "bot", text: `${company.street}, ${company.area}. Call ${company.phone} or WhatsApp ${company.mobile} before you come. We do not list opening hours here, so please call to confirm.`, links: [{ label: "Open in Google Maps", href: company.map }] }) },
   { re: /calibrat|certificate|cert\b/, reply: () => ({ from: "bot", text: faqs.find((f) => /calibration/i.test(f.q))?.a ?? "Ask us for your model and we will confirm." }) },
-  { re: /brand|mitsubishi|kyocera|loctite|kprix|kristeel|lyon|magicut|miranda/, reply: () => ({ from: "bot", text: "Insize is live on this site now. More brands are being added soon. Tell us what you need and we will check stock for other brands too.", links: [{ label: "Ask on WhatsApp", href: waLink("Hello Al Kufah Hardware, do you stock: ") }] }) },
+  { re: /brand|mitutoyo|mitsubishi|kyocera|loctite|kprix|kristeel|lyon|magicut|miranda/, reply: () => ({ from: "bot", text: "Insize and Mitutoyo are on this site now. More brands are being added soon. Tell us what you need and we will check stock for other brands too.", links: [{ label: "Ask on WhatsApp", href: waLink("Hello Al Kufah Hardware, do you stock: ") }] }) },
   { re: /phone|call|number|contact|email|mail/, reply: () => ({ from: "bot", text: `Mobile/WhatsApp ${company.mobile}. Shop ${company.phone}. Email ${company.email}.`, links: [{ label: "Call the shop", href: tel(company.phone) }] }) },
   { re: /human|person|agent|expert|staff|someone/, reply: () => ({ from: "bot", text: "Sure. Our team replies the same working day.", links: [{ label: "Chat on WhatsApp", href: waLink("Hello Al Kufah Hardware, I would like to talk to someone about: ") }] }) },
 ];
@@ -112,8 +112,8 @@ export function Assistant() {
                         return (
                           <li key={id}>
                             <a href={`/products/${p.id}/`} className="flex items-center gap-2.5 rounded-xl bg-chip p-1.5 hover:bg-accent-soft">
-                              <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1">{p.img && <img src={p.img} alt="" className="size-full object-contain mix-blend-multiply" />}</span>
-                              <span className="min-w-0"><span className="block truncate text-[13.5px] font-semibold">{p.name}</span><span className="block text-[12px] text-muted">Insize {p.code}</span></span>
+                              <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1">{p.img && <img src={thumb(p)} alt="" className="size-full object-contain mix-blend-multiply" />}</span>
+                              <span className="min-w-0"><span className="block truncate text-[13.5px] font-semibold">{p.name}</span><span className="block text-[12px] text-muted">{brandName(p)} {p.code}</span></span>
                             </a>
                           </li>
                         );

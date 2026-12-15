@@ -1,3 +1,6 @@
+import { mitutoyoProducts } from "./mitutoyo";
+import { insizeExtra } from "./insize-extra";
+
 export const company = {
   name: "Al Kufah Hardware Trdg. L.L.C",
   short: "Al Kufah Hardware",
@@ -38,9 +41,12 @@ export const categories: { id: CategoryId; name: string; line: string }[] = [
 ];
 
 /* ───────── Products ───────── */
+export type BrandId = "insize" | "mitutoyo";
+
 export type Product = {
   id: string;           // also the image file name
-  code: string;         // Insize model number
+  code: string;         // maker model number
+  brand?: BrandId;      // missing means Insize
   name: string;
   cat: CategoryId;
   short: string;
@@ -50,6 +56,28 @@ export type Product = {
   img?: string;
   imgs?: string[];      // extra gallery images
   tags?: string[];
+  about?: string[];                 // longer description, one paragraph each
+  uses?: [string, string][];        // typical applications: [title, text]
+};
+
+/* Card thumbnail: same 4:3 canvas and margin for every product (public/products/card). */
+export const thumb = (p: { img?: string }) => (p.img ? p.img.replace("/products/", "/products/card/") : undefined);
+
+export const brandName = (p: { brand?: BrandId }) => (p.brand === "mitutoyo" ? "Mitutoyo" : "Insize");
+
+/* Brand colours, from each maker's logo. Set on a wrapper so bg-accent / text-accent take the brand colour. */
+export const brandColors: Record<BrandId, { accent: string; soft: string }> = {
+  insize: { accent: "#006848", soft: "#dcefe7" },
+  mitutoyo: { accent: "#d94a00", soft: "#fdeadc" },
+};
+export const brandInfo: Record<BrandId, { name: string; logo: string; origin: string; line: string; text: string }> = {
+  insize: { name: "Insize", logo: "/brands/insize.png", origin: "Authorized Insize dealer in the UAE", line: "Precision measuring tools", text: "Calipers, micrometers, indicators, height and bore gauges, squares, protractors and welding gauges. Genuine Insize stock at our Sharjah shop, with same-day quotes." },
+  mitutoyo: { name: "Mitutoyo", logo: "/brands/mitutoyo.png", origin: "Made in Japan", line: "Japanese precision measuring tools", text: "Absolute Digimatic calipers, micrometers, bore gauges, dial and test indicators, height gauges and magnetic stands. Ask us for price and stock, with same-day quotes." },
+};
+
+export const brandVars = (p: { brand?: BrandId }) => {
+  const c = brandColors[p.brand ?? "insize"];
+  return { "--color-accent": c.accent, "--color-accent-soft": c.soft } as Record<string, string>;
 };
 
 const img = (k: string) => `/products/${k}.jpg`;
@@ -60,7 +88,7 @@ const caliperBrief = [
   "Satin chrome reading surface cuts glare",
 ];
 
-export const products: Product[] = [
+const insizeProducts: Product[] = [
   {
     id: "1108", code: "1108", name: "Digital vernier caliper", cat: "digital-calipers", img: img("1108"), imgs: [img("1108-3"), img("1108-2")],
     short: "The everyday digital caliper for toolroom, inspection and maintenance.",
@@ -272,12 +300,15 @@ export const products: Product[] = [
   },
 ];
 
+export const products: Product[] = [...insizeProducts.map((p) => ({ ...p, ...insizeExtra[p.id] })), ...mitutoyoProducts];
+
 export const byId = (id: string) => products.find((p) => p.id === id)!;
 
 /* ───────── Brands ───────── */
 export type Brand = { id: string; name: string; logo?: string; live?: boolean };
 export const brands: Brand[] = [
   { id: "insize", name: "Insize", logo: "/brands/insize.png", live: true },
+  { id: "mitutoyo", name: "Mitutoyo", logo: "/brands/mitutoyo.png", live: true },
   { id: "mitsubishi", name: "Mitsubishi", logo: "/brands/mitsubhishi.jpg" },
   { id: "kyocera", name: "Kyocera", logo: "/brands/kyocera.jpg" },
   { id: "loctite", name: "Loctite", logo: "/brands/loctite.jpg" },
@@ -387,30 +418,31 @@ export const site = {
 };
 
 export const announcements = [
-  "Insize measuring tools in stock in Sharjah. Same-day quotes.",
+  "Insize and Mitutoyo measuring tools from Sharjah. Same-day quotes.",
   "Free delivery across the UAE on orders over AED 500.",
   "More brands coming soon: Mitsubishi, Kyocera, Loctite and more.",
 ];
 
 export const heroSlides = [
-  { image: "/banners/insize.webp", mobile: "/banners/insize-m.webp", soon: false, label: "Authorized Insize dealer in UAE", title1: "Genuine Insize tools,", title2: "authorized UAE dealer", text: "Calipers, micrometers, indicators, gauges and more. Genuine Insize stock at our Sharjah shop, with same-day quotes.", name: "Insize products", pid: "1108" },
-  { image: "", mobile: "", soon: true, label: "Next brand", title1: "Next brand", title2: "coming soon", text: "We are adding more brands to this website. Ask us on WhatsApp for anything you need today.", name: "new brands", pid: "" },
+  { image: "/banners/insize.webp", mobile: "/banners/insize-m.webp", brand: "insize", soon: false, label: "Authorized Insize dealer in UAE", title1: "Genuine Insize tools,", title2: "authorized UAE dealer", text: "Calipers, micrometers, indicators, gauges and more. Genuine Insize stock at our Sharjah shop, with same-day quotes.", name: "Insize products", pid: "1108" },
+  { image: "/banners/mitutoyo.webp", mobile: "/banners/mitutoyo-m.webp", brand: "mitutoyo", soon: false, label: "Mitutoyo, made in Japan", title1: "Mitutoyo measuring", title2: "tools, now in Sharjah", text: "Digimatic calipers, micrometers, bore gauges, indicators and height gauges. Ask us for price and stock, with same-day quotes.", name: "Mitutoyo products", pid: "mitutoyo-500-196-30" },
+  { image: "", mobile: "", brand: "", soon: true, label: "Next brand", title1: "Next brand", title2: "coming soon", text: "We are adding more brands to this website. Ask us on WhatsApp for anything you need today.", name: "new brands", pid: "" },
 ];
 
 export const features = [
   { title: "Genuine Insize stock", short: "Supplied by Al Kufah, a dealer since 2002.", icon: "shield" as const },
   { title: "Same-day quotes", short: "Send a list before noon, get a price the same day.", icon: "clock" as const },
-  { title: "Free delivery over AED 500", short: "Across the UAE, or collect from our shop.", icon: "truck" as const },
   { title: "Help choosing a tool", short: "Tell us what you measure and we suggest the model.", icon: "help" as const },
 ];
 
-export const featuredIds = ["1108", "3203", "2103", "6201", "2322", "1150", "4832", "2274"];
+export const featuredIds = ["1108", "3203", "2103", "6201", "2322", "1150", "4832", "2274", "mitutoyo-500-196-30", "mitutoyo-103-137", "mitutoyo-511-723", "mitutoyo-570-402"];
 
 export const brandEdit = [
-  { brand: "insize", name: "Insize", note: "Precision measuring tools: calipers, micrometers, gauges and indicators.", ids: [["1108", "Digital calipers 150 to 300 mm"], ["3203", "Outside micrometers 0 to 800 mm"], ["2103", "Digital dial indicator"]] as [string, string][], live: true },
-  { brand: "mitsubishi", name: "Mitsubishi", note: "Carbide inserts and cutting tools. Being added to this site.", ids: [] as [string, string][], live: false },
-  { brand: "kyocera", name: "Kyocera", note: "Turning and milling inserts. Being added to this site.", ids: [] as [string, string][], live: false },
-  { brand: "loctite", name: "Loctite", note: "Industrial adhesives and sealants. Being added to this site.", ids: [] as [string, string][], live: false },
+  { brand: "insize", name: "Insize", tag: "Genuine range", note: "Precision measuring tools: calipers, micrometers, gauges and indicators.", ids: [["1108", "Digital calipers 150 to 300 mm"], ["3203", "Outside micrometers 0 to 800 mm"], ["2103", "Digital dial indicator"]] as [string, string][], live: true },
+  { brand: "mitutoyo", name: "Mitutoyo", tag: "Now on this site", note: "Japanese calipers, micrometers, bore gauges, indicators and height gauges. Ask us for price and stock.", ids: [["mitutoyo-500-196-30", "Absolute Digimatic calipers 150 to 300 mm"], ["mitutoyo-103-137", "Outside micrometers 0 to 100 mm"], ["mitutoyo-511-723", "Bore gauges 10 to 250 mm"]] as [string, string][], live: true },
+  { brand: "mitsubishi", tag: "Coming soon", name: "Mitsubishi", note: "Carbide inserts and cutting tools. Being added to this site.", ids: [] as [string, string][], live: false },
+  { brand: "kyocera", tag: "Coming soon", name: "Kyocera", note: "Turning and milling inserts. Being added to this site.", ids: [] as [string, string][], live: false },
+  { brand: "loctite", tag: "Coming soon", name: "Loctite", note: "Industrial adhesives and sealants. Being added to this site.", ids: [] as [string, string][], live: false },
 ];
 
 export const industryCards = [

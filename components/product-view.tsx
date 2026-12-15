@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { byId, categories, company, products } from "@/lib/data";
+import { brandName, byId, categories, company, products } from "@/lib/data";
 import { useStore, waLink } from "./store";
 
 export function ProductView() {
@@ -17,7 +17,7 @@ function Inner({ id, close, add, openCart }: { id: string; close: () => void; ad
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => { btn.current?.focus(); }, []);
   const cat = categories.find((c) => c.id === p.cat)!;
-  const related = products.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 3);
+  const related = products.filter((x) => x.cat === p.cat && x.id !== p.id && brandName(x) === brandName(p)).slice(0, 3);
   const needSize = !!p.sizes && p.sizes.length > 0;
   const { open } = useStore();
   return (
@@ -26,7 +26,7 @@ function Inner({ id, close, add, openCart }: { id: string; close: () => void; ad
       <div className="mx-auto grid max-w-[1100px] overflow-hidden rounded-xl bg-paper lg:grid-cols-2">
         <div className="bg-[#F3F4F1] p-6 sm:p-10">
           {p.img ? (
-            <img src={p.img} alt={`Insize ${p.code} ${p.name}`} width={900} height={900} className="mx-auto aspect-square w-full max-w-[520px] object-contain mix-blend-multiply" />
+            <img src={p.img} alt={`${brandName(p)} ${p.code} ${p.name}`} width={900} height={900} className="mx-auto aspect-square w-full max-w-[520px] object-contain mix-blend-multiply" />
           ) : (
             <div className="grid aspect-square w-full place-items-center bg-chip p-8 text-center">
               <p>Photo for this model is coming. Ask us on WhatsApp and we will send one.</p>
@@ -35,11 +35,11 @@ function Inner({ id, close, add, openCart }: { id: string; close: () => void; ad
         </div>
         <div className="flex flex-col p-6 sm:p-10">
           <div className="flex items-start justify-between gap-4">
-            <p className="text-[13.5px] text-muted">Insize</p>
+            <p className="text-[13.5px] text-muted">{brandName(p)}</p>
             <button ref={btn} type="button" onClick={close} className="-mr-3 -mt-3 h-11 px-5 font-semibold hover:bg-chip">Close</button>
           </div>
           <h2 className="mt-2 text-[28px] font-bold leading-tight tracking-[-0.02em]">{p.name}</h2>
-          <p className="mt-2 font-semibold">Insize {p.code}</p>
+          <p className="mt-2 font-semibold">{brandName(p)} {p.code}</p>
           <p className="mt-5">{p.short}</p>
 
           {p.features && (
@@ -76,12 +76,12 @@ function Inner({ id, close, add, openCart }: { id: string; close: () => void; ad
             {done && (
               <p>Added. <button type="button" onClick={openCart} className="font-semibold underline decoration-accent decoration-2 underline-offset-4">Open your quote list</button></p>
             )}
-            <p className="text-[13.5px] text-muted">Price and stock are confirmed by us the same working day. <a className="underline underline-offset-4" href={waLink(`Hello Al Kufah Hardware, price for Insize ${p.code} ${p.name}?`)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a> or call {company.mobile}.</p>
+            <p className="text-[13.5px] text-muted">Price and stock are confirmed by us the same working day. <a className="underline underline-offset-4" href={waLink(`Hello Al Kufah Hardware, price for ${brandName(p)} ${p.code} ${p.name}?`)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a> or call {company.mobile}.</p>
           </div>
 
           {related.length > 0 && (
             <div className="mt-8">
-              <p className="font-semibold">More Insize tools</p>
+              <p className="font-semibold">More {brandName(p)} tools</p>
               <ul className="mt-3 grid grid-cols-3 gap-2">
                 {related.map((r) => (
                   <li key={r.id}>

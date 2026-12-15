@@ -66,7 +66,7 @@ export function Hero() {
             {x.mobile && <source media="(max-width: 1023px)" srcSet={x.mobile} />}
           <img
             src={x.image}
-            alt={i === index ? `Insize ${x.name} from Al Kufah Hardware` : ""}
+            alt={i === index ? `${x.name} from Al Kufah Hardware` : ""}
             aria-hidden={i !== index}
             width={1800}
             height={1200}
@@ -136,12 +136,12 @@ function SlideText({ s, ghost = false }: { s: (typeof heroSlides)[number]; ghost
       )}
       <p className={`${anim} max-w-[500px] text-[15px] leading-relaxed text-muted sm:text-[17px]`} style={d(0.16)}>{s.text}</p>
       <div className={`${anim} flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5`} style={d(0.24)}>
-        <a href={waLink(`Hello Al Kufah Hardware, I would like a quote for Insize ${s.name}:`)} target="_blank" rel="noopener noreferrer" tabIndex={ghost ? -1 : undefined} className="pill pill-lg fx justify-between bg-accent text-white hover:brightness-110 max-sm:w-full">
+        <a href={waLink(`Hello Al Kufah Hardware, I would like a quote for ${s.name}:`)} target="_blank" rel="noopener noreferrer" tabIndex={ghost ? -1 : undefined} className="pill pill-lg fx justify-between bg-accent text-white hover:brightness-110 max-sm:w-full">
           <span>Get a quote<span className="sr-only"> for {s.name} on WhatsApp</span></span>
           <span className="pill-dot bg-white text-accent"><Icon name="arrow" size={15} strokeWidth={2.4} /></span>
         </a>
         {s.pid ? (
-          <a href="#products" tabIndex={ghost ? -1 : undefined} className="pill pill-lg justify-center bg-white text-ink ring-1 ring-line transition hover:bg-chip hover:ring-ink/25 max-sm:w-full">
+          <a href={s.brand ? `/brands/${s.brand}/` : "#products"} tabIndex={ghost ? -1 : undefined} className="pill pill-lg justify-center bg-white text-ink ring-1 ring-line transition hover:bg-chip hover:ring-ink/25 max-sm:w-full">
             Explore {s.name}
           </a>
         ) : null}

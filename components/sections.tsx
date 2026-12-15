@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { testimonials, brandEdit, brands, byId, comingSoon, company, faqs, features, featuredIds, guideRows, industryCards, products, site, tel } from "@/lib/data";
+import { useEffect, useState } from "react";
+import { thumb, testimonials, brandEdit, brands, byId, comingSoon, company, faqs, features, featuredIds, guideRows, industryCards, products, site, tel } from "@/lib/data";
 import { Icon } from "./Icons";
 import { ProductCard } from "./ProductCard";
 import { useStore, waLink } from "./store";
@@ -21,9 +21,9 @@ function Head({ eyebrow, title, id, action }: { eyebrow?: string; title: string;
 export function TrustStrip() {
   return (
     <section aria-label="Why buy from Al Kufah" className="border-b border-line-soft bg-white">
-      <ul className="wrap grid grid-cols-2 lg:grid-cols-4">
+      <ul className="wrap grid grid-cols-1 sm:grid-cols-3">
         {features.map((f, i) => (
-          <li key={f.title} className={`flex items-start gap-3 px-1 py-5 sm:px-4 lg:py-6 ${i > 0 ? "lg:border-l lg:border-line-soft" : ""} ${i % 2 === 1 ? "max-lg:border-l max-lg:border-line-soft max-lg:pl-4" : ""} ${i > 1 ? "max-lg:border-t max-lg:border-line-soft" : ""}`}>
+          <li key={f.title} className={`flex items-start gap-3 px-1 py-4 sm:px-4 sm:py-5 lg:py-6 ${i > 0 ? "max-sm:border-t sm:border-l border-line-soft" : ""}`}>
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent"><Icon name={f.icon} size={19} strokeWidth={1.8} /></span>
             <span className="min-w-0">
               <span className="block text-[14.5px] font-semibold leading-tight sm:text-[15.5px]">{f.title}</span>
@@ -47,8 +47,12 @@ export function BrandMarquee() {
       <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <ul className="animate-marquee flex w-max items-center" style={{ ["--duration" as string]: "38s", ["--gap" as string]: "12px", gap: "12px", paddingRight: "12px" }}>
           {row.map((b, i) => (
-            <li key={i} aria-hidden={i >= tiles.length || undefined} className={`grid h-[68px] w-[150px] shrink-0 place-items-center rounded-xl p-3 sm:h-[84px] sm:w-[190px] sm:p-4 ${b ? "bg-white ring-1 ring-line-soft" : "border border-dashed border-line bg-white/50 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[12.5px]"}`}>
-              {b ? <img src={b.logo} alt={i < tiles.length ? b.name : ""} className="max-h-[70%] max-w-[75%] object-contain" /> : "Adding soon"}
+            <li key={i} aria-hidden={i >= tiles.length || undefined} className={`grid h-[68px] w-[150px] shrink-0 place-items-center rounded-xl p-3 sm:h-[84px] sm:w-[190px] sm:p-4 ${b ? "bg-white ring-1 ring-line-soft transition hover:ring-accent" : "border border-dashed border-line bg-white/50 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[12.5px]"}`}>
+              {b ? (
+                <a href={`/brands/${b.id}/`} tabIndex={i >= tiles.length ? -1 : undefined} aria-label={`Shop ${b.name} products`} className="grid size-full place-items-center rounded-lg transition hover:scale-[1.04]">
+                  <img src={b.logo} alt={i < tiles.length ? b.name : ""} className="max-h-[70%] max-w-[75%] object-contain" />
+                </a>
+              ) : "Adding soon"}
             </li>
           ))}
         </ul>
@@ -75,7 +79,7 @@ export function Categories() {
                   <span key={p.id} style={{ ["--i" as string]: i }} className="all-thumb grid size-7 place-items-center rounded-full bg-white p-1 ring-2 ring-accent sm:size-10"><img src={p.img} alt="" className="size-full object-contain" /></span>
                 ))}
               </span>
-              <span className="text-[12px] font-semibold leading-tight sm:text-[16px]">All Insize products<span className="nudge-host mt-1 flex items-center gap-1 text-[11px] text-white/80 sm:text-[13px]">Shop now <Icon name="arrow" size={12} strokeWidth={2.2} className="nudge" /></span></span>
+              <span className="text-[12px] font-semibold leading-tight sm:text-[16px]">All products<span className="nudge-host mt-1 flex items-center gap-1 text-[11px] text-white/80 sm:text-[13px]">Shop now <Icon name="arrow" size={12} strokeWidth={2.2} className="nudge" /></span></span>
             </a>
           </li>
         </ul>
@@ -93,8 +97,8 @@ export function Featured() {
     <section id="products" aria-labelledby="feat-h" className="bg-white py-14 sm:py-20">
       <div className="wrap">
         <Head
-          eyebrow="Insize"
-          title={all ? "All Insize products" : "Featured Insize tools"}
+          eyebrow="Insize and Mitutoyo"
+          title={all ? "All products" : "Featured tools"}
           id="feat-h"
           action={
             <button type="button" onClick={() => setAll((v) => !v)} className="pill pill-outline">
@@ -119,8 +123,24 @@ export function BrandEdit() {
   const b = brandEdit[i];
   const logo = brands.find((x) => x.id === b.brand);
   const { open } = useStore();
+  const [paused, setPaused] = useState(false);
+  const [reduce, setReduce] = useState(false);
+  const DELAY = 5000;
+  useEffect(() => {
+    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduce(m.matches);
+    const on = () => setReduce(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  useEffect(() => {
+    if (paused || reduce || n < 2) return;
+    const t = window.setTimeout(() => { if (!document.hidden) setI((x) => (x + 1) % n); }, DELAY);
+    return () => window.clearTimeout(t);
+  }, [i, paused, reduce, n]);
   return (
-    <section id="brand-edit" aria-labelledby="be-h" className="home-canvas py-14 sm:py-20">
+    <section id="brand-edit" aria-labelledby="be-h" className="home-canvas py-14 sm:py-20" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
+      <style>{`@keyframes be-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes be-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}`}</style>
       <div className="wrap">
         <Head eyebrow="The Brand Edit" title="One brand at a time" id="be-h" action={
           <div className="flex gap-2">
@@ -128,19 +148,19 @@ export function BrandEdit() {
             <button type="button" aria-label="Next brand" onClick={() => setI((i + 1) % n)} className="icon-btn"><Icon name="arrow" size={16} /></button>
           </div>
         } />
-        <article className="grid overflow-hidden rounded-[10px] bg-white shadow-[0_1px_2px_rgba(21,23,26,.05),0_24px_48px_-32px_rgba(21,23,26,.35)] ring-1 ring-line-soft lg:grid-cols-[0.82fr_1fr]" aria-label={`${i + 1} of ${n}: ${b.name}`}>
+        <article key={i} style={{ animation: reduce ? undefined : "be-in .45s ease both" }} className="grid overflow-hidden rounded-[10px] bg-white shadow-[0_1px_2px_rgba(21,23,26,.05),0_24px_48px_-32px_rgba(21,23,26,.35)] ring-1 ring-line-soft lg:grid-cols-[0.82fr_1fr]" aria-label={`${i + 1} of ${n}: ${b.name}`}>
           <div className="footer-gradient-light relative flex min-h-[280px] flex-col justify-between gap-6 sm:min-h-[340px] sm:gap-8 overflow-hidden p-6 sm:p-10">
             <span aria-hidden="true" className="pointer-events-none absolute -bottom-[0.2em] -right-[0.05em] select-none whitespace-nowrap text-[clamp(90px,12vw,170px)] font-extrabold leading-none tracking-[-0.06em] text-accent/[0.12]">{b.name}</span>
             <span className="relative flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-2">
               <span>No. {String(i + 1).padStart(2, "0")} · The Brand Edit</span>
-              <span>{b.live ? "Genuine range" : "Coming soon"}</span>
+              <span>{b.live ? b.tag : "Coming soon"}</span>
             </span>
             <div className="relative">
               {logo && <span className="mb-5 grid h-14 w-40 place-items-center rounded-lg bg-white p-2 ring-1 ring-line-soft"><img src={logo.logo} alt="" className="max-h-full max-w-full object-contain" /></span>}
               <h3 className="text-[clamp(34px,4.4vw,56px)] font-bold leading-none tracking-[-0.04em]">{b.name}</h3>
               <p className="mt-3 max-w-[360px] text-[15.5px] leading-relaxed text-ink-2">{b.note}</p>
               {b.live ? (
-                <a href="/products/" className="pill pill-lg pill-dark mt-6">Shop all {b.name}<span className="pill-dot"><Icon name="arrow" size={15} strokeWidth={2.3} /></span></a>
+                <a href={`/brands/${b.brand}/`} className="pill pill-lg pill-dark mt-6">Shop all {b.name}<span className="pill-dot"><Icon name="arrow" size={15} strokeWidth={2.3} /></span></a>
               ) : (
                 <a href={waLink(`Hello Al Kufah Hardware, please tell me when ${b.name} products are available.`)} target="_blank" rel="noopener noreferrer" className="pill pill-lg pill-outline mt-6">Ask about {b.name}</a>
               )}
@@ -154,7 +174,7 @@ export function BrandEdit() {
                   return (
                     <li key={id}>
                       <button type="button" onClick={() => open(id)} className="nudge-host group grid w-full grid-cols-[96px_1fr_auto] items-center gap-4 rounded-xl p-2 text-left transition hover:bg-chip sm:grid-cols-[132px_1fr_auto]">
-                        <span className="grid aspect-[4/3] place-items-center rounded-lg bg-[#F3F4F1] p-2">{p.img && <img src={p.img} alt="" loading="lazy" className="size-full object-contain mix-blend-multiply" />}</span>
+                        <span className="grid aspect-[4/3] place-items-center rounded-lg bg-[#F3F4F1] p-2">{p.img && <img src={thumb(p)} alt="" loading="lazy" className="size-full object-contain mix-blend-multiply" />}</span>
                         <span>
                           <span className="text-[12px] font-semibold tabular-nums text-accent">{String(k + 1).padStart(2, "0")}</span>
                           <span className="block text-[17px] font-semibold leading-snug">{p.name}</span>
@@ -175,7 +195,7 @@ export function BrandEdit() {
         </article>
         <ol className="mt-5 flex justify-center gap-1.5" aria-label="Brands">
           {brandEdit.map((x, k) => (
-            <li key={x.brand}><button type="button" onClick={() => setI(k)} aria-label={x.name} aria-current={k === i || undefined} className="grid h-6 place-items-center"><span className={`block h-1 rounded-full transition-all ${k === i ? "w-10 bg-accent" : "w-4 bg-ink/20"}`} /></button></li>
+            <li key={x.brand}><button type="button" onClick={() => setI(k)} aria-label={x.name} aria-current={k === i || undefined} className="grid h-6 place-items-center"><span className={`relative block h-1 overflow-hidden rounded-full transition-all ${k === i ? "w-10 bg-ink/15" : "w-4 bg-ink/20"}`}>{k === i && <span key={i} className="absolute inset-0 origin-left rounded-full bg-accent" style={paused || reduce ? undefined : { animation: `be-fill ${DELAY}ms linear both` }} />}</span></button></li>
           ))}
         </ol>
       </div>
@@ -372,7 +392,7 @@ export function Footer() {
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/50">Ranges</p>
             <ul className="mt-3 space-y-2 text-[14.5px] text-white/80">
-              <li><a href="#products" className="hover:text-white">Insize measuring tools</a></li>
+              <li><a href="#products" className="hover:text-white">Insize and Mitutoyo measuring tools</a></li>
               {comingSoon.slice(0, 4).map((c) => <li key={c.name} className="text-white/45">{c.name} (soon)</li>)}
             </ul>
           </div>

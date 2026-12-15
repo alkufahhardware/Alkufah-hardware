@@ -5,9 +5,9 @@ import { company } from "@/lib/data";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://alkufahhardware.com"),
-  title: "Al Kufah Hardware | Insize measuring tools, Industrial Area 2, Sharjah",
+  title: "Al Kufah Hardware | Insize and Mitutoyo measuring tools, Industrial Area 2, Sharjah",
   description:
-    "Insize calipers, micrometers, gauges, indicators and more from Shop 11, Latifa Bldg, Industrial Area 2, Sharjah. Same-day quotes, free delivery over AED 500.",
+    "Insize and Mitutoyo calipers, micrometers, gauges, indicators and more from Shop 11, Latifa Bldg, Industrial Area 2, Sharjah. Same-day quotes, free delivery over AED 500.",
   openGraph: { title: "Al Kufah Hardware, Sharjah", images: ["/logo.png"], type: "website" },
   icons: { icon: "/favicon.png" },
 };

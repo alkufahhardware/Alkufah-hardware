@@ -1,7 +1,8 @@
 "use client";
 import { SendButton } from "./send-button";
-import { useMemo, useState } from "react";
-import { byId, company, products, tel, waTo } from "@/lib/data";
+import { useEffect, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
+import { thumb, brandInfo, brandName, brandVars, byId, categories, company, products, tel, waTo, type BrandId } from "@/lib/data";
 import { Icon } from "./Icons";
 import { ProductCard } from "./ProductCard";
 import { Faq } from "./sections";
@@ -19,38 +20,159 @@ export function PageTop({ title, text, crumb }: { title: string; text: string; c
   );
 }
 
-export function ProductsPage() {
-  const [q, setQ] = useState("");
-  const list = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    if (!t) return products;
-    return products.filter((p) => `${p.name} ${p.code} ${p.short}`.toLowerCase().includes(t));
-  }, [q]);
+const BRANDS: { id: BrandId; name: string }[] = [{ id: "insize", name: "Insize" }, { id: "mitutoyo", name: "Mitutoyo" }];
+type Sort = "featured" | "name" | "code" | "brand";
+
+function Check({ label, count, checked, onChange }: { label: string; count: number; checked: boolean; onChange: () => void }) {
   return (
-    <main>
-      <PageTop crumb="Products" title="Insize products" text="Genuine Insize measuring tools from our Sharjah shop. Add what you need to your quote list and we reply with price and stock the same working day." />
-      <section className="home-canvas pb-16 sm:pb-24">
-        <div className="wrap">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <label className="relative block w-full sm:w-[320px]">
-              <span className="sr-only">Filter products</span>
-              <Icon name="search" size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter Insize products" className="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-[15px] outline-none focus:border-ink" />
-            </label>
-            <div className="flex items-center gap-3 text-[14px] text-muted">
-              <span>{list.length} product{list.length === 1 ? "" : "s"}</span>
-              <a href="/find-your-tool/" className="font-semibold text-accent underline-offset-4 hover:underline">Not sure? Find your tool</a>
+    <label className="flex min-h-9 cursor-pointer items-center gap-3 text-[15px] text-ink-2 hover:text-ink">
+      <input type="checkbox" checked={checked} onChange={onChange} className="size-[18px] shrink-0 cursor-pointer rounded border-line accent-[#14506b]" />
+      <span className="flex-1">{label}</span>
+      <span className="text-[13px] tabular-nums text-muted">{count}</span>
+    </label>
+  );
+}
+
+export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
+  const [q, setQ] = useState("");
+  const [sel, setSel] = useState<BrandId[]>(brand ? [brand] : []);
+  const [cats, setCats] = useState<string[]>([]);
+  const [sort, setSort] = useState<Sort>("featured");
+  const [showAllCats, setShowAllCats] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const b = sp.get("brand");
+    if (!brand && (b === "insize" || b === "mitutoyo")) setSel([b]);
+    const c = sp.get("c");
+    if (c && categories.some((x) => x.id === c)) setCats([c]);
+  }, []);
+  const bid = (p: (typeof products)[number]) => (p.brand ?? "insize") as BrandId;
+  const t = q.trim().toLowerCase();
+  const textHit = (p: (typeof products)[number]) => !t || `${brandName(p)} ${p.name} ${p.code} ${p.short} ${(p.tags ?? []).join(" ")}`.toLowerCase().includes(t);
+  const list = useMemo(() => {
+    const r = products.filter((p) => textHit(p) && (!sel.length || sel.includes(bid(p))) && (!cats.length || cats.includes(p.cat)));
+    if (sort === "name") return [...r].sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === "code") return [...r].sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
+    if (sort === "brand") return [...r].sort((a, b) => brandName(a).localeCompare(brandName(b)));
+    return r;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t, sel, cats, sort]);
+  const brandCount = (id: BrandId) => products.filter((p) => bid(p) === id && textHit(p) && (!cats.length || cats.includes(p.cat))).length;
+  const catCount = (id: string) => products.filter((p) => p.cat === id && textHit(p) && (!sel.length || sel.includes(bid(p)))).length;
+  const toggle = <T,>(v: T, arr: T[], set: (x: T[]) => void) => set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
+  const usedCats = categories.filter((c) => products.some((p) => p.cat === c.id && (!brand || bid(p) === brand)));
+  const shownCats = showAllCats ? usedCats : usedCats.slice(0, 8);
+  const active = (brand ? 0 : sel.length) + cats.length;
+  const clearAll = () => { setSel(brand ? [brand] : []); setCats([]); setQ(""); };
+  const info = brand ? brandInfo[brand] : null;
+  const brandCats = brand ? categories.filter((c) => products.some((p) => bid(p) === brand && p.cat === c.id)) : [];
+
+  const filters = (
+    <div className="flex flex-col">
+      {!brand && (
+        <div className="mb-5 border-b border-line-soft pb-5">
+          <h2 className="mb-2 text-[17px] font-semibold">Brand</h2>
+          {BRANDS.map((b) => <Check key={b.id} label={b.name} count={brandCount(b.id)} checked={sel.includes(b.id)} onChange={() => toggle(b.id, sel, setSel)} />)}
+        </div>
+      )}
+      <div>
+        <h2 className="mb-2 text-[17px] font-semibold">Category</h2>
+        {shownCats.map((c) => <Check key={c.id} label={c.name} count={catCount(c.id)} checked={cats.includes(c.id)} onChange={() => toggle(c.id, cats, setCats)} />)}
+        {usedCats.length > 8 && (
+          <button type="button" onClick={() => setShowAllCats((v) => !v)} className="mt-2 text-left text-[14.5px] font-semibold text-accent hover:underline">{showAllCats ? "Show less" : "Show all"}</button>
+        )}
+      </div>
+      {active > 0 && <button type="button" onClick={clearAll} className="mt-5 h-10 rounded-lg border border-line text-[14px] font-semibold hover:bg-chip">Clear filters ({active})</button>}
+    </div>
+  );
+
+  return (
+    <main style={brand ? (brandVars({ brand }) as CSSProperties) : undefined}>
+      {info ? (
+        <section className="relative overflow-hidden border-b border-line-soft bg-white pb-10 pt-6 sm:pt-8">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-accent" />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-[0.18em] right-[-0.04em] select-none text-[clamp(110px,17vw,260px)] font-extrabold leading-none tracking-[-0.06em] text-accent/[0.07]">{info.name}</span>
+          <div className="wrap relative">
+            <nav aria-label="Breadcrumb" className="mb-6 text-[13.5px] text-muted"><a href="/" className="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/brands/" className="hover:text-ink">Brands</a> <span aria-hidden="true">/</span> <span className="text-ink-2">{info.name}</span></nav>
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-[640px]">
+                <span className="mb-5 grid h-16 w-48 place-items-center rounded-xl bg-white p-3 ring-1 ring-line-soft"><img src={info.logo} alt={info.name} className="max-h-full max-w-full object-contain" /></span>
+                <p className="eyebrow mb-2 text-accent">{info.origin}</p>
+                <h1 className="text-[clamp(30px,4vw,52px)] font-bold leading-[1.05] tracking-[-0.035em]">{info.name} products</h1>
+                <p className="mt-3 text-[16px] leading-relaxed text-muted">{info.text}</p>
+              </div>
             </div>
-          </div>
-          {list.length === 0 ? (
-            <p className="rounded-2xl bg-white p-8 text-center text-ink-2 ring-1 ring-line-soft">Nothing under that name. <a className="font-semibold text-accent hover:underline" href={waLink(`Hello Al Kufah Hardware, do you have: ${q}`)} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>.</p>
-          ) : (
-            <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              {list.map((p) => (<li key={p.id} className="flex"><div className="flex w-full"><ProductCard p={p} /></div></li>))}
+            <ul className="mt-7 flex flex-wrap gap-2">
+              {brandCats.map((c) => (
+                <li key={c.id}><button type="button" onClick={() => setCats(cats.includes(c.id) ? cats.filter((x) => x !== c.id) : [c.id])} className={`h-9 rounded-full px-3.5 text-[14px] font-semibold transition ${cats.includes(c.id) ? "bg-accent text-white" : "bg-accent-soft text-accent hover:brightness-95"}`}>{c.name}</button></li>
+              ))}
             </ul>
-          )}
+          </div>
+        </section>
+      ) : (
+      <section className="border-b border-line-soft bg-white pb-8 pt-6 sm:pt-8">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb" className="mb-4 text-[13.5px] text-muted"><a href="/" className="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span className="text-ink-2">All Products</span></nav>
+          <p className="eyebrow mb-2 text-accent">Catalog</p>
+          <h1 className="text-[clamp(30px,4vw,52px)] font-bold leading-[1.05] tracking-[-0.035em]">All Products</h1>
+          <p className="mt-3 max-w-[640px] text-[16px] leading-relaxed text-muted">Every measuring tool we list. Filter by brand or category, or search for a model number.</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {BRANDS.map((b) => (
+              <a key={b.id} href={`/brands/${b.id}/`} className="inline-flex h-12 items-center gap-2 rounded-xl bg-white px-4 ring-1 ring-line-soft transition hover:ring-ink/30"><img src={brandInfo[b.id].logo} alt="" className="h-6 w-auto" /><span className="text-[14px] font-semibold">{b.name} page</span></a>
+            ))}
+          </div>
         </div>
       </section>
+      )}
+      <section className="home-canvas pb-16 pt-8 sm:pb-24">
+        <div className="wrap grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
+          <aside className="hidden self-start rounded-2xl bg-white p-5 ring-1 ring-line-soft lg:sticky lg:top-[100px] lg:block">{filters}</aside>
+          <div className="min-w-0">
+            <div className="mb-5 flex flex-wrap items-center gap-3 border-b border-line-soft pb-5">
+              <label className="relative block min-w-0 flex-1 basis-[240px]">
+                <span className="sr-only">Search in this collection</span>
+                <Icon name="search" size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search in this collection" className="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-[15px] outline-none focus:border-ink" />
+              </label>
+              <button type="button" onClick={() => setOpen(true)} className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[14.5px] font-semibold lg:hidden">Filters{active ? ` (${active})` : ""}</button>
+              <label className="flex items-center gap-2 text-[14px] text-muted">
+                Sort
+                <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 rounded-lg border border-line bg-white px-3 text-[14.5px] text-ink outline-none focus:border-ink">
+                  <option value="featured">Featured</option>
+                  <option value="name">Name A to Z</option>
+                  <option value="code">Model number</option>
+                  <option value="brand">Brand</option>
+                </select>
+              </label>
+            </div>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[14px] text-muted">
+              <span>{list.length} product{list.length === 1 ? "" : "s"}</span>
+              {brand !== "mitutoyo" && <a href="/find-your-tool/" className="font-semibold text-accent underline-offset-4 hover:underline">Not sure? Find your tool</a>}
+            </div>
+            {list.length === 0 ? (
+              <p className="rounded-2xl bg-white p-8 text-center text-ink-2 ring-1 ring-line-soft">Nothing matches. <button type="button" onClick={clearAll} className="font-semibold text-accent hover:underline">Clear filters</button> or <a className="font-semibold text-accent hover:underline" href={waLink(`Hello Al Kufah Hardware, do you have: ${q}`)} target="_blank" rel="noopener noreferrer">ask us on WhatsApp</a>.</p>
+            ) : (
+              <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+                {list.map((p) => (<li key={p.id} className="flex"><div className="flex w-full"><ProductCard p={p} /></div></li>))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </section>
+      {open && (
+        <div className="fixed inset-0 z-[200] lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
+          <button type="button" aria-label="Close filters" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/50" />
+          <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-[340px] flex-col bg-white">
+            <div className="flex items-center justify-between border-b border-line-soft px-5 py-4">
+              <span className="text-[17px] font-semibold">Filters</span>
+              <button type="button" onClick={() => setOpen(false)} className="h-10 px-2 font-semibold">Close</button>
+            </div>
+            <div className="flex-1 overflow-auto p-5">{filters}</div>
+            <div className="border-t border-line-soft p-4"><button type="button" onClick={() => setOpen(false)} className="h-12 w-full rounded-lg bg-ink font-semibold text-white">Show {list.length} products</button></div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
@@ -127,7 +249,7 @@ export function AboutPage() {
           <div className="flex flex-col gap-5 lg:col-span-5">
             <span className="eyebrow text-accent">Our story</span>
             <h2 id="supply-h" className="text-[clamp(28px,3.2vw,40px)] font-bold leading-[1.1] tracking-[-0.02em]">Industrial tools and engineering products under one roof.</h2>
-            <p className="text-[17px] leading-relaxed text-ink-2">Our customers send a model number, a size, a drawing or a photo of the worn tool, and we match it and come back with price and stock. Insize measuring tools are on this site now, and more ranges are being added.</p>
+            <p className="text-[17px] leading-relaxed text-ink-2">Our customers send a model number, a size, a drawing or a photo of the worn tool, and we match it and come back with price and stock. Insize and Mitutoyo measuring tools are on this site now, and more ranges are being added.</p>
             <div className="flex flex-wrap gap-3 pt-2">
               <a href="/products/" className="pill pill-lg pill-dark">Browse products<span className="pill-dot"><Icon name="arrow" size={15} strokeWidth={2.3} /></span></a>
               <a href={waLink("Hello Al Kufah Hardware, ")} target="_blank" rel="noopener noreferrer" className="pill pill-lg pill-outline">Talk to sales</a>
@@ -306,7 +428,7 @@ function ContactBlock() {
         <div className="rounded-2xl bg-white p-6 ring-1 ring-line-soft">
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">Good to know</p>
           <ul className="mt-3 divide-y divide-line-soft text-[15.5px]">
-            {[["Quotes", "Same working day"], ["Delivery", "Free over AED 500 across the UAE"], ["Brand online now", "Insize"], ["More brands", "Adding soon"]].map(([k, v]) => (
+            {[["Quotes", "Same working day"], ["Delivery", "Free over AED 500 across the UAE"], ["Brands online now", "Insize, Mitutoyo"], ["More brands", "Adding soon"]].map(([k, v]) => (
               <li key={k} className="flex justify-between gap-4 py-3"><span className="text-muted">{k}</span><span className="text-right font-semibold">{v}</span></li>
             ))}
           </ul>
@@ -352,9 +474,9 @@ export function CartPage() {
                     const p = byId(l.id);
                     return (
                       <li key={l.key} className="flex flex-wrap items-center gap-4 p-4 sm:p-5">
-                        <a href={`/products/${p.id}/`} className="grid size-[72px] shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1.5 ring-1 ring-line-soft">{p.img && <img src={p.img} alt="" className="size-full object-contain mix-blend-multiply" />}</a>
+                        <a href={`/products/${p.id}/`} className="grid size-[72px] shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1.5 ring-1 ring-line-soft">{p.img && <img src={thumb(p)} alt="" className="size-full object-contain mix-blend-multiply" />}</a>
                         <div className="min-w-0 flex-1 basis-[200px]">
-                          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-muted">Insize</p>
+                          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-muted">{brandName(p)}</p>
                           <a href={`/products/${p.id}/`} className="block font-semibold leading-snug hover:text-accent">{p.name}</a>
                           <p className="text-[13px] text-muted">Model {p.code}{l.size ? `, ${l.size}` : ""}</p>
                         </div>
@@ -395,6 +517,45 @@ export function CartPage() {
             <p className="mt-4 text-[13px] text-muted">Your cart is saved on this device until you clear it.</p>
           </aside>
         </div>
+      </section>
+    </main>
+  );
+}
+
+export function BrandsPage() {
+  return (
+    <main>
+      <section className="border-b border-line-soft bg-white pb-8 pt-6 sm:pt-8">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb" className="mb-4 text-[13.5px] text-muted"><a href="/" className="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span className="text-ink-2">Brands</span></nav>
+          <p className="eyebrow mb-2 text-accent">Brands</p>
+          <h1 className="text-[clamp(30px,4vw,52px)] font-bold leading-[1.05] tracking-[-0.035em]">Brands we supply</h1>
+          <p className="mt-3 max-w-[640px] text-[16px] leading-relaxed text-muted">Pick a brand to see its full range. More brands are being added.</p>
+        </div>
+      </section>
+      <section className="home-canvas pb-16 pt-8 sm:pb-24">
+        <ul className="wrap grid gap-4 sm:grid-cols-2">
+          {BRANDS.map((b) => {
+            const info = brandInfo[b.id];
+            const list = products.filter((p) => (p.brand ?? "insize") === b.id);
+            return (
+              <li key={b.id} style={brandVars({ brand: b.id }) as CSSProperties}>
+                <a href={`/brands/${b.id}/`} className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white p-6 ring-1 ring-line-soft transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(21,23,26,.35)] sm:p-8">
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-accent" />
+                  <span className="grid h-14 w-44 place-items-center rounded-lg bg-white p-2 ring-1 ring-line-soft"><img src={info.logo} alt={info.name} className="max-h-full max-w-full object-contain" /></span>
+                  <p className="eyebrow mt-6 text-accent">{info.origin}</p>
+                  <h2 className="mt-1 text-[28px] font-bold tracking-[-0.02em]">{info.name}</h2>
+                  <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{info.text}</p>
+                  <span className="mt-5 flex -space-x-3">
+                    {list.filter((p) => p.img).slice(0, 5).map((p) => <span key={p.id} className="grid size-14 place-items-center rounded-full bg-[#F3F4F1] p-1.5 ring-2 ring-white"><img src={thumb(p)} alt="" className="size-full object-contain mix-blend-multiply" /></span>)}
+                  </span>
+                  <span className="nudge-host mt-6 inline-flex items-center gap-2 text-[15px] font-bold text-accent">Shop all {list.length} {info.name} products <Icon name="arrow" size={15} strokeWidth={2.2} className="nudge" /></span>
+                </a>
+              </li>
+            );
+          })}
+          <li className="grid min-h-[200px] place-items-center rounded-2xl border border-dashed border-line bg-white/50 p-6 text-center text-[13px] font-semibold uppercase tracking-[0.12em] text-muted sm:col-span-2">More brands adding soon</li>
+        </ul>
       </section>
     </main>
   );
