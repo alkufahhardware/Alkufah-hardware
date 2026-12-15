@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { heroSlides, site } from "@/lib/data";
+import { brandVars, heroSlides, site } from "@/lib/data";
 import { Icon } from "./Icons";
 import { waLink } from "./store";
 
@@ -43,6 +43,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       aria-roledescription="carousel"
       className="relative isolate w-full overflow-clip bg-white text-ink lg:h-[clamp(460px,42vw,700px)]"
+      style={s.brand === "mitutoyo" ? (brandVars({ brand: "mitutoyo" }) as CSSProperties) : undefined}
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocusCapture={() => setHold(true)}
