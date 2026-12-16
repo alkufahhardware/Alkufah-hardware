@@ -24,7 +24,7 @@ export const wa = (text: string) => `https://wa.me/${company.whatsapp}?text=${en
 /* ───────── Categories ───────── */
 export type CategoryId =
   | "digital-calipers" | "vernier-calipers" | "dial-calipers" | "outside-micrometers" | "inside-micrometers"
-  | "depth-thickness" | "height-gauges" | "indicators" | "magnetic-stands" | "squares-protractors" | "gauges";
+  | "depth-thickness" | "height-gauges" | "indicators" | "magnetic-stands" | "squares-protractors" | "gauges" | "threading-tools";
 
 export const categories: { id: CategoryId; name: string; line: string }[] = [
   { id: "digital-calipers", name: "Digital calipers", line: "Direct digital readout, 0.01 mm" },
@@ -38,10 +38,12 @@ export const categories: { id: CategoryId; name: string; line: string }[] = [
   { id: "magnetic-stands", name: "Magnetic stands", line: "Switchable base for indicators" },
   { id: "squares-protractors", name: "Squares and protractors", line: "Combination set, bevel edge, digital, vernier" },
   { id: "gauges", name: "Gauges", line: "Bore, telescoping, welding, wet film, sheet metal" },
+  { id: "threading-tools", name: "Taps and dies", line: "Hand taps, dies and thread cutting sets" },
 ];
 
 /* ───────── Products ───────── */
-export type BrandId = "insize" | "mitutoyo";
+export type BrandId = "insize" | "mitutoyo" | "volkel";
+export type SizeGroup = { label: string; short: string; note?: string; sizes: string[] };
 
 export type Product = {
   id: string;           // also the image file name
@@ -51,6 +53,7 @@ export type Product = {
   cat: CategoryId;
   short: string;
   sizes?: string[];
+  sizeGroups?: SizeGroup[];   // thread type, then the sizes of that type
   features?: string[];
   specs?: [string, string][];
   img?: string;
@@ -63,16 +66,18 @@ export type Product = {
 /* Card thumbnail: same 4:3 canvas and margin for every product (public/products/card). */
 export const thumb = (p: { img?: string }) => (p.img ? p.img.replace("/products/", "/products/card/") : undefined);
 
-export const brandName = (p: { brand?: BrandId }) => (p.brand === "mitutoyo" ? "Mitutoyo" : "Insize");
+export const brandName = (p: { brand?: BrandId }) => (p.brand === "mitutoyo" ? "Mitutoyo" : p.brand === "volkel" ? "Völkel" : "Insize");
 
 /* Brand colours, from each maker's logo. Set on a wrapper so bg-accent / text-accent take the brand colour. */
 export const brandColors: Record<BrandId, { accent: string; soft: string }> = {
   insize: { accent: "#006848", soft: "#dcefe7" },
   mitutoyo: { accent: "#d94a00", soft: "#fdeadc" },
+  volkel: { accent: "#0b6fb3", soft: "#dcebf6" },
 };
 export const brandInfo: Record<BrandId, { name: string; logo: string; origin: string; line: string; text: string }> = {
   insize: { name: "Insize", logo: "/brands/insize.png", origin: "Authorized Insize dealer in the UAE", line: "Precision measuring tools", text: "Calipers, micrometers, indicators, height and bore gauges, squares, protractors and welding gauges. Genuine Insize stock at our Sharjah shop, with same-day quotes." },
   mitutoyo: { name: "Mitutoyo", logo: "/brands/mitutoyo.png", origin: "Made in Japan", line: "Japanese precision measuring tools", text: "Absolute Digimatic calipers, micrometers, bore gauges, dial and test indicators, height gauges and magnetic stands. Ask us for price and stock, with same-day quotes." },
+  volkel: { name: "Völkel", logo: "/brands/volkel.png", origin: "Made in Germany", line: "Threading tools", text: "Hand taps, machine taps, dies, tap and die handles and complete sets in metric, imperial and pipe threads. Ask us for price and stock, with same-day quotes." },
 };
 
 export const brandVars = (p: { brand?: BrandId }) => {
@@ -300,7 +305,369 @@ const insizeProducts: Product[] = [
   },
 ];
 
-export const products: Product[] = [...insizeProducts.map((p) => ({ ...p, ...insizeExtra[p.id] })), ...mitutoyoProducts];
+const volkelProducts: Product[] = [
+{
+  "id": "volkel-hand-taps",
+  "code": "",
+  "brand": "volkel",
+  "name": "Hand tap sets",
+  "cat": "threading-tools",
+  "short": "Precision hand taps for cutting internal threads in steel, stainless steel, aluminium, brass and copper. 3-piece and 2-piece sets in metric, imperial and pipe threads.",
+  "about": [
+    "Völkel hand tap sets are made for accurate internal thread cutting in steel, stainless steel, aluminium, brass, copper and other machinable metals. They are built for professional engineering and industrial work: reliable cutting, accurate thread profiles and consistent results in the workshop, in maintenance and on the production floor.",
+    "The range covers Metric, Metric Fine, UNC, UNF, UNEF, BSW, BSF, BSP, BSPT, NPT and PG threads, plus left-hand versions in selected standards. Pick a thread type below to see the sizes we can quote, and add the one you need to your quote list."
+  ],
+  "features": [
+    "Metric and imperial thread coverage: Standard, coarse, fine and extra-fine pitches in one range",
+    "Accurate, consistent internal threads: Ground profiles for repeatable results",
+    "2-piece and 3-piece sets: Taper, second and bottoming taps, or roughing and finishing taps",
+    "Through holes and blind holes: Choose the tap style that suits the hole",
+    "Several cutting grades: HSS, HSS-G and HSS-E (cobalt) depending on the series",
+    "Left-hand threads: Available in selected metric, metric fine, UNC and UNF sizes",
+    "Single taps on request: Individual taps are available in selected sizes and standards"
+  ],
+  "specs": [
+    [
+      "Set types",
+      "3-piece and 2-piece sets"
+    ],
+    [
+      "Thread types",
+      "11, from Metric to PG"
+    ],
+    [
+      "Tool grades",
+      "HSS, HSS-G, HSS-E"
+    ],
+    [
+      "Left-hand",
+      "Selected standards"
+    ],
+    [
+      "3-piece set",
+      "Taper, second, bottoming"
+    ],
+    [
+      "2-piece set",
+      "Roughing, finishing"
+    ],
+    [
+      "Cuts in",
+      "Steel, stainless, aluminium, brass, copper"
+    ],
+    [
+      "Origin",
+      "Made in Germany"
+    ]
+  ],
+  "uses": [
+    [
+      "General engineering",
+      "Mechanical workshops and general engineering."
+    ],
+    [
+      "Automotive",
+      "Vehicle and automotive component manufacturing."
+    ],
+    [
+      "Machinery maintenance",
+      "Industrial machinery and equipment upkeep."
+    ],
+    [
+      "Hydraulics and pneumatics",
+      "Threads in hydraulic and pneumatic equipment."
+    ],
+    [
+      "Manufacturing",
+      "Production industries and metal fabrication."
+    ],
+    [
+      "Machining and toolrooms",
+      "Machining shops, toolrooms and maintenance departments."
+    ],
+    [
+      "Electrical",
+      "Cable gland and conduit threads (PG)."
+    ],
+    [
+      "Pipe fittings",
+      "Industrial fluid systems and pipe threads (BSP, BSPT, NPT)."
+    ]
+  ],
+  "tags": [
+    "tap",
+    "taps",
+    "hand tap",
+    "thread",
+    "threading",
+    "tapping",
+    "volkel",
+    "völkel",
+    "metric",
+    "UNC",
+    "BSP",
+    "NPT"
+  ],
+  "img": "/products/volkel-hand-taps.jpg",
+  "imgs": [
+    "/products/volkel-hand-taps-2.jpg"
+  ],
+  "sizeGroups": [
+    {
+      "label": "Metric Coarse (M)",
+      "short": "Metric Coarse",
+      "note": "ISO metric thread, standard coarse pitch. Range runs from M1 to M110 depending on the series.",
+      "sizes": [
+        "M2",
+        "M3",
+        "M3.5",
+        "M4",
+        "M4.5",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M14",
+        "M16",
+        "M18",
+        "M20",
+        "M22",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28",
+        "M30",
+        "M32",
+        "M33",
+        "M35",
+        "M36",
+        "M38",
+        "M39",
+        "M40",
+        "M42",
+        "M45",
+        "M48",
+        "M50",
+        "M52",
+        "M56",
+        "M60"
+      ]
+    },
+    {
+      "label": "Metric Fine (MF)",
+      "short": "Metric Fine",
+      "note": "Fine pitch metric thread.",
+      "sizes": [
+        "M3 × 0.35",
+        "M4 × 0.5",
+        "M5 × 0.5",
+        "M6 × 0.5",
+        "M6 × 0.75",
+        "M8 × 0.75",
+        "M8 × 1.0",
+        "M10 × 0.75",
+        "M10 × 1.0",
+        "M12 × 1.0",
+        "M12 × 1.25",
+        "M14 × 1.0",
+        "M14 × 1.25",
+        "M16 × 1.0",
+        "M16 × 1.5",
+        "M18 × 1.0",
+        "M18 × 1.5",
+        "M20 × 1.0",
+        "M20 × 1.5",
+        "M22 × 1.0",
+        "M22 × 1.5",
+        "M24 × 1.0",
+        "M24 × 1.5"
+      ]
+    },
+    {
+      "label": "UNC",
+      "short": "UNC",
+      "note": "Unified National Coarse.",
+      "sizes": [
+        "No. 1-64",
+        "No. 2-56",
+        "No. 3-48",
+        "No. 4-40",
+        "No. 5-40",
+        "No. 6-32",
+        "No. 8-32",
+        "No. 10-24",
+        "No. 12-24",
+        "1/4\"-20",
+        "5/16\"-18",
+        "3/8\"-16",
+        "7/16\"-14",
+        "1/2\"-13",
+        "9/16\"-12",
+        "5/8\"-11",
+        "3/4\"-10",
+        "7/8\"-9",
+        "1\"-8"
+      ]
+    },
+    {
+      "label": "UNF",
+      "short": "UNF",
+      "note": "Unified National Fine.",
+      "sizes": [
+        "No. 1-72",
+        "No. 2-64",
+        "No. 3-56",
+        "No. 4-48",
+        "No. 5-44",
+        "No. 6-40",
+        "No. 8-36",
+        "No. 10-32",
+        "No. 12-28",
+        "1/4\"-28",
+        "5/16\"-24",
+        "3/8\"-24",
+        "7/16\"-20",
+        "1/2\"-20",
+        "9/16\"-18",
+        "5/8\"-18",
+        "3/4\"-16",
+        "7/8\"-14",
+        "1\"-12"
+      ]
+    },
+    {
+      "label": "UNEF",
+      "short": "UNEF",
+      "note": "Unified National Extra Fine. Other sizes are available on request.",
+      "sizes": [
+        "1/4\"-32",
+        "5/16\"-32",
+        "3/8\"-32",
+        "7/16\"-28",
+        "1/2\"-28",
+        "9/16\"-24",
+        "5/8\"-24",
+        "3/4\"-20"
+      ]
+    },
+    {
+      "label": "BSW",
+      "short": "BSW",
+      "note": "British Standard Whitworth, imperial coarse thread.",
+      "sizes": [
+        "1/8\"",
+        "3/16\"",
+        "1/4\"",
+        "5/16\"",
+        "3/8\"",
+        "7/16\"",
+        "1/2\"",
+        "9/16\"",
+        "5/8\"",
+        "3/4\"",
+        "7/8\"",
+        "1\"",
+        "1-1/8\"",
+        "1-1/4\""
+      ]
+    },
+    {
+      "label": "BSF",
+      "short": "BSF",
+      "note": "British Standard Fine, imperial fine pitch thread.",
+      "sizes": [
+        "1/4\"",
+        "5/16\"",
+        "3/8\"",
+        "7/16\"",
+        "1/2\"",
+        "9/16\"",
+        "5/8\"",
+        "3/4\"",
+        "7/8\"",
+        "1\""
+      ]
+    },
+    {
+      "label": "BSP / G",
+      "short": "BSP (G)",
+      "note": "British Standard Pipe, parallel.",
+      "sizes": [
+        "1/8\"",
+        "1/4\"",
+        "3/8\"",
+        "1/2\"",
+        "5/8\"",
+        "3/4\"",
+        "1\"",
+        "1-1/4\"",
+        "1-1/2\"",
+        "2\"",
+        "2-1/2\"",
+        "3\""
+      ]
+    },
+    {
+      "label": "BSPT",
+      "short": "BSPT",
+      "note": "British Standard Pipe, taper. Other sizes are available on request.",
+      "sizes": [
+        "1/8\"",
+        "1/4\"",
+        "3/8\"",
+        "1/2\"",
+        "3/4\"",
+        "1\"",
+        "1-1/4\"",
+        "1-1/2\"",
+        "2\""
+      ]
+    },
+    {
+      "label": "NPT",
+      "short": "NPT",
+      "note": "National Pipe Taper.",
+      "sizes": [
+        "1/16\"",
+        "1/8\"",
+        "1/4\"",
+        "3/8\"",
+        "1/2\"",
+        "3/4\"",
+        "1\"",
+        "1-1/4\"",
+        "1-1/2\"",
+        "2\"",
+        "2-1/2\"",
+        "3\""
+      ]
+    },
+    {
+      "label": "PG",
+      "short": "PG",
+      "note": "Panzer-Gewinde, for cable glands and conduit.",
+      "sizes": [
+        "PG7",
+        "PG9",
+        "PG11",
+        "PG13.5",
+        "PG16",
+        "PG21",
+        "PG29",
+        "PG36",
+        "PG42"
+      ]
+    }
+  ]
+}
+];
+
+export const products: Product[] = [...insizeProducts.map((p) => ({ ...p, ...insizeExtra[p.id] })), ...mitutoyoProducts, ...volkelProducts];
 
 export const byId = (id: string) => products.find((p) => p.id === id)!;
 
@@ -309,6 +676,7 @@ export type Brand = { id: string; name: string; logo?: string; live?: boolean };
 export const brands: Brand[] = [
   { id: "insize", name: "Insize", logo: "/brands/insize.png", live: true },
   { id: "mitutoyo", name: "Mitutoyo", logo: "/brands/mitutoyo.png", live: true },
+  { id: "volkel", name: "Völkel", logo: "/brands/volkel.png", live: true },
   { id: "mitsubishi", name: "Mitsubishi", logo: "/brands/mitsubhishi.jpg" },
   { id: "kyocera", name: "Kyocera", logo: "/brands/kyocera.jpg" },
   { id: "loctite", name: "Loctite", logo: "/brands/loctite.jpg" },
@@ -440,6 +808,7 @@ export const featuredIds = ["1108", "3203", "2103", "6201", "2322", "1150", "483
 export const brandEdit = [
   { brand: "insize", name: "Insize", tag: "Genuine range", note: "Precision measuring tools: calipers, micrometers, gauges and indicators.", ids: [["1108", "Digital calipers 150 to 300 mm"], ["3203", "Outside micrometers 0 to 800 mm"], ["2103", "Digital dial indicator"]] as [string, string][], live: true },
   { brand: "mitutoyo", name: "Mitutoyo", tag: "Now on this site", note: "Japanese calipers, micrometers, bore gauges, indicators and height gauges. Ask us for price and stock.", ids: [["mitutoyo-500-196-30", "Absolute Digimatic calipers 150 to 300 mm"], ["mitutoyo-103-137", "Outside micrometers 0 to 100 mm"], ["mitutoyo-511-723", "Bore gauges 10 to 250 mm"]] as [string, string][], live: true },
+  { brand: "volkel", name: "Völkel", tag: "Now on this site", note: "German threading tools: hand taps in metric, imperial and pipe threads. More of the range is being added.", ids: [["volkel-hand-taps", "Hand tap sets, 11 thread types"]] as [string, string][], live: true },
   { brand: "mitsubishi", tag: "Coming soon", name: "Mitsubishi", note: "Carbide inserts and cutting tools. Being added to this site.", ids: [] as [string, string][], live: false },
   { brand: "kyocera", tag: "Coming soon", name: "Kyocera", note: "Turning and milling inserts. Being added to this site.", ids: [] as [string, string][], live: false },
   { brand: "loctite", tag: "Coming soon", name: "Loctite", note: "Industrial adhesives and sealants. Being added to this site.", ids: [] as [string, string][], live: false },

@@ -99,10 +99,10 @@ function ProductsMenu() {
         <div>
           <p className="eyebrow mb-3 text-muted">Brands</p>
           <ul>
-            {(["insize", "mitutoyo"] as const).map((b) => (
+            {(["insize", "mitutoyo", "volkel"] as const).map((b) => (
               <li key={b}><a href={`/brands/${b}/`} className="-mx-2.5 flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-[14px] font-semibold text-ink-2 transition-colors duration-150 hover:bg-chip hover:text-ink"><img src={brandInfo[b].logo} alt="" className="h-4 w-12 object-contain" />{brandInfo[b].name}</a></li>
             ))}
-            {[0, 1].map((n) => (
+            {[0].map((n) => (
               <li key={n} className="flex min-h-9 items-center text-[14px] text-muted">Brand coming soon</li>
             ))}
           </ul>
@@ -176,7 +176,7 @@ function SearchBox() {
                     <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1">{p.img && <img src={thumb(p)} alt="" className="size-full object-contain mix-blend-multiply" />}</span>
                     <span className="min-w-0">
                       <span className="block truncate text-[14.5px] font-semibold">{p.name}</span>
-                      <span className="block text-[12.5px] text-muted">{brandName(p)} {p.code}</span>
+                      <span className="block text-[12.5px] text-muted">{brandName(p)}{p.code ? ` ${p.code}` : ""}</span>
                     </span>
                   </button>
                 </li>
@@ -239,7 +239,7 @@ export function Cart() {
                   <span className="grid size-20 shrink-0 place-items-center rounded-lg bg-[#F3F4F1] p-1.5">{p.img && <img src={thumb(p)} alt="" className="size-full object-contain mix-blend-multiply" />}</span>
                   <div className="min-w-0 flex-1">
                     <button type="button" onClick={() => { setPanel(null); open(p.id); }} className="text-left font-semibold leading-snug hover:text-accent">{p.name}</button>
-                    <p className="text-[13px] text-muted">{brandName(p)} {p.code}{l.size ? `, ${l.size}` : ""}</p>
+                    <p className="text-[13px] text-muted">{brandName(p)}{p.code ? ` ${p.code}` : ""}{l.size ? `, ${l.size}` : ""}</p>
                     <div className="mt-2 flex items-center gap-1.5">
                       <button type="button" onClick={() => setQty(l.key, l.qty - 1)} className="grid size-9 place-items-center rounded-md bg-chip hover:bg-line" aria-label="Fewer"><Icon name="minus" size={14} /></button>
                       <input aria-label="Quantity" inputMode="numeric" value={l.qty} onChange={(e) => setQty(l.key, parseInt(e.target.value.replace(/\D/g, ""), 10))} className="h-9 w-12 rounded-md bg-chip text-center tabular-nums" />

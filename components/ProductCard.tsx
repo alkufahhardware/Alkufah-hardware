@@ -15,7 +15,7 @@ export function ProductCard({ p }: { p: P }) {
         {p.img && <img src={thumb(p)} alt={`${brandName(p)} ${p.code} ${p.name}`} width={800} height={600} loading="lazy" className="absolute inset-0 size-full object-contain p-2 mix-blend-multiply transition duration-500 group-hover:scale-[1.04]" />}
       </button>
       <div className="flex flex-1 flex-col gap-1 p-5">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted"><span className="text-accent">{brandName(p)}</span> · {p.code}</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted"><span className="text-accent">{brandName(p)}</span>{p.code ? ` · ${p.code}` : ""}</p>
         <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.01em]">
           <button type="button" onClick={() => open(p.id)} className="text-left hover:text-accent">{p.name}</button>
         </h3>

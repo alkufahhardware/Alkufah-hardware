@@ -20,7 +20,7 @@ export function PageTop({ title, text, crumb }: { title: string; text: string; c
   );
 }
 
-const BRANDS: { id: BrandId; name: string }[] = [{ id: "insize", name: "Insize" }, { id: "mitutoyo", name: "Mitutoyo" }];
+const BRANDS: { id: BrandId; name: string }[] = [{ id: "insize", name: "Insize" }, { id: "mitutoyo", name: "Mitutoyo" }, { id: "volkel", name: "Völkel" }];
 type Sort = "featured" | "name" | "code" | "brand";
 
 function Check({ label, count, checked, onChange }: { label: string; count: number; checked: boolean; onChange: () => void }) {
@@ -43,7 +43,7 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const b = sp.get("brand");
-    if (!brand && (b === "insize" || b === "mitutoyo")) setSel([b]);
+    if (!brand && (b === "insize" || b === "mitutoyo" || b === "volkel")) setSel([b]);
     const c = sp.get("c");
     if (c && categories.some((x) => x.id === c)) setCats([c]);
   }, []);
@@ -148,7 +148,7 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
             </div>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[14px] text-muted">
               <span>{list.length} product{list.length === 1 ? "" : "s"}</span>
-              {brand !== "mitutoyo" && <a href="/find-your-tool/" className="font-semibold text-accent underline-offset-4 hover:underline">Not sure? Find your tool</a>}
+              {(!brand || brand === "insize") && <a href="/find-your-tool/" className="font-semibold text-accent underline-offset-4 hover:underline">Not sure? Find your tool</a>}
             </div>
             {list.length === 0 ? (
               <p className="rounded-2xl bg-white p-8 text-center text-ink-2 ring-1 ring-line-soft">Nothing matches. <button type="button" onClick={clearAll} className="font-semibold text-accent hover:underline">Clear filters</button> or <a className="font-semibold text-accent hover:underline" href={waLink(`Hello Al Kufah Hardware, do you have: ${q}`)} target="_blank" rel="noopener noreferrer">ask us on WhatsApp</a>.</p>
@@ -428,7 +428,7 @@ function ContactBlock() {
         <div className="rounded-2xl bg-white p-6 ring-1 ring-line-soft">
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">Good to know</p>
           <ul className="mt-3 divide-y divide-line-soft text-[15.5px]">
-            {[["Quotes", "Same working day"], ["Delivery", "Free over AED 500 across the UAE"], ["Brands online now", "Insize, Mitutoyo"], ["More brands", "Adding soon"]].map(([k, v]) => (
+            {[["Quotes", "Same working day"], ["Delivery", "Free over AED 500 across the UAE"], ["Brands online now", "Insize, Mitutoyo, Völkel"], ["More brands", "Adding soon"]].map(([k, v]) => (
               <li key={k} className="flex justify-between gap-4 py-3"><span className="text-muted">{k}</span><span className="text-right font-semibold">{v}</span></li>
             ))}
           </ul>
@@ -478,7 +478,7 @@ export function CartPage() {
                         <div className="min-w-0 flex-1 basis-[200px]">
                           <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-muted">{brandName(p)}</p>
                           <a href={`/products/${p.id}/`} className="block font-semibold leading-snug hover:text-accent">{p.name}</a>
-                          <p className="text-[13px] text-muted">Model {p.code}{l.size ? `, ${l.size}` : ""}</p>
+                          <p className="text-[13px] text-muted">{p.code ? `Model ${p.code}` : brandName(p)}{l.size ? `, ${l.size}` : ""}</p>
                         </div>
                         <div className="flex items-center gap-3">
                           <div className="inline-flex h-10 items-center overflow-hidden rounded-lg border border-line">

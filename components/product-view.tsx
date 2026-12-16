@@ -18,7 +18,8 @@ function Inner({ id, close, add, openCart }: { id: string; close: () => void; ad
   useEffect(() => { btn.current?.focus(); }, []);
   const cat = categories.find((c) => c.id === p.cat)!;
   const related = products.filter((x) => x.cat === p.cat && x.id !== p.id && brandName(x) === brandName(p)).slice(0, 3);
-  const needSize = !!p.sizes && p.sizes.length > 0;
+  const opts = p.sizeGroups ? p.sizeGroups.flatMap((g) => g.sizes.map((x) => `${x} · ${g.short}`)) : p.sizes ?? [];
+  const needSize = opts.length > 0;
   const { open } = useStore();
   return (
     <div className="fixed inset-0 z-50 overflow-auto bg-ink/70 sm:p-6" role="dialog" aria-modal="true" aria-label={p.name}>
@@ -59,7 +60,7 @@ function Inner({ id, close, add, openCart }: { id: string; close: () => void; ad
                 <span className="text-[13.5px] font-semibold">Size</span>
                 <select value={size} onChange={(e) => setSize(e.target.value)} className="mt-1 h-12 w-full bg-chip px-3">
                   <option value="">Choose a size</option>
-                  {p.sizes!.map((s) => <option key={s} value={s}>{s}</option>)}
+                  {opts.map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
               </label>
             )}
