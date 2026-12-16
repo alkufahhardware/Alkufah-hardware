@@ -1489,17 +1489,17 @@ const volkelProducts: Product[] = [
         "short": "Steel wrench",
         "note": "Robust, for regular workshop use and large taps. Suits metric taps as shown.",
         "sizes": [
-          "No. 0 · M1–M8 · 130 mm · Art. 14000",
-          "No. 1 · M1–M10 · 188 mm · Art. 14010",
-          "No. 1½ · M1–M12 · 215 mm · Art. 14015",
-          "No. 2 · M4–M12 · 280 mm · Art. 14020",
-          "No. 3 · M5–M20 · 380 mm · Art. 14030",
-          "No. 4 · M11–M27 · 500 mm · Art. 14040",
-          "No. 5 · M13–M32 · 700 mm · Art. 14050",
-          "No. 6 · M18–M42 · 1,000 mm · Art. 14060",
-          "No. 7 · M27–M52 · 1,250 mm · Art. 14070",
-          "No. 8 · M27–M64 · 1,250 mm · Art. 14080",
-          "No. 9 · M39–M110 · 1,300 mm · Art. 14090"
+          "M1–M8 · 130 mm · Art. 14000",
+          "M1–M10 · 188 mm · Art. 14010",
+          "M1–M12 · 215 mm · Art. 14015",
+          "M4–M12 · 280 mm · Art. 14020",
+          "M5–M20 · 380 mm · Art. 14030",
+          "M11–M27 · 500 mm · Art. 14040",
+          "M13–M32 · 700 mm · Art. 14050",
+          "M18–M42 · 1,000 mm · Art. 14060",
+          "M27–M52 · 1,250 mm · Art. 14070",
+          "M27–M64 · 1,250 mm · Art. 14080",
+          "M39–M110 · 1,300 mm · Art. 14090"
         ]
       },
       {
@@ -1507,13 +1507,13 @@ const volkelProducts: Product[] = [
         "short": "Zinc wrench",
         "note": "Lighter, for general and occasional threading. Suits metric taps as shown.",
         "sizes": [
-          "No. 0 · M1–M8 · 130 mm · Art. 13000",
-          "No. 1 · M1–M10 · 176 mm · Art. 13010",
-          "No. 1½ · M1–M12 · 176 mm · Art. 13015",
-          "No. 2 · M4–M12 · 280 mm · Art. 13020",
-          "No. 3 · M5–M20 · 380 mm · Art. 13030",
-          "No. 4 · M11–M27 · 505 mm · Art. 13040",
-          "No. 5 L · M13–M32 · 700 mm · Art. 13050"
+          "M1–M8 · 130 mm · Art. 13000",
+          "M1–M10 · 176 mm · Art. 13010",
+          "M1–M12 · 176 mm · Art. 13015",
+          "M4–M12 · 280 mm · Art. 13020",
+          "M5–M20 · 380 mm · Art. 13030",
+          "M11–M27 · 505 mm · Art. 13040",
+          "M13–M32 (long) · 700 mm · Art. 13050"
         ]
       }
     ]
