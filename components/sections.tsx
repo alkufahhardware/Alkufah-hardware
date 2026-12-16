@@ -40,22 +40,25 @@ export function TrustStrip() {
 export function BrandMarquee() {
   const live = brands.filter((b) => b.live);
   const tiles: ({ id: string; logo?: string; name?: string } | null)[] = [...live, ...Array.from({ length: 7 }, () => null)];
-  const row = [...tiles, ...tiles];
   return (
     <section aria-label="Brands" className="home-canvas py-8 sm:py-9">
       <p className="wrap mb-4 text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-muted sm:mb-5 sm:text-[13px]">Brands we supply</p>
       <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-        <ul className="animate-marquee flex w-max items-center" style={{ ["--duration" as string]: "38s", ["--gap" as string]: "12px", gap: "12px", paddingRight: "12px" }}>
-          {row.map((b, i) => (
-            <li key={i} aria-hidden={i >= tiles.length || undefined} className={`grid h-[68px] w-[150px] shrink-0 place-items-center rounded-xl p-3 sm:h-[84px] sm:w-[190px] sm:p-4 ${b ? "bg-white ring-1 ring-line-soft transition hover:ring-accent" : "border border-dashed border-line bg-white/50 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[12.5px]"}`}>
-              {b ? (
-                <a href={`/brands/${b.id}/`} tabIndex={i >= tiles.length ? -1 : undefined} aria-label={`Shop ${b.name} products`} className="grid size-full place-items-center rounded-lg transition hover:scale-[1.04]">
-                  <img src={b.logo} alt={i < tiles.length ? b.name : ""} className="max-h-[70%] max-w-[75%] object-contain" />
-                </a>
-              ) : "Adding soon"}
-            </li>
+        <div className="flex w-max">
+          {[0, 1].map((t) => (
+            <ul key={t} aria-hidden={t === 1 || undefined} className="animate-marquee flex w-max items-center" style={{ ["--duration" as string]: "34s", ["--gap" as string]: "12px", gap: "12px" }}>
+              {tiles.map((b, i) => (
+                <li key={i} className={`grid h-[68px] w-[150px] shrink-0 place-items-center rounded-xl p-3 sm:h-[84px] sm:w-[190px] sm:p-4 ${b ? "bg-white ring-1 ring-line-soft transition hover:ring-accent" : "border border-dashed border-line bg-white/50 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[12.5px]"}`}>
+                  {b ? (
+                    <a href={`/brands/${b.id}/`} tabIndex={t === 1 ? -1 : undefined} aria-label={`Shop ${b.name} products`} className="grid size-full place-items-center rounded-lg transition hover:scale-[1.04]">
+                      <img src={b.logo} alt={t === 0 ? b.name : ""} className="max-h-[70%] max-w-[75%] object-contain" />
+                    </a>
+                  ) : "Adding soon"}
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
@@ -69,7 +72,23 @@ export function Categories() {
       <div className="wrap">
         <Head eyebrow="Shop by category" title="Categories" id="cat-h" />
         <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5">
-          {Array.from({ length: 8 }, (_, i) => (
+          {[
+            { href: "/products/?group=measuring", title: "Measuring tools", sub: "Insize and Mitutoyo", ids: ["1108", "mitutoyo-103-137", "3203"], n: products.filter((p) => p.cat !== "threading-tools").length },
+            { href: "/products/?group=threading", title: "Threading tools", sub: "Volkel taps and dies", ids: ["volkel-hand-taps", "volkel-dies", "volkel-tap-die-sets"], n: products.filter((p) => p.cat === "threading-tools").length },
+          ].map((c) => (
+            <li key={c.title} className="col-span-3 sm:col-span-2">
+              <a href={c.href} className="group flex h-full min-h-[220px] flex-col justify-between gap-5 sm:min-h-[270px] rounded-2xl bg-white p-4 ring-1 ring-line-soft transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(21,23,26,.35)] sm:p-5">
+                <span aria-hidden="true" className="flex -space-x-5">
+                  {c.ids.map((id) => (<span key={id} className="grid size-[88px] place-items-center rounded-full bg-white p-2 ring-2 ring-line-soft sm:size-[132px] sm:p-3"><img src={thumb(byId(id))} alt="" className="size-full object-contain" /></span>))}
+                </span>
+                <span className="block">
+                  <span className="block text-[17px] font-bold leading-tight tracking-[-0.02em] sm:text-[21px]">{c.title}</span>
+                  <span className="mt-1 block text-[13px] text-muted sm:text-[14px]">{c.sub} · {c.n} products</span>
+                </span>
+              </a>
+            </li>
+          ))}
+          {Array.from({ length: 4 }, (_, i) => (
             <li key={i} className="grid aspect-square place-items-center rounded-2xl border border-dashed border-line bg-white/50 p-2 text-center text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted sm:text-[12.5px] sm:tracking-[0.14em]">Adding soon</li>
           ))}
           <li>

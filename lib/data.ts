@@ -53,6 +53,7 @@ export type Product = {
   cat: CategoryId;
   short: string;
   sizes?: string[];
+  groupWord?: string;         // what the first step is called, default "thread type"
   sizeGroups?: SizeGroup[];   // thread type, then the sizes of that type
   features?: string[];
   specs?: [string, string][];
@@ -66,18 +67,18 @@ export type Product = {
 /* Card thumbnail: same 4:3 canvas and margin for every product (public/products/card). */
 export const thumb = (p: { img?: string }) => (p.img ? p.img.replace("/products/", "/products/card/") : undefined);
 
-export const brandName = (p: { brand?: BrandId }) => (p.brand === "mitutoyo" ? "Mitutoyo" : p.brand === "volkel" ? "Völkel" : "Insize");
+export const brandName = (p: { brand?: BrandId }) => (p.brand === "mitutoyo" ? "Mitutoyo" : p.brand === "volkel" ? "Volkel" : "Insize");
 
 /* Brand colours, from each maker's logo. Set on a wrapper so bg-accent / text-accent take the brand colour. */
 export const brandColors: Record<BrandId, { accent: string; soft: string }> = {
   insize: { accent: "#006848", soft: "#dcefe7" },
   mitutoyo: { accent: "#d94a00", soft: "#fdeadc" },
-  volkel: { accent: "#0b6fb3", soft: "#dcebf6" },
+  volkel: { accent: "#111111", soft: "#ececec" },
 };
 export const brandInfo: Record<BrandId, { name: string; logo: string; origin: string; line: string; text: string }> = {
   insize: { name: "Insize", logo: "/brands/insize.png", origin: "Authorized Insize dealer in the UAE", line: "Precision measuring tools", text: "Calipers, micrometers, indicators, height and bore gauges, squares, protractors and welding gauges. Genuine Insize stock at our Sharjah shop, with same-day quotes." },
   mitutoyo: { name: "Mitutoyo", logo: "/brands/mitutoyo.png", origin: "Made in Japan", line: "Japanese precision measuring tools", text: "Absolute Digimatic calipers, micrometers, bore gauges, dial and test indicators, height gauges and magnetic stands. Ask us for price and stock, with same-day quotes." },
-  volkel: { name: "Völkel", logo: "/brands/volkel.png", origin: "Made in Germany", line: "Threading tools", text: "Hand taps, machine taps, dies, tap and die handles and complete sets in metric, imperial and pipe threads. Ask us for price and stock, with same-day quotes." },
+  volkel: { name: "Volkel", logo: "/brands/volkel.png", origin: "Made in Germany", line: "Threading tools", text: "Hand taps, machine taps, dies, tap and die handles and complete sets in metric, imperial and pipe threads. Ask us for price and stock, with same-day quotes." },
 };
 
 export const brandVars = (p: { brand?: BrandId }) => {
@@ -306,365 +307,1477 @@ const insizeProducts: Product[] = [
 ];
 
 const volkelProducts: Product[] = [
-{
-  "id": "volkel-hand-taps",
-  "code": "",
-  "brand": "volkel",
-  "name": "Hand tap sets",
-  "cat": "threading-tools",
-  "short": "Precision hand taps for cutting internal threads in steel, stainless steel, aluminium, brass and copper. 3-piece and 2-piece sets in metric, imperial and pipe threads.",
-  "about": [
-    "Völkel hand tap sets are made for accurate internal thread cutting in steel, stainless steel, aluminium, brass, copper and other machinable metals. They are built for professional engineering and industrial work: reliable cutting, accurate thread profiles and consistent results in the workshop, in maintenance and on the production floor.",
-    "The range covers Metric, Metric Fine, UNC, UNF, UNEF, BSW, BSF, BSP, BSPT, NPT and PG threads, plus left-hand versions in selected standards. Pick a thread type below to see the sizes we can quote, and add the one you need to your quote list."
-  ],
-  "features": [
-    "Metric and imperial thread coverage: Standard, coarse, fine and extra-fine pitches in one range",
-    "Accurate, consistent internal threads: Ground profiles for repeatable results",
-    "2-piece and 3-piece sets: Taper, second and bottoming taps, or roughing and finishing taps",
-    "Through holes and blind holes: Choose the tap style that suits the hole",
-    "Several cutting grades: HSS, HSS-G and HSS-E (cobalt) depending on the series",
-    "Left-hand threads: Available in selected metric, metric fine, UNC and UNF sizes",
-    "Single taps on request: Individual taps are available in selected sizes and standards"
-  ],
-  "specs": [
-    [
-      "Set types",
-      "3-piece and 2-piece sets"
+  {
+    "id": "volkel-hand-taps",
+    "code": "",
+    "brand": "volkel",
+    "name": "Hand tap sets",
+    "cat": "threading-tools",
+    "short": "Precision hand taps for cutting internal threads in steel, stainless steel, aluminium, brass and copper. 3-piece and 2-piece sets in metric, imperial and pipe threads.",
+    "about": [
+      "Volkel hand tap sets are made for accurate internal thread cutting in steel, stainless steel, aluminium, brass, copper and other machinable metals. They are built for professional engineering and industrial work: reliable cutting, accurate thread profiles and consistent results in the workshop, in maintenance and on the production floor.",
+      "The range covers Metric, Metric Fine, UNC, UNF, UNEF, BSW, BSF, BSP, BSPT, NPT and PG threads, plus left-hand versions in selected standards. Pick a thread type below to see the sizes we can quote, and add the one you need to your quote list."
     ],
-    [
-      "Thread types",
-      "11, from Metric to PG"
+    "features": [
+      "Metric and imperial thread coverage: Standard, coarse, fine and extra-fine pitches in one range",
+      "Accurate, consistent internal threads: Ground profiles for repeatable results",
+      "2-piece and 3-piece sets: Taper, second and bottoming taps, or roughing and finishing taps",
+      "Through holes and blind holes: Choose the tap style that suits the hole",
+      "Several cutting grades: HSS, HSS-G and HSS-E (cobalt) depending on the series",
+      "Left-hand threads: Available in selected metric, metric fine, UNC and UNF sizes",
+      "Single taps on request: Individual taps are available in selected sizes and standards"
     ],
-    [
-      "Tool grades",
-      "HSS, HSS-G, HSS-E"
+    "specs": [
+      [
+        "Set types",
+        "3-piece and 2-piece sets"
+      ],
+      [
+        "Thread types",
+        "11, from Metric to PG"
+      ],
+      [
+        "Tool grades",
+        "HSS, HSS-G, HSS-E"
+      ],
+      [
+        "Left-hand",
+        "Selected standards"
+      ],
+      [
+        "3-piece set",
+        "Taper, second, bottoming"
+      ],
+      [
+        "2-piece set",
+        "Roughing, finishing"
+      ],
+      [
+        "Cuts in",
+        "Steel, stainless, aluminium, brass, copper"
+      ],
+      [
+        "Origin",
+        "Made in Germany"
+      ]
     ],
-    [
-      "Left-hand",
-      "Selected standards"
+    "uses": [
+      [
+        "General engineering",
+        "Mechanical workshops and general engineering."
+      ],
+      [
+        "Automotive",
+        "Vehicle and automotive component manufacturing."
+      ],
+      [
+        "Machinery maintenance",
+        "Industrial machinery and equipment upkeep."
+      ],
+      [
+        "Hydraulics and pneumatics",
+        "Threads in hydraulic and pneumatic equipment."
+      ],
+      [
+        "Manufacturing",
+        "Production industries and metal fabrication."
+      ],
+      [
+        "Machining and toolrooms",
+        "Machining shops, toolrooms and maintenance departments."
+      ],
+      [
+        "Electrical",
+        "Cable gland and conduit threads (PG)."
+      ],
+      [
+        "Pipe fittings",
+        "Industrial fluid systems and pipe threads (BSP, BSPT, NPT)."
+      ]
     ],
-    [
-      "3-piece set",
-      "Taper, second, bottoming"
+    "tags": [
+      "tap",
+      "taps",
+      "hand tap",
+      "thread",
+      "threading",
+      "tapping",
+      "volkel",
+      "volkel",
+      "metric",
+      "UNC",
+      "BSP",
+      "NPT"
     ],
-    [
-      "2-piece set",
-      "Roughing, finishing"
+    "img": "/products/volkel-hand-taps.jpg",
+    "imgs": [
+      "/products/volkel-hand-taps-2.jpg",
+      "/products/volkel-hand-taps-3.jpg"
     ],
-    [
-      "Cuts in",
-      "Steel, stainless, aluminium, brass, copper"
-    ],
-    [
-      "Origin",
-      "Made in Germany"
+    "sizeGroups": [
+      {
+        "label": "Metric Coarse (M)",
+        "short": "Metric Coarse",
+        "note": "ISO metric thread, standard coarse pitch. Range runs from M1 to M110 depending on the series.",
+        "sizes": [
+          "M2",
+          "M3",
+          "M3.5",
+          "M4",
+          "M4.5",
+          "M5",
+          "M6",
+          "M7",
+          "M8",
+          "M9",
+          "M10",
+          "M11",
+          "M12",
+          "M14",
+          "M16",
+          "M18",
+          "M20",
+          "M22",
+          "M24",
+          "M25",
+          "M26",
+          "M27",
+          "M28",
+          "M30",
+          "M32",
+          "M33",
+          "M35",
+          "M36",
+          "M38",
+          "M39",
+          "M40",
+          "M42",
+          "M45",
+          "M48",
+          "M50",
+          "M52",
+          "M56",
+          "M60"
+        ]
+      },
+      {
+        "label": "Metric Fine (MF)",
+        "short": "Metric Fine",
+        "note": "Fine pitch metric thread.",
+        "sizes": [
+          "M3 × 0.35",
+          "M4 × 0.5",
+          "M5 × 0.5",
+          "M6 × 0.5",
+          "M6 × 0.75",
+          "M8 × 0.75",
+          "M8 × 1.0",
+          "M10 × 0.75",
+          "M10 × 1.0",
+          "M12 × 1.0",
+          "M12 × 1.25",
+          "M14 × 1.0",
+          "M14 × 1.25",
+          "M16 × 1.0",
+          "M16 × 1.5",
+          "M18 × 1.0",
+          "M18 × 1.5",
+          "M20 × 1.0",
+          "M20 × 1.5",
+          "M22 × 1.0",
+          "M22 × 1.5",
+          "M24 × 1.0",
+          "M24 × 1.5"
+        ]
+      },
+      {
+        "label": "UNC",
+        "short": "UNC",
+        "note": "Unified National Coarse.",
+        "sizes": [
+          "No. 1-64",
+          "No. 2-56",
+          "No. 3-48",
+          "No. 4-40",
+          "No. 5-40",
+          "No. 6-32",
+          "No. 8-32",
+          "No. 10-24",
+          "No. 12-24",
+          "1/4\"-20",
+          "5/16\"-18",
+          "3/8\"-16",
+          "7/16\"-14",
+          "1/2\"-13",
+          "9/16\"-12",
+          "5/8\"-11",
+          "3/4\"-10",
+          "7/8\"-9",
+          "1\"-8"
+        ]
+      },
+      {
+        "label": "UNF",
+        "short": "UNF",
+        "note": "Unified National Fine.",
+        "sizes": [
+          "No. 1-72",
+          "No. 2-64",
+          "No. 3-56",
+          "No. 4-48",
+          "No. 5-44",
+          "No. 6-40",
+          "No. 8-36",
+          "No. 10-32",
+          "No. 12-28",
+          "1/4\"-28",
+          "5/16\"-24",
+          "3/8\"-24",
+          "7/16\"-20",
+          "1/2\"-20",
+          "9/16\"-18",
+          "5/8\"-18",
+          "3/4\"-16",
+          "7/8\"-14",
+          "1\"-12"
+        ]
+      },
+      {
+        "label": "UNEF",
+        "short": "UNEF",
+        "note": "Unified National Extra Fine. Other sizes are available on request.",
+        "sizes": [
+          "1/4\"-32",
+          "5/16\"-32",
+          "3/8\"-32",
+          "7/16\"-28",
+          "1/2\"-28",
+          "9/16\"-24",
+          "5/8\"-24",
+          "3/4\"-20"
+        ]
+      },
+      {
+        "label": "BSW",
+        "short": "BSW",
+        "note": "British Standard Whitworth, imperial coarse thread.",
+        "sizes": [
+          "1/8\"",
+          "3/16\"",
+          "1/4\"",
+          "5/16\"",
+          "3/8\"",
+          "7/16\"",
+          "1/2\"",
+          "9/16\"",
+          "5/8\"",
+          "3/4\"",
+          "7/8\"",
+          "1\"",
+          "1-1/8\"",
+          "1-1/4\""
+        ]
+      },
+      {
+        "label": "BSF",
+        "short": "BSF",
+        "note": "British Standard Fine, imperial fine pitch thread.",
+        "sizes": [
+          "1/4\"",
+          "5/16\"",
+          "3/8\"",
+          "7/16\"",
+          "1/2\"",
+          "9/16\"",
+          "5/8\"",
+          "3/4\"",
+          "7/8\"",
+          "1\""
+        ]
+      },
+      {
+        "label": "BSP / G",
+        "short": "BSP (G)",
+        "note": "British Standard Pipe, parallel.",
+        "sizes": [
+          "1/8\"",
+          "1/4\"",
+          "3/8\"",
+          "1/2\"",
+          "5/8\"",
+          "3/4\"",
+          "1\"",
+          "1-1/4\"",
+          "1-1/2\"",
+          "2\"",
+          "2-1/2\"",
+          "3\""
+        ]
+      },
+      {
+        "label": "BSPT",
+        "short": "BSPT",
+        "note": "British Standard Pipe, taper. Other sizes are available on request.",
+        "sizes": [
+          "1/8\"",
+          "1/4\"",
+          "3/8\"",
+          "1/2\"",
+          "3/4\"",
+          "1\"",
+          "1-1/4\"",
+          "1-1/2\"",
+          "2\""
+        ]
+      },
+      {
+        "label": "NPT",
+        "short": "NPT",
+        "note": "National Pipe Taper.",
+        "sizes": [
+          "1/16\"",
+          "1/8\"",
+          "1/4\"",
+          "3/8\"",
+          "1/2\"",
+          "3/4\"",
+          "1\"",
+          "1-1/4\"",
+          "1-1/2\"",
+          "2\"",
+          "2-1/2\"",
+          "3\""
+        ]
+      },
+      {
+        "label": "PG",
+        "short": "PG",
+        "note": "Panzer-Gewinde, for cable glands and conduit.",
+        "sizes": [
+          "PG7",
+          "PG9",
+          "PG11",
+          "PG13.5",
+          "PG16",
+          "PG21",
+          "PG29",
+          "PG36",
+          "PG42"
+        ]
+      }
     ]
-  ],
-  "uses": [
-    [
-      "General engineering",
-      "Mechanical workshops and general engineering."
+  },
+  {
+    "id": "volkel-machine-taps",
+    "code": "",
+    "brand": "volkel",
+    "name": "Machine taps",
+    "cat": "threading-tools",
+    "short": "Precision machine taps for cutting internal threads on tapping machines, CNC machines, machining centres and drilling machines, in metric, imperial and pipe threads.",
+    "about": [
+      "Volkel machine taps are made for accurate, efficient internal thread production on tapping machines, CNC machines, machining centres, drilling machines and other industrial equipment. They give consistent thread quality, reliable cutting and good dimensional accuracy.",
+      "The range covers Metric, Metric Fine, UNC, UNF, UNEF, BSW, BSF, G (BSP), Rc (BSPT), NPT and PG threads, with left-hand versions in selected standards. They come in different cutting geometries, lengths, tolerances and surface treatments for through holes and blind holes. Pick a thread type below to see the sizes we can quote."
     ],
-    [
-      "Automotive",
-      "Vehicle and automotive component manufacturing."
+    "features": [
+      "Built for machine use: Tapping machines, CNC, machining centres and drilling machines",
+      "Metric and imperial coverage: Coarse, fine and extra-fine pitches in one range",
+      "Through holes and blind holes: Different cutting geometries to suit the hole",
+      "Consistent thread quality: Reliable cutting and accurate dimensions",
+      "Surface treatments: Bright and treated finishes, depending on the series",
+      "Left-hand threads: Available in selected standards",
+      "Wide size range: M1 × 0.25 up to M52 × 5.0 in metric coarse"
     ],
-    [
-      "Machinery maintenance",
-      "Industrial machinery and equipment upkeep."
+    "specs": [
+      [
+        "Machine types",
+        "Tapping, CNC, drilling, machining centres"
+      ],
+      [
+        "Thread types",
+        "11, from Metric to PG"
+      ],
+      [
+        "Metric range",
+        "M1 × 0.25 to M52 × 5.0"
+      ],
+      [
+        "Left-hand",
+        "Selected standards"
+      ],
+      [
+        "Holes",
+        "Through and blind"
+      ],
+      [
+        "Surface",
+        "Bright and treated"
+      ],
+      [
+        "Standards",
+        "ISO, DIN, ANSI, BS, JIS"
+      ],
+      [
+        "Origin",
+        "Made in Germany"
+      ]
     ],
-    [
-      "Hydraulics and pneumatics",
-      "Threads in hydraulic and pneumatic equipment."
+    "uses": [
+      [
+        "General engineering",
+        "Mechanical workshops and production."
+      ],
+      [
+        "Automotive",
+        "Vehicle and component manufacturing."
+      ],
+      [
+        "Machining",
+        "CNC and machining centre tapping."
+      ],
+      [
+        "Hydraulics and pneumatics",
+        "Threads in fluid power equipment."
+      ],
+      [
+        "Metal fabrication",
+        "Fabrication and production lines."
+      ],
+      [
+        "Electrical",
+        "Cable gland and conduit threads (PG)."
+      ],
+      [
+        "Pipe fittings",
+        "Pipe threads (G, Rc, NPT)."
+      ],
+      [
+        "Maintenance",
+        "Toolrooms and maintenance departments."
+      ]
     ],
-    [
-      "Manufacturing",
-      "Production industries and metal fabrication."
+    "tags": [
+      "tap",
+      "taps",
+      "machine tap",
+      "spiral flute",
+      "thread",
+      "threading",
+      "tapping",
+      "volkel",
+      "volkel",
+      "CNC"
     ],
-    [
-      "Machining and toolrooms",
-      "Machining shops, toolrooms and maintenance departments."
+    "img": "/products/volkel-machine-taps.jpg",
+    "imgs": [
+      "/products/volkel-machine-taps-2.jpg",
+      "/products/volkel-machine-taps-3.jpg"
     ],
-    [
-      "Electrical",
-      "Cable gland and conduit threads (PG)."
-    ],
-    [
-      "Pipe fittings",
-      "Industrial fluid systems and pipe threads (BSP, BSPT, NPT)."
+    "sizeGroups": [
+      {
+        "label": "Metric Coarse (M)",
+        "short": "Metric Coarse",
+        "note": "ISO metric thread, standard coarse pitch. M1 × 0.25 up to M52 × 5.0.",
+        "sizes": [
+          "M1 × 0.25",
+          "M1.1 × 0.25",
+          "M1.2 × 0.25",
+          "M1.4 × 0.3",
+          "M1.6 × 0.35",
+          "M1.7 × 0.35",
+          "M1.8 × 0.35",
+          "M2 × 0.4",
+          "M2.3 × 0.4",
+          "M2.5 × 0.45",
+          "M2.6 × 0.45",
+          "M3 × 0.5",
+          "M3.5 × 0.6",
+          "M4 × 0.7",
+          "M4.5 × 0.75",
+          "M5 × 0.8",
+          "M6 × 1.0",
+          "M7 × 1.0",
+          "M8 × 1.25",
+          "M9 × 1.25",
+          "M10 × 1.5",
+          "M11 × 1.5",
+          "M12 × 1.75",
+          "M14 × 2.0",
+          "M16 × 2.0",
+          "M18 × 2.5",
+          "M20 × 2.5",
+          "M22 × 2.5",
+          "M24 × 3.0",
+          "M27 × 3.0",
+          "M30 × 3.5",
+          "M33 × 3.5",
+          "M36 × 4.0",
+          "M39 × 4.0",
+          "M42 × 4.5",
+          "M45 × 4.5",
+          "M48 × 5.0",
+          "M52 × 5.0"
+        ]
+      },
+      {
+        "label": "Metric Fine (MF)",
+        "short": "Metric Fine",
+        "note": "Fine pitch metric thread.",
+        "sizes": [
+          "M6 × 0.75",
+          "M8 × 0.75",
+          "M8 × 1.0",
+          "M10 × 0.75",
+          "M10 × 1.0",
+          "M12 × 1.0",
+          "M12 × 1.25",
+          "M14 × 1.0",
+          "M14 × 1.25",
+          "M16 × 1.0",
+          "M16 × 1.5",
+          "M18 × 1.5",
+          "M20 × 1.0",
+          "M20 × 1.5",
+          "M24 × 1.5"
+        ]
+      },
+      {
+        "label": "UNC",
+        "short": "UNC",
+        "note": "Unified National Coarse.",
+        "sizes": [
+          "No. 1-64",
+          "No. 2-56",
+          "No. 3-48",
+          "No. 4-40",
+          "No. 5-40",
+          "No. 6-32",
+          "No. 8-32",
+          "No. 10-24",
+          "No. 12-24",
+          "1/4\"-20",
+          "5/16\"-18",
+          "3/8\"-16",
+          "7/16\"-14",
+          "1/2\"-13",
+          "9/16\"-12",
+          "5/8\"-11",
+          "3/4\"-10",
+          "7/8\"-9",
+          "1\"-8"
+        ]
+      },
+      {
+        "label": "UNF",
+        "short": "UNF",
+        "note": "Unified National Fine.",
+        "sizes": [
+          "No. 1-72",
+          "No. 2-64",
+          "No. 3-56",
+          "No. 4-48",
+          "No. 5-44",
+          "No. 6-40",
+          "No. 8-36",
+          "No. 10-32",
+          "No. 12-28",
+          "1/4\"-28",
+          "5/16\"-24",
+          "3/8\"-24",
+          "7/16\"-20",
+          "1/2\"-20",
+          "9/16\"-18",
+          "5/8\"-18",
+          "3/4\"-16",
+          "7/8\"-14",
+          "1\"-12"
+        ]
+      },
+      {
+        "label": "UNEF",
+        "short": "UNEF",
+        "note": "Unified National Extra Fine.",
+        "sizes": [
+          "1/4\"-32",
+          "5/16\"-32",
+          "3/8\"-32",
+          "7/16\"-28",
+          "1/2\"-28",
+          "9/16\"-24",
+          "5/8\"-24",
+          "3/4\"-20"
+        ]
+      },
+      {
+        "label": "BSW",
+        "short": "BSW",
+        "note": "British Standard Whitworth, imperial coarse thread.",
+        "sizes": [
+          "1/8\"",
+          "3/16\"",
+          "1/4\"",
+          "5/16\"",
+          "3/8\"",
+          "7/16\"",
+          "1/2\"",
+          "9/16\"",
+          "5/8\"",
+          "3/4\"",
+          "7/8\"",
+          "1\"",
+          "1-1/8\"",
+          "1-1/4\""
+        ]
+      },
+      {
+        "label": "BSF",
+        "short": "BSF",
+        "note": "British Standard Fine, imperial fine pitch thread.",
+        "sizes": [
+          "1/4\"",
+          "5/16\"",
+          "3/8\"",
+          "7/16\"",
+          "1/2\"",
+          "9/16\"",
+          "5/8\"",
+          "3/4\"",
+          "7/8\"",
+          "1\""
+        ]
+      },
+      {
+        "label": "G (BSP)",
+        "short": "BSP (G)",
+        "note": "British Standard Pipe, parallel.",
+        "sizes": [
+          "G 1/8",
+          "G 1/4",
+          "G 3/8",
+          "G 1/2",
+          "G 5/8",
+          "G 3/4",
+          "G 1",
+          "G 1-1/4",
+          "G 1-1/2",
+          "G 2"
+        ]
+      },
+      {
+        "label": "Rc (BSPT)",
+        "short": "BSPT (Rc)",
+        "note": "British Standard Pipe, taper.",
+        "sizes": [
+          "Rc 1/8",
+          "Rc 1/4",
+          "Rc 3/8",
+          "Rc 1/2",
+          "Rc 3/4",
+          "Rc 1",
+          "Rc 1-1/4",
+          "Rc 1-1/2"
+        ]
+      },
+      {
+        "label": "NPT",
+        "short": "NPT",
+        "note": "National Pipe Taper. Other sizes are available.",
+        "sizes": [
+          "1/16\"",
+          "1/8\"",
+          "1/4\"",
+          "3/8\"",
+          "1/2\"",
+          "3/4\"",
+          "1\"",
+          "1-1/4\"",
+          "1-1/2\"",
+          "2\""
+        ]
+      },
+      {
+        "label": "PG",
+        "short": "PG",
+        "note": "Panzer-Gewinde, for cable glands and conduit.",
+        "sizes": [
+          "PG7",
+          "PG9",
+          "PG11",
+          "PG13.5",
+          "PG16",
+          "PG21",
+          "PG29",
+          "PG36",
+          "PG42"
+        ]
+      }
     ]
-  ],
-  "tags": [
-    "tap",
-    "taps",
-    "hand tap",
-    "thread",
-    "threading",
-    "tapping",
-    "volkel",
-    "völkel",
-    "metric",
-    "UNC",
-    "BSP",
-    "NPT"
-  ],
-  "img": "/products/volkel-hand-taps.jpg",
-  "imgs": [
-    "/products/volkel-hand-taps-2.jpg"
-  ],
-  "sizeGroups": [
-    {
-      "label": "Metric Coarse (M)",
-      "short": "Metric Coarse",
-      "note": "ISO metric thread, standard coarse pitch. Range runs from M1 to M110 depending on the series.",
-      "sizes": [
-        "M2",
-        "M3",
-        "M3.5",
-        "M4",
-        "M4.5",
-        "M5",
-        "M6",
-        "M7",
-        "M8",
-        "M9",
-        "M10",
-        "M11",
-        "M12",
-        "M14",
-        "M16",
-        "M18",
-        "M20",
-        "M22",
-        "M24",
-        "M25",
-        "M26",
-        "M27",
-        "M28",
-        "M30",
-        "M32",
-        "M33",
-        "M35",
-        "M36",
-        "M38",
-        "M39",
-        "M40",
-        "M42",
-        "M45",
-        "M48",
-        "M50",
-        "M52",
-        "M56",
-        "M60"
+  },
+  {
+    "id": "volkel-dies",
+    "code": "",
+    "brand": "volkel",
+    "name": "Dies",
+    "cat": "threading-tools",
+    "short": "Round dies and hexagon die nuts for cutting external threads on bolts, rods, shafts and pipes, in metric, imperial and pipe threads.",
+    "about": [
+      "Volkel dies cut accurate external threads on bolts, rods, shafts, pipes and other round workpieces. They are made for professional engineering, machining, maintenance and industrial work, with reliable cutting and consistent thread profiles.",
+      "The range includes solid round dies (Form B), split adjustable round dies (Form A), hexagon die nuts and square dies, in HSS, HSS-E and HSSE-VAP. It covers Metric, Metric Fine, UNC, UNF, UNEF, BSW, BSF, G (BSP), R (BSPT), NPT and PG threads, plus selected left-hand dies. Pick a thread type below to see the sizes we can quote."
+    ],
+    "features": [
+      "Round dies, Form B (solid): General threading and production work",
+      "Round dies, Form A (split): Adjust the cutting diameter for finishing and correction",
+      "Hexagon die nuts: Turned with a spanner, to repair damaged threads in tight spots",
+      "Cutting grades: HSS, HSS-E (cobalt) and HSSE-VAP (steam tempered)",
+      "Metric and imperial coverage: Coarse, fine and extra-fine pitches",
+      "Pipe and conduit threads: G (BSP), R (BSPT), NPT and PG",
+      "Left-hand threads: Selected left-hand dies on request"
+    ],
+    "specs": [
+      [
+        "Die types",
+        "Round (solid, split), hex nut, square"
+      ],
+      [
+        "Thread types",
+        "11, from Metric to PG"
+      ],
+      [
+        "Tool grades",
+        "HSS, HSS-E, HSSE-VAP"
+      ],
+      [
+        "Left-hand",
+        "Selected sizes"
+      ],
+      [
+        "Metric range",
+        "M0.8 to M100"
+      ],
+      [
+        "Standards",
+        "DIN 223, DIN EN 22568, DIN 382"
+      ],
+      [
+        "Surface",
+        "Bright, steam tempered (VAP)"
+      ],
+      [
+        "Origin",
+        "Made in Germany"
       ]
-    },
-    {
-      "label": "Metric Fine (MF)",
-      "short": "Metric Fine",
-      "note": "Fine pitch metric thread.",
-      "sizes": [
-        "M3 × 0.35",
-        "M4 × 0.5",
-        "M5 × 0.5",
-        "M6 × 0.5",
-        "M6 × 0.75",
-        "M8 × 0.75",
-        "M8 × 1.0",
-        "M10 × 0.75",
-        "M10 × 1.0",
-        "M12 × 1.0",
-        "M12 × 1.25",
-        "M14 × 1.0",
-        "M14 × 1.25",
-        "M16 × 1.0",
-        "M16 × 1.5",
-        "M18 × 1.0",
-        "M18 × 1.5",
-        "M20 × 1.0",
-        "M20 × 1.5",
-        "M22 × 1.0",
-        "M22 × 1.5",
-        "M24 × 1.0",
-        "M24 × 1.5"
+    ],
+    "uses": [
+      [
+        "General engineering",
+        "Mechanical workshops and machining."
+      ],
+      [
+        "Automotive",
+        "Vehicle and component manufacturing."
+      ],
+      [
+        "Machinery maintenance",
+        "Industrial equipment upkeep."
+      ],
+      [
+        "Hydraulics and pneumatics",
+        "Threads on fluid power parts."
+      ],
+      [
+        "Metal fabrication",
+        "Production and fabrication."
+      ],
+      [
+        "Thread repair",
+        "Restoring damaged external threads."
+      ],
+      [
+        "Electrical",
+        "Conduit and cable gland threads (PG)."
+      ],
+      [
+        "Pipe fittings",
+        "External pipe threads."
       ]
-    },
-    {
-      "label": "UNC",
-      "short": "UNC",
-      "note": "Unified National Coarse.",
-      "sizes": [
-        "No. 1-64",
-        "No. 2-56",
-        "No. 3-48",
-        "No. 4-40",
-        "No. 5-40",
-        "No. 6-32",
-        "No. 8-32",
-        "No. 10-24",
-        "No. 12-24",
-        "1/4\"-20",
-        "5/16\"-18",
-        "3/8\"-16",
-        "7/16\"-14",
-        "1/2\"-13",
-        "9/16\"-12",
-        "5/8\"-11",
-        "3/4\"-10",
-        "7/8\"-9",
-        "1\"-8"
+    ],
+    "tags": [
+      "die",
+      "dies",
+      "round die",
+      "hexagon die",
+      "thread",
+      "threading",
+      "external thread",
+      "volkel",
+      "volkel",
+      "metric",
+      "UNC",
+      "BSP"
+    ],
+    "img": "/products/volkel-dies.jpg",
+    "imgs": [
+      "/products/volkel-dies-2.jpg",
+      "/products/volkel-dies-3.jpg"
+    ],
+    "sizeGroups": [
+      {
+        "label": "Metric Coarse (M)",
+        "short": "Metric Coarse",
+        "note": "ISO metric thread. M0.8 to M100 depending on the die series.",
+        "sizes": [
+          "M0.8",
+          "M1",
+          "M1.2",
+          "M1.4",
+          "M1.6",
+          "M1.8",
+          "M2",
+          "M2.2",
+          "M2.5",
+          "M3",
+          "M3.5",
+          "M4",
+          "M4.5",
+          "M5",
+          "M6",
+          "M7",
+          "M8",
+          "M9",
+          "M10",
+          "M11",
+          "M12",
+          "M14",
+          "M16",
+          "M18",
+          "M20",
+          "M22",
+          "M24",
+          "M25",
+          "M26",
+          "M27",
+          "M28",
+          "M30",
+          "M32",
+          "M33",
+          "M35",
+          "M36",
+          "M38",
+          "M39",
+          "M40",
+          "M42",
+          "M45",
+          "M48",
+          "M50",
+          "M52",
+          "M56",
+          "M60",
+          "M64",
+          "M68",
+          "M72",
+          "M76",
+          "M80",
+          "M90",
+          "M100"
+        ]
+      },
+      {
+        "label": "Metric Fine (MF)",
+        "short": "Metric Fine",
+        "note": "Fine pitch metric thread. Sizes up to M110 × 4.0 on request.",
+        "sizes": [
+          "M3 × 0.35",
+          "M4 × 0.5",
+          "M5 × 0.5",
+          "M6 × 0.5",
+          "M6 × 0.75",
+          "M8 × 0.75",
+          "M8 × 1.0",
+          "M10 × 0.75",
+          "M10 × 1.0",
+          "M12 × 1.0",
+          "M12 × 1.25",
+          "M14 × 1.0",
+          "M14 × 1.25",
+          "M16 × 1.0",
+          "M16 × 1.5",
+          "M18 × 1.0",
+          "M18 × 1.5",
+          "M20 × 1.0",
+          "M20 × 1.5",
+          "M22 × 1.0",
+          "M22 × 1.5",
+          "M24 × 1.0",
+          "M24 × 1.5",
+          "M27 × 1.0",
+          "M27 × 2.0",
+          "M30 × 1.0",
+          "M30 × 2.0"
+        ]
+      },
+      {
+        "label": "UNC",
+        "short": "UNC",
+        "note": "Unified National Coarse.",
+        "sizes": [
+          "No. 1-64",
+          "No. 2-56",
+          "No. 3-48",
+          "No. 4-40",
+          "No. 5-40",
+          "No. 6-32",
+          "No. 8-32",
+          "No. 10-24",
+          "No. 12-24",
+          "1/4\"-20",
+          "5/16\"-18",
+          "3/8\"-16",
+          "7/16\"-14",
+          "1/2\"-13",
+          "9/16\"-12",
+          "5/8\"-11",
+          "3/4\"-10",
+          "7/8\"-9",
+          "1\"-8"
+        ]
+      },
+      {
+        "label": "UNF",
+        "short": "UNF",
+        "note": "Unified National Fine.",
+        "sizes": [
+          "No. 1-72",
+          "No. 2-64",
+          "No. 3-56",
+          "No. 4-48",
+          "No. 5-44",
+          "No. 6-40",
+          "No. 8-36",
+          "No. 10-32",
+          "No. 12-28",
+          "1/4\"-28",
+          "5/16\"-24",
+          "3/8\"-24",
+          "7/16\"-20",
+          "1/2\"-20",
+          "9/16\"-18",
+          "5/8\"-18",
+          "3/4\"-16",
+          "7/8\"-14",
+          "1\"-12"
+        ]
+      },
+      {
+        "label": "UNEF",
+        "short": "UNEF",
+        "note": "Unified National Extra Fine.",
+        "sizes": [
+          "1/4\"-32",
+          "5/16\"-32",
+          "3/8\"-32",
+          "7/16\"-28",
+          "1/2\"-28",
+          "9/16\"-24",
+          "5/8\"-24",
+          "3/4\"-20"
+        ]
+      },
+      {
+        "label": "BSW",
+        "short": "BSW",
+        "note": "British Standard Whitworth, imperial coarse thread. Larger sizes are available.",
+        "sizes": [
+          "1/8\"",
+          "3/16\"",
+          "1/4\"",
+          "5/16\"",
+          "3/8\"",
+          "7/16\"",
+          "1/2\"",
+          "9/16\"",
+          "5/8\"",
+          "3/4\"",
+          "7/8\"",
+          "1\"",
+          "1-1/8\"",
+          "1-1/4\""
+        ]
+      },
+      {
+        "label": "BSF",
+        "short": "BSF",
+        "note": "British Standard Fine, imperial fine pitch thread.",
+        "sizes": [
+          "1/4\"",
+          "5/16\"",
+          "3/8\"",
+          "7/16\"",
+          "1/2\"",
+          "9/16\"",
+          "5/8\"",
+          "3/4\"",
+          "7/8\"",
+          "1\""
+        ]
+      },
+      {
+        "label": "G (BSP)",
+        "short": "BSP (G)",
+        "note": "British Standard Pipe, parallel.",
+        "sizes": [
+          "G 1/8",
+          "G 1/4",
+          "G 3/8",
+          "G 1/2",
+          "G 5/8",
+          "G 3/4",
+          "G 1",
+          "G 1-1/4",
+          "G 1-1/2",
+          "G 2"
+        ]
+      },
+      {
+        "label": "R (BSPT)",
+        "short": "BSPT (R)",
+        "note": "British Standard Pipe, taper.",
+        "sizes": [
+          "R 1/8",
+          "R 1/4",
+          "R 3/8",
+          "R 1/2",
+          "R 3/4",
+          "R 1",
+          "R 1-1/4",
+          "R 1-1/2"
+        ]
+      },
+      {
+        "label": "NPT",
+        "short": "NPT",
+        "note": "National Pipe Taper.",
+        "sizes": [
+          "1/16\"",
+          "1/8\"",
+          "1/4\"",
+          "3/8\"",
+          "1/2\"",
+          "3/4\"",
+          "1\"",
+          "1-1/4\"",
+          "1-1/2\"",
+          "2\""
+        ]
+      },
+      {
+        "label": "PG",
+        "short": "PG",
+        "note": "Panzer-Gewinde, for cable glands and conduit.",
+        "sizes": [
+          "PG7",
+          "PG9",
+          "PG11",
+          "PG13.5",
+          "PG16",
+          "PG21",
+          "PG29",
+          "PG36",
+          "PG42"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "volkel-tap-handles",
+    "code": "",
+    "brand": "volkel",
+    "name": "Tap handles and wrenches",
+    "cat": "threading-tools",
+    "short": "Adjustable tap wrenches, ratchet tap holders and tap extensions for turning hand taps by hand.",
+    "about": [
+      "Volkel tap wrenches hold the square shank of a hand tap and give you controlled turning force and good alignment while you cut an internal thread. They are made for workshops, engineering, maintenance and industrial work.",
+      "The adjustable tap wrenches follow DIN 1814, in sizes No. 0 to No. 9 for tap squares from 2.0 mm to 50 mm. They come in steel and in lighter zinc die-cast. Ratchet tap holders (square capacity 2.4 to 8.0 mm, for M3 to M12 taps) work in tight spaces, and tap extensions (DIN 377, 2.1 to 32 mm) reach deep or recessed holes. Choose the size below; ask us for ratchet holders and extensions."
+    ],
+    "features": [
+      "Adjustable jaws: Fit different tap square sizes",
+      "Steel and zinc die-cast: Robust steel for regular use, lighter zinc for occasional work",
+      "Sizes No. 0 to No. 9: Square capacity from 2.0 mm to 50 mm",
+      "Ratchet tap holders: For tight spaces, right and left hand, reversible",
+      "Tap extensions: DIN 377, to reach deep and recessed holes",
+      "Controlled manual operation: Handles made for steady turning",
+      "Made to DIN: DIN 1814 wrenches, DIN 377 extensions"
+    ],
+    "specs": [
+      [
+        "Wrench sizes",
+        "No. 0 to No. 9"
+      ],
+      [
+        "Square capacity",
+        "2.0 to 50 mm"
+      ],
+      [
+        "Materials",
+        "Steel, zinc die-cast"
+      ],
+      [
+        "Standard",
+        "DIN 1814"
+      ],
+      [
+        "Ratchet holder",
+        "2.4 to 8.0 mm square"
+      ],
+      [
+        "Extensions",
+        "DIN 377, 2.1 to 32 mm"
+      ],
+      [
+        "Taps covered",
+        "M1 to M110"
+      ],
+      [
+        "Origin",
+        "Made in Germany"
       ]
-    },
-    {
-      "label": "UNF",
-      "short": "UNF",
-      "note": "Unified National Fine.",
-      "sizes": [
-        "No. 1-72",
-        "No. 2-64",
-        "No. 3-56",
-        "No. 4-48",
-        "No. 5-44",
-        "No. 6-40",
-        "No. 8-36",
-        "No. 10-32",
-        "No. 12-28",
-        "1/4\"-28",
-        "5/16\"-24",
-        "3/8\"-24",
-        "7/16\"-20",
-        "1/2\"-20",
-        "9/16\"-18",
-        "5/8\"-18",
-        "3/4\"-16",
-        "7/8\"-14",
-        "1\"-12"
+    ],
+    "uses": [
+      [
+        "Workshops",
+        "Mechanical engineering and metalworking."
+      ],
+      [
+        "Automotive",
+        "Maintenance and repair."
+      ],
+      [
+        "Machinery maintenance",
+        "Industrial equipment upkeep."
+      ],
+      [
+        "Toolrooms",
+        "Toolrooms and maintenance departments."
+      ],
+      [
+        "Deep holes",
+        "Tap extensions for recessed threads."
+      ],
+      [
+        "Tight spaces",
+        "Ratchet holders where a wrench cannot turn."
       ]
-    },
-    {
-      "label": "UNEF",
-      "short": "UNEF",
-      "note": "Unified National Extra Fine. Other sizes are available on request.",
-      "sizes": [
-        "1/4\"-32",
-        "5/16\"-32",
-        "3/8\"-32",
-        "7/16\"-28",
-        "1/2\"-28",
-        "9/16\"-24",
-        "5/8\"-24",
-        "3/4\"-20"
+    ],
+    "tags": [
+      "tap wrench",
+      "tap handle",
+      "t handle",
+      "ratchet",
+      "tap holder",
+      "tap extension",
+      "wrench",
+      "volkel",
+      "volkel",
+      "DIN 1814"
+    ],
+    "img": "/products/volkel-tap-handles.jpg",
+    "imgs": [
+      "/products/volkel-tap-handles-2.jpg"
+    ],
+    "groupWord": "material",
+    "sizeGroups": [
+      {
+        "label": "Steel adjustable",
+        "short": "Steel wrench",
+        "note": "Robust, for regular workshop use and large taps. Suits metric taps as shown.",
+        "sizes": [
+          "No. 0 · M1–M8 · 130 mm · Art. 14000",
+          "No. 1 · M1–M10 · 188 mm · Art. 14010",
+          "No. 1½ · M1–M12 · 215 mm · Art. 14015",
+          "No. 2 · M4–M12 · 280 mm · Art. 14020",
+          "No. 3 · M5–M20 · 380 mm · Art. 14030",
+          "No. 4 · M11–M27 · 500 mm · Art. 14040",
+          "No. 5 · M13–M32 · 700 mm · Art. 14050",
+          "No. 6 · M18–M42 · 1,000 mm · Art. 14060",
+          "No. 7 · M27–M52 · 1,250 mm · Art. 14070",
+          "No. 8 · M27–M64 · 1,250 mm · Art. 14080",
+          "No. 9 · M39–M110 · 1,300 mm · Art. 14090"
+        ]
+      },
+      {
+        "label": "Zinc die-cast adjustable",
+        "short": "Zinc wrench",
+        "note": "Lighter, for general and occasional threading. Suits metric taps as shown.",
+        "sizes": [
+          "No. 0 · M1–M8 · 130 mm · Art. 13000",
+          "No. 1 · M1–M10 · 176 mm · Art. 13010",
+          "No. 1½ · M1–M12 · 176 mm · Art. 13015",
+          "No. 2 · M4–M12 · 280 mm · Art. 13020",
+          "No. 3 · M5–M20 · 380 mm · Art. 13030",
+          "No. 4 · M11–M27 · 505 mm · Art. 13040",
+          "No. 5 L · M13–M32 · 700 mm · Art. 13050"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "volkel-die-handles",
+    "code": "",
+    "brand": "volkel",
+    "name": "Die handles (die stocks)",
+    "cat": "threading-tools",
+    "short": "Die stocks that hold round threading dies for cutting external threads by hand, in zinc die-cast, steel and inch sizes.",
+    "about": [
+      "Volkel die handles, also called die stocks or die holders, hold a round die firmly and guide it while you cut an external thread on a rod, bolt or shaft. They give stable, controlled turning force and good alignment.",
+      "The range has zinc die-cast die stocks (DIN 225, 13 metric sizes), steel die stocks for larger dies up to 160 mm, and inch die stocks with 3 clamping screws. They fit round dies made to DIN 223 and DIN EN 22568. Choose the size below."
+    ],
+    "features": [
+      "Zinc die-cast die stocks: Light, for general threading, 16 to 65 mm dies",
+      "Steel die stocks: Strong, for large dies from 45 to 160 mm",
+      "Inch die stocks: 3 clamping screws, 13/16\" to 4\" dies",
+      "Secure clamping: Several fixing screws hold the die",
+      "Long handles: For steady manual threading",
+      "Made to DIN: DIN 225, DIN EN 22568, DIN 223 dies",
+      "Many sizes: 39 die stock sizes listed"
+    ],
+    "specs": [
+      [
+        "Types",
+        "Zinc die-cast, steel, inch"
+      ],
+      [
+        "Die sizes",
+        "16 to 160 mm, 13/16\" to 4\""
+      ],
+      [
+        "Standards",
+        "DIN 225, DIN EN 22568"
+      ],
+      [
+        "Fits dies",
+        "DIN 223 round dies"
+      ],
+      [
+        "Zinc range",
+        "16 × 5 to 65 × 25 mm"
+      ],
+      [
+        "Steel range",
+        "45 × 18 to 160 × 25 mm"
+      ],
+      [
+        "Inch range",
+        "13/16\" to 4\""
+      ],
+      [
+        "Origin",
+        "Made in Germany"
       ]
-    },
-    {
-      "label": "BSW",
-      "short": "BSW",
-      "note": "British Standard Whitworth, imperial coarse thread.",
-      "sizes": [
-        "1/8\"",
-        "3/16\"",
-        "1/4\"",
-        "5/16\"",
-        "3/8\"",
-        "7/16\"",
-        "1/2\"",
-        "9/16\"",
-        "5/8\"",
-        "3/4\"",
-        "7/8\"",
-        "1\"",
-        "1-1/8\"",
-        "1-1/4\""
+    ],
+    "uses": [
+      [
+        "Workshops",
+        "Engineering and metalworking."
+      ],
+      [
+        "Automotive",
+        "Maintenance and repair."
+      ],
+      [
+        "Machinery maintenance",
+        "Industrial equipment upkeep."
+      ],
+      [
+        "Manufacturing",
+        "Production and assembly."
+      ],
+      [
+        "Toolrooms",
+        "Toolrooms and maintenance departments."
+      ],
+      [
+        "Thread repair",
+        "Restoring external threads on rods, bolts and shafts."
       ]
-    },
-    {
-      "label": "BSF",
-      "short": "BSF",
-      "note": "British Standard Fine, imperial fine pitch thread.",
-      "sizes": [
-        "1/4\"",
-        "5/16\"",
-        "3/8\"",
-        "7/16\"",
-        "1/2\"",
-        "9/16\"",
-        "5/8\"",
-        "3/4\"",
-        "7/8\"",
-        "1\""
+    ],
+    "tags": [
+      "die stock",
+      "die handle",
+      "die holder",
+      "die wrench",
+      "thread",
+      "external thread",
+      "volkel",
+      "volkel",
+      "DIN 225"
+    ],
+    "img": "/products/volkel-die-handles.jpg",
+    "groupWord": "type",
+    "sizeGroups": [
+      {
+        "label": "Zinc die-cast (DIN 225)",
+        "short": "Zinc die stock",
+        "note": "Light, for general threading. Die size is diameter × thickness.",
+        "sizes": [
+          "16 × 5 mm · 160 mm · Art. 15001",
+          "20 × 5 mm · 200 mm · Art. 15002",
+          "20 × 7 mm · 200 mm · Art. 15003",
+          "25 × 9 mm · 224 mm · Art. 15004",
+          "30 × 11 mm · 280 mm · Art. 15005",
+          "38 × 10 mm · 315 mm · Art. 15006",
+          "38 × 14 mm · 315 mm · Art. 15007",
+          "45 × 14 mm · 450 mm · Art. 15008",
+          "45 × 18 mm · 450 mm · Art. 15009",
+          "55 × 16 mm · 560 mm · Art. 15010",
+          "55 × 22 mm · 560 mm · Art. 15011",
+          "65 × 18 mm · 630 mm · Art. 15012",
+          "65 × 25 mm · 630 mm · Art. 15013"
+        ]
+      },
+      {
+        "label": "Steel (DIN 225)",
+        "short": "Steel die stock",
+        "note": "Strong, for large dies. Die size is diameter × thickness.",
+        "sizes": [
+          "45 × 18 mm · 450 mm · Art. 15209",
+          "55 × 22 mm · 560 mm · Art. 15211",
+          "65 × 25 mm · 630 mm · Art. 15213",
+          "75 × 20 mm · 800 mm · Art. 15214",
+          "75 × 30 mm · 800 mm · Art. 15215",
+          "90 × 22 mm · 900 mm · Art. 15216",
+          "90 × 36 mm · 900 mm · Art. 15217",
+          "105 × 22 mm · 975 mm · Art. 15218",
+          "105 × 36 mm · 975 mm · Art. 15219",
+          "120 × 22 mm · 956 mm · Art. 15220",
+          "120 × 36 mm · 956 mm · Art. 15221",
+          "130 × 25 mm · 966 mm · Art. 15222",
+          "130 × 36 mm · 966 mm · Art. 15223",
+          "140 × 22 mm · 976 mm · Art. 15224",
+          "150 × 25 mm · 986 mm · Art. 15226",
+          "160 × 25 mm · 996 mm · Art. 15228"
+        ]
+      },
+      {
+        "label": "Inch, 3 screws",
+        "short": "Inch die stock",
+        "note": "For inch-size round dies, held with three clamping screws.",
+        "sizes": [
+          "13/16\" · 200 mm · Art. 15520",
+          "1\" · 224 mm · Art. 15525",
+          "1-5/16\" · 270 mm · Art. 15533",
+          "1-1/2\" · 315 mm · Art. 15538",
+          "2\" · 560 mm · Art. 15550",
+          "2-1/4\" · 560 mm · Art. 15557",
+          "2-1/2\" · 630 mm · Art. 15563",
+          "3\" · 900 mm · Art. 15576",
+          "3-1/2\" · 900 mm · Art. 15588",
+          "4\" · 1,000 mm · Art. 15599"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "volkel-tap-die-sets",
+    "code": "",
+    "brand": "volkel",
+    "name": "Tap and die sets",
+    "cat": "threading-tools",
+    "short": "Complete thread cutting sets with hand taps, round dies, wrenches and die stock in a storage case, for internal and external threads.",
+    "about": [
+      "Volkel tap and die sets bring hand taps and round dies, with the holders and accessories you need, into one storage case. Taps cut internal threads in pre-drilled holes and dies cut external threads on rods, shafts and bolts. The sets suit workshops, maintenance departments and engineering shops.",
+      "Sets come in metal cases and wooden cases, in three size ranges: M3 to M12, M5 to M20 and M6 to M24. Cutting tools are HSS-G (ground) or HSS-E (cobalt) depending on the set. Ask us for the contents and piece count of the set you need."
+    ],
+    "features": [
+      "Internal and external threading: Hand taps and round dies in one case",
+      "Holders included: Adjustable tap wrench and die stock",
+      "Two and three-piece tap configurations: Depends on the set",
+      "Metric or inch sizes: Depending on the assortment",
+      "Precision-ground tools: HSS-G or HSS-E (cobalt)",
+      "Organised storage: Metal or wooden case keeps everything together",
+      "Three size ranges: M3 to M12, M5 to M20, M6 to M24"
+    ],
+    "specs": [
+      [
+        "Size ranges",
+        "M3–M12, M5–M20, M6–M24"
+      ],
+      [
+        "Contents",
+        "Taps, dies, wrench, die stock"
+      ],
+      [
+        "Tool grades",
+        "HSS-G, HSS-E"
+      ],
+      [
+        "Cases",
+        "Metal, wooden"
+      ],
+      [
+        "Tap configuration",
+        "2-piece or 3-piece"
+      ],
+      [
+        "Thread systems",
+        "Metric, inch, pipe (by set)"
+      ],
+      [
+        "Extras",
+        "Twist drills in some sets"
+      ],
+      [
+        "Origin",
+        "Made in Germany"
       ]
-    },
-    {
-      "label": "BSP / G",
-      "short": "BSP (G)",
-      "note": "British Standard Pipe, parallel.",
-      "sizes": [
-        "1/8\"",
-        "1/4\"",
-        "3/8\"",
-        "1/2\"",
-        "5/8\"",
-        "3/4\"",
-        "1\"",
-        "1-1/4\"",
-        "1-1/2\"",
-        "2\"",
-        "2-1/2\"",
-        "3\""
+    ],
+    "uses": [
+      [
+        "Workshops",
+        "General engineering and metalworking."
+      ],
+      [
+        "Automotive",
+        "Mechanical and vehicle repair."
+      ],
+      [
+        "Maintenance",
+        "Industrial equipment upkeep."
+      ],
+      [
+        "Assembly",
+        "Manufacturing and assembly work."
+      ],
+      [
+        "Thread repair",
+        "Worn or damaged threads."
+      ],
+      [
+        "Pipe work",
+        "Pipe fitting and installation."
       ]
-    },
-    {
-      "label": "BSPT",
-      "short": "BSPT",
-      "note": "British Standard Pipe, taper. Other sizes are available on request.",
-      "sizes": [
-        "1/8\"",
-        "1/4\"",
-        "3/8\"",
-        "1/2\"",
-        "3/4\"",
-        "1\"",
-        "1-1/4\"",
-        "1-1/2\"",
-        "2\""
-      ]
-    },
-    {
-      "label": "NPT",
-      "short": "NPT",
-      "note": "National Pipe Taper.",
-      "sizes": [
-        "1/16\"",
-        "1/8\"",
-        "1/4\"",
-        "3/8\"",
-        "1/2\"",
-        "3/4\"",
-        "1\"",
-        "1-1/4\"",
-        "1-1/2\"",
-        "2\"",
-        "2-1/2\"",
-        "3\""
-      ]
-    },
-    {
-      "label": "PG",
-      "short": "PG",
-      "note": "Panzer-Gewinde, for cable glands and conduit.",
-      "sizes": [
-        "PG7",
-        "PG9",
-        "PG11",
-        "PG13.5",
-        "PG16",
-        "PG21",
-        "PG29",
-        "PG36",
-        "PG42"
-      ]
-    }
-  ]
-}
+    ],
+    "tags": [
+      "tap and die set",
+      "tap die set",
+      "threading set",
+      "thread cutting set",
+      "kit",
+      "taps",
+      "dies",
+      "volkel",
+      "volkel",
+      "M3-M12",
+      "M6-M24"
+    ],
+    "img": "/products/volkel-tap-die-sets.jpg",
+    "imgs": [
+      "/products/volkel-tap-die-sets-2.jpg",
+      "/products/volkel-tap-die-sets-3.jpg"
+    ],
+    "sizes": [
+      "M3–M12 set",
+      "M5–M20 set",
+      "M6–M24 set"
+    ]
+  }
 ];
 
 export const products: Product[] = [...insizeProducts.map((p) => ({ ...p, ...insizeExtra[p.id] })), ...mitutoyoProducts, ...volkelProducts];
@@ -676,7 +1789,7 @@ export type Brand = { id: string; name: string; logo?: string; live?: boolean };
 export const brands: Brand[] = [
   { id: "insize", name: "Insize", logo: "/brands/insize.png", live: true },
   { id: "mitutoyo", name: "Mitutoyo", logo: "/brands/mitutoyo.png", live: true },
-  { id: "volkel", name: "Völkel", logo: "/brands/volkel.png", live: true },
+  { id: "volkel", name: "Volkel", logo: "/brands/volkel.png", live: true },
   { id: "mitsubishi", name: "Mitsubishi", logo: "/brands/mitsubhishi.jpg" },
   { id: "kyocera", name: "Kyocera", logo: "/brands/kyocera.jpg" },
   { id: "loctite", name: "Loctite", logo: "/brands/loctite.jpg" },
@@ -794,6 +1907,7 @@ export const announcements = [
 export const heroSlides = [
   { image: "/banners/insize.webp", mobile: "/banners/insize-m.webp", brand: "insize", soon: false, label: "Authorized Insize dealer in UAE", title1: "Genuine Insize tools,", title2: "authorized UAE dealer", text: "Calipers, micrometers, indicators, gauges and more. Genuine Insize stock at our Sharjah shop, with same-day quotes.", name: "Insize products", pid: "1108" },
   { image: "/banners/mitutoyo.webp", mobile: "/banners/mitutoyo-m.webp", brand: "mitutoyo", soon: false, label: "Mitutoyo, made in Japan", title1: "Mitutoyo measuring", title2: "tools, now in Sharjah", text: "Digimatic calipers, micrometers, bore gauges, indicators and height gauges. Ask us for price and stock, with same-day quotes.", name: "Mitutoyo products", pid: "mitutoyo-500-196-30" },
+  { image: "/banners/volkel.webp", mobile: "/banners/volkel-m.webp", brand: "volkel", soon: false, label: "Volkel, made in Germany", title1: "Volkel threading", title2: "tools, now in Sharjah", text: "Hand taps, machine taps, dies, tap and die handles and complete sets in metric, imperial and pipe threads. Ask us for price and stock, with same-day quotes.", name: "Volkel products", pid: "volkel-hand-taps" },
   { image: "", mobile: "", brand: "", soon: true, label: "Next brand", title1: "Next brand", title2: "coming soon", text: "We are adding more brands to this website. Ask us on WhatsApp for anything you need today.", name: "new brands", pid: "" },
 ];
 
@@ -803,12 +1917,12 @@ export const features = [
   { title: "Help choosing a tool", short: "Tell us what you measure and we suggest the model.", icon: "help" as const },
 ];
 
-export const featuredIds = ["1108", "3203", "2103", "6201", "2322", "1150", "4832", "2274", "mitutoyo-500-196-30", "mitutoyo-103-137", "mitutoyo-511-723", "mitutoyo-570-402"];
+export const featuredIds = ["1108", "mitutoyo-500-196-30", "volkel-hand-taps", "3203", "mitutoyo-103-137", "volkel-dies", "2103", "mitutoyo-511-723", "volkel-tap-die-sets"];
 
 export const brandEdit = [
   { brand: "insize", name: "Insize", tag: "Genuine range", note: "Precision measuring tools: calipers, micrometers, gauges and indicators.", ids: [["1108", "Digital calipers 150 to 300 mm"], ["3203", "Outside micrometers 0 to 800 mm"], ["2103", "Digital dial indicator"]] as [string, string][], live: true },
   { brand: "mitutoyo", name: "Mitutoyo", tag: "Now on this site", note: "Japanese calipers, micrometers, bore gauges, indicators and height gauges. Ask us for price and stock.", ids: [["mitutoyo-500-196-30", "Absolute Digimatic calipers 150 to 300 mm"], ["mitutoyo-103-137", "Outside micrometers 0 to 100 mm"], ["mitutoyo-511-723", "Bore gauges 10 to 250 mm"]] as [string, string][], live: true },
-  { brand: "volkel", name: "Völkel", tag: "Now on this site", note: "German threading tools: hand taps in metric, imperial and pipe threads. More of the range is being added.", ids: [["volkel-hand-taps", "Hand tap sets, 11 thread types"]] as [string, string][], live: true },
+  { brand: "volkel", name: "Volkel", tag: "Now on this site", note: "German threading tools: hand taps, machine taps, dies, tap and die handles and complete sets. Ask us for price and stock.", ids: [["volkel-hand-taps", "Hand tap sets, 11 thread types"], ["volkel-dies", "Round and hexagon dies"], ["volkel-tap-die-sets", "Tap and die sets"]] as [string, string][], live: true },
   { brand: "mitsubishi", tag: "Coming soon", name: "Mitsubishi", note: "Carbide inserts and cutting tools. Being added to this site.", ids: [] as [string, string][], live: false },
   { brand: "kyocera", tag: "Coming soon", name: "Kyocera", note: "Turning and milling inserts. Being added to this site.", ids: [] as [string, string][], live: false },
   { brand: "loctite", tag: "Coming soon", name: "Loctite", note: "Industrial adhesives and sealants. Being added to this site.", ids: [] as [string, string][], live: false },

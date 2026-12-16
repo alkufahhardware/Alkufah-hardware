@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: Params) {
                 <ul className="flex flex-col gap-3.5 text-sm text-ink-2">
                   <li className="flex items-start gap-3"><Icon name="truck" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Delivery across the UAE.</strong> Free over AED 500.</span></li>
                   {p.brand === "volkel"
-                    ? <li className="flex items-start gap-3"><Icon name="shield" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Völkel, made in Germany.</strong> Ask us for the price and stock of the size you need.</span></li>
+                    ? <li className="flex items-start gap-3"><Icon name="shield" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Volkel, made in Germany.</strong> Ask us for the price and stock of the size you need.</span></li>
                     : isMit
                     ? <li className="flex items-start gap-3"><Icon name="shield" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Mitutoyo, made in Japan.</strong> Ask us for the price and stock of this model.</span></li>
                     : <li className="flex items-start gap-3"><Icon name="shield" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Genuine Insize.</strong> Supplied by an authorized Insize dealer in the UAE.</span></li>}
@@ -134,19 +134,6 @@ export default async function ProductPage({ params }: Params) {
                       <li key={h + t} className="flex gap-3 rounded-xl bg-chip px-4 py-3.5 text-[15px] leading-relaxed text-ink-2"><span aria-hidden="true" className="mt-[9px] size-1.5 shrink-0 rounded-full bg-accent" /><span>{h && <strong className="block font-semibold text-ink">{h}</strong>}{t}</span></li>
                     ))}
                   </ul>
-                </div>
-              )}
-              {p.sizeGroups && (
-                <div>
-                  <h2 className="mb-5 text-2xl font-bold tracking-[-0.02em]">Available thread types and sizes</h2>
-                  <div className="flex flex-col gap-5">
-                    {p.sizeGroups.map((g) => (
-                      <div key={g.label}>
-                        <h3 className="mb-2 text-[15px] font-bold">{g.label} <span className="font-normal text-muted">· {g.sizes.length} sizes</span></h3>
-                        <ul className="flex flex-wrap gap-1.5">{g.sizes.map((x) => <li key={x} className="rounded-lg bg-chip px-3 py-1.5 text-[14px]">{x}</li>)}</ul>
-                      </div>
-                    ))}
-                  </div>
                 </div>
               )}
               {p.sizes && p.sizes.length > 0 && (

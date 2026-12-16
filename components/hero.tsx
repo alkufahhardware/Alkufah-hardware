@@ -43,7 +43,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       aria-roledescription="carousel"
       className="relative isolate w-full overflow-clip bg-white text-ink lg:h-[clamp(460px,42vw,700px)]"
-      style={s.brand === "mitutoyo" ? (brandVars({ brand: "mitutoyo" }) as CSSProperties) : undefined}
+      style={s.brand === "mitutoyo" || s.brand === "volkel" ? (brandVars({ brand: s.brand }) as CSSProperties) : undefined}
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocusCapture={() => setHold(true)}
@@ -124,7 +124,7 @@ function SlideText({ s, ghost = false }: { s: (typeof heroSlides)[number]; ghost
   return (
     <div aria-hidden={ghost || undefined} className={`flex flex-col gap-4 pb-2 [grid-area:1/1] sm:gap-5 lg:pb-0 ${ghost ? "invisible" : ""}`}>
       <span className={`${anim} inline-flex w-fit items-center gap-2 rounded-md bg-chip px-3 py-1.5 text-[12.5px] font-semibold text-ink-2`} style={d(0)}>
-        <span className="size-1.5 rounded-full bg-orange" />
+        <span className="size-1.5 rounded-full bg-accent" />
         {s.label}
       </span>
       {ghost ? (

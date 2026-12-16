@@ -112,13 +112,13 @@ export function SizeChooser({ sizes }: { sizes: string[] }) {
   );
 }
 
-export function ThreadSizeChooser({ groups }: { groups: SizeGroup[] }) {
+export function ThreadSizeChooser({ groups, word = "thread type" }: { groups: SizeGroup[]; word?: string }) {
   const { size, setSize, needSize, setNeedSize, group, setGroup } = useContext(SizeContext);
   const g = group >= 0 ? groups[group] : null;
   return (
-    <div id="size-chooser" className="flex flex-col gap-4" role="group" aria-label="Select thread type and size">
+    <div id="size-chooser" className="flex flex-col gap-4" role="group" aria-label={`Select ${word} and size`}>
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-semibold">1. Select thread type</span>
+        <span className="text-sm font-semibold">1. Select {word}</span>
         <div className="flex flex-wrap gap-2">
           {groups.map((x, k) => (
             <button key={x.label} type="button" aria-pressed={group === k} onClick={() => { setGroup(k); setSize(""); setNeedSize(false); }} className={`rounded-lg border px-3 py-1.5 text-left text-sm transition ${group === k ? "border-accent bg-accent font-semibold text-white" : "border-line bg-white text-ink hover:border-accent hover:text-accent"}`}>{x.label}</button>
@@ -140,10 +140,10 @@ export function ThreadSizeChooser({ groups }: { groups: SizeGroup[] }) {
               })}
             </div>
           </>
-        ) : <p className="rounded-xl bg-chip px-3.5 py-3 text-sm text-muted">Pick a thread type above to see its sizes.</p>}
+        ) : <p className="rounded-xl bg-chip px-3.5 py-3 text-sm text-muted">Pick a {word} above to see its sizes.</p>}
       </div>
       {size && <p className="text-sm text-ink-2">Selected: <strong className="font-semibold text-ink">{size}</strong></p>}
-      {needSize && <span className="text-sm font-medium text-accent">Please select a thread type and a size first.</span>}
+      {needSize && <span className="text-sm font-medium text-accent">Please select a {word} and a size first.</span>}
     </div>
   );
 }
@@ -166,7 +166,7 @@ export function QuoteBox({ p }: { p: Product }) {
         <span className="text-[22px] font-bold">Price on request</span>
         <span className="text-sm text-ink-2">Add to your quote list and we confirm price, stock and delivery the same working day.</span>
       </div>
-      {groups ? <ThreadSizeChooser groups={groups} /> : <SizeChooser sizes={sizes} />}
+      {groups ? <ThreadSizeChooser groups={groups} word={p.groupWord} /> : <SizeChooser sizes={sizes} />}
       <div className="flex flex-col gap-2.5">
         <button type="button" onClick={() => { if (sizes.length && !size) return need(); add(p.id, size, qty); setAdded(true); }} className="pill pill-lg fx justify-between bg-accent text-white hover:brightness-110">
           <span className="flex items-center gap-2.5"><Icon name={added ? "check" : "cart"} size={18} />{added ? "Added to quote" : "Add to quote"}</span>

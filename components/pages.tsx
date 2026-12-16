@@ -20,13 +20,13 @@ export function PageTop({ title, text, crumb }: { title: string; text: string; c
   );
 }
 
-const BRANDS: { id: BrandId; name: string }[] = [{ id: "insize", name: "Insize" }, { id: "mitutoyo", name: "Mitutoyo" }, { id: "volkel", name: "Völkel" }];
+const BRANDS: { id: BrandId; name: string }[] = [{ id: "insize", name: "Insize" }, { id: "mitutoyo", name: "Mitutoyo" }, { id: "volkel", name: "Volkel" }];
 type Sort = "featured" | "name" | "code" | "brand";
 
 function Check({ label, count, checked, onChange }: { label: string; count: number; checked: boolean; onChange: () => void }) {
   return (
     <label className="flex min-h-9 cursor-pointer items-center gap-3 text-[15px] text-ink-2 hover:text-ink">
-      <input type="checkbox" checked={checked} onChange={onChange} className="size-[18px] shrink-0 cursor-pointer rounded border-line accent-[#14506b]" />
+      <input type="checkbox" autoComplete="off" checked={checked} onChange={onChange} className="size-[18px] shrink-0 cursor-pointer rounded border-line accent-[#14506b]" />
       <span className="flex-1">{label}</span>
       <span className="text-[13px] tabular-nums text-muted">{count}</span>
     </label>
@@ -40,13 +40,33 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
   const [sort, setSort] = useState<Sort>("featured");
   const [showAllCats, setShowAllCats] = useState(false);
   const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
-    const b = sp.get("brand");
-    if (!brand && (b === "insize" || b === "mitutoyo" || b === "volkel")) setSel([b]);
-    const c = sp.get("c");
-    if (c && categories.some((x) => x.id === c)) setCats([c]);
+    const ok = ["insize", "mitutoyo", "volkel"];
+    const b = (sp.get("brand") ?? "").split(",").filter((x) => ok.includes(x)) as BrandId[];
+    if (!brand && b.length) setSel(b);
+    const g = sp.get("group");
+    if (g === "threading") setCats(["threading-tools"]);
+    if (g === "measuring") setCats(categories.filter((x) => x.id !== "threading-tools").map((x) => x.id));
+    const c = (sp.get("c") ?? "").split(",").filter((x) => categories.some((k) => k.id === x));
+    if (c.length) setCats(c);
+    const qq = sp.get("q"); if (qq) setQ(qq);
+    const so = sp.get("sort"); if (so === "name" || so === "code" || so === "brand") setSort(so);
+    setReady(true);
   }, []);
+  // keep the filters in the address, so Back from a product page returns to the same filtered list
+  useEffect(() => {
+    if (!ready) return;
+    const sp = new URLSearchParams();
+    if (!brand && sel.length) sp.set("brand", sel.join(","));
+    if (cats.length) sp.set("c", cats.join(","));
+    if (q.trim()) sp.set("q", q.trim());
+    if (sort !== "featured") sp.set("sort", sort);
+    const qs = sp.toString();
+    const url = window.location.pathname + (qs ? `?${qs}` : "");
+    if (url !== window.location.pathname + window.location.search) window.history.replaceState(window.history.state, "", url);
+  }, [ready, sel, cats, q, sort, brand]);
   const bid = (p: (typeof products)[number]) => (p.brand ?? "insize") as BrandId;
   const t = q.trim().toLowerCase();
   const textHit = (p: (typeof products)[number]) => !t || `${brandName(p)} ${p.name} ${p.code} ${p.short} ${(p.tags ?? []).join(" ")}`.toLowerCase().includes(t);
@@ -133,12 +153,12 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
               <label className="relative block min-w-0 flex-1 basis-[240px]">
                 <span className="sr-only">Search in this collection</span>
                 <Icon name="search" size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search in this collection" className="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-[15px] outline-none focus:border-ink" />
+                <input autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search in this collection" className="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-[15px] outline-none focus:border-ink" />
               </label>
               <button type="button" onClick={() => setOpen(true)} className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[14.5px] font-semibold lg:hidden">Filters{active ? ` (${active})` : ""}</button>
               <label className="flex items-center gap-2 text-[14px] text-muted">
                 Sort
-                <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 rounded-lg border border-line bg-white px-3 text-[14.5px] text-ink outline-none focus:border-ink">
+                <select autoComplete="off" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 rounded-lg border border-line bg-white px-3 text-[14.5px] text-ink outline-none focus:border-ink">
                   <option value="featured">Featured</option>
                   <option value="name">Name A to Z</option>
                   <option value="code">Model number</option>
@@ -428,7 +448,7 @@ function ContactBlock() {
         <div className="rounded-2xl bg-white p-6 ring-1 ring-line-soft">
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">Good to know</p>
           <ul className="mt-3 divide-y divide-line-soft text-[15.5px]">
-            {[["Quotes", "Same working day"], ["Delivery", "Free over AED 500 across the UAE"], ["Brands online now", "Insize, Mitutoyo, Völkel"], ["More brands", "Adding soon"]].map(([k, v]) => (
+            {[["Quotes", "Same working day"], ["Delivery", "Free over AED 500 across the UAE"], ["Brands online now", "Insize, Mitutoyo, Volkel"], ["More brands", "Adding soon"]].map(([k, v]) => (
               <li key={k} className="flex justify-between gap-4 py-3"><span className="text-muted">{k}</span><span className="text-right font-semibold">{v}</span></li>
             ))}
           </ul>
