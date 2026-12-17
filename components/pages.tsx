@@ -124,8 +124,11 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
               </div>
             </div>
             <ul className="mt-7 flex flex-wrap gap-2">
-              {brandCats.map((c) => (
+              {brandCats.length > 1 && brandCats.map((c) => (
                 <li key={c.id}><button type="button" onClick={() => setCats(cats.includes(c.id) ? cats.filter((x) => x !== c.id) : [c.id])} className={`h-9 rounded-full px-3.5 text-[14px] font-semibold transition ${cats.includes(c.id) ? "bg-accent text-white" : "bg-accent-soft text-accent hover:brightness-95"}`}>{c.name}</button></li>
+              ))}
+              {brand === "volkel" && [["volkel-hand-taps", "Hand taps"], ["volkel-machine-taps", "Machine taps"], ["volkel-dies", "Dies"], ["volkel-tap-handles", "Tap handles"], ["volkel-die-handles", "Die handles"], ["volkel-tap-die-sets", "Tap & die sets"]].map(([id, label]) => (
+                <li key={id}><a href={`/products/${id}/`} className="inline-flex h-9 items-center rounded-full bg-white px-3.5 text-[14px] font-semibold text-ink ring-1 ring-line transition hover:bg-accent hover:text-white hover:ring-accent">{label}</a></li>
               ))}
             </ul>
           </div>
