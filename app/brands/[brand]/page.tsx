@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const b = brandInfo[brand as BrandId];
   if (!b) return {};
   return {
-    title: `${b.name} measuring tools | Al Kufah Hardware, Sharjah`,
+    title: `${b.name} products | Al Kufah Hardware, Sharjah`,
     description: `${b.text}`,
     alternates: { canonical: `/brands/${brand}/` },
   };

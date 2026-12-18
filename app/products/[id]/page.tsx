@@ -57,8 +57,8 @@ export default async function ProductPage({ params }: Params) {
 
         <section className="pb-16 pt-6">
           <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
-            <Gallery src={p.img} extra={p.imgs} name={`${bn} ${p.code} ${p.name}`} />
             <SizeProvider>
+            <Gallery src={p.img} extra={p.imgs} name={`${bn} ${p.code} ${p.name}`} groups={p.sizeGroups} />
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-3">
                   <a href={`/brands/${bid}/`} className="eyebrow self-start text-accent hover:underline">{bn}</a>
@@ -87,7 +87,9 @@ export default async function ProductPage({ params }: Params) {
 
                 <ul className="flex flex-col gap-3.5 text-sm text-ink-2">
                   <li className="flex items-start gap-3"><Icon name="truck" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Delivery across the UAE.</strong> Free over AED 500.</span></li>
-                  {p.brand === "volkel"
+                  {p.brand === "edgehoge"
+                    ? <li className="flex items-start gap-3"><Icon name="shield" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Edge Hoge cutting tools.</strong> Ask us for the price and stock of the size you need.</span></li>
+                    : p.brand === "volkel"
                     ? <li className="flex items-start gap-3"><Icon name="shield" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Volkel, made in Germany.</strong> Ask us for the price and stock of the size you need.</span></li>
                     : isMit
                     ? <li className="flex items-start gap-3"><Icon name="shield" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Mitutoyo, made in Japan.</strong> Ask us for the price and stock of this model.</span></li>

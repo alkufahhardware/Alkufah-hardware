@@ -99,7 +99,7 @@ function ProductsMenu() {
         <div>
           <p className="eyebrow mb-3 text-muted">Brands</p>
           <ul>
-            {(["insize", "mitutoyo", "volkel"] as const).map((b) => (
+            {(["insize", "mitutoyo", "volkel", "edgehoge"] as const).map((b) => (
               <li key={b}><a href={`/brands/${b}/`} className="-mx-2.5 flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-[14px] font-semibold text-ink-2 transition-colors duration-150 hover:bg-chip hover:text-ink"><img src={brandInfo[b].logo} alt="" className="h-4 w-12 object-contain" />{brandInfo[b].name}</a></li>
             ))}
             {[0].map((n) => (

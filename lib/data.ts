@@ -24,7 +24,7 @@ export const wa = (text: string) => `https://wa.me/${company.whatsapp}?text=${en
 /* ───────── Categories ───────── */
 export type CategoryId =
   | "digital-calipers" | "vernier-calipers" | "dial-calipers" | "outside-micrometers" | "inside-micrometers"
-  | "depth-thickness" | "height-gauges" | "indicators" | "magnetic-stands" | "squares-protractors" | "gauges" | "threading-tools";
+  | "depth-thickness" | "height-gauges" | "indicators" | "magnetic-stands" | "squares-protractors" | "gauges" | "threading-tools" | "end-mills";
 
 export const categories: { id: CategoryId; name: string; line: string }[] = [
   { id: "digital-calipers", name: "Digital calipers", line: "Direct digital readout, 0.01 mm" },
@@ -39,11 +39,12 @@ export const categories: { id: CategoryId; name: string; line: string }[] = [
   { id: "squares-protractors", name: "Squares and protractors", line: "Combination set, bevel edge, digital, vernier" },
   { id: "gauges", name: "Gauges", line: "Bore, telescoping, welding, wet film, sheet metal" },
   { id: "threading-tools", name: "Taps and dies", line: "Hand taps, dies and thread cutting sets" },
+  { id: "end-mills", name: "End mills", line: "HSS cobalt and carbide milling cutters" },
 ];
 
 /* ───────── Products ───────── */
-export type BrandId = "insize" | "mitutoyo" | "volkel";
-export type SizeGroup = { label: string; short: string; note?: string; sizes: string[] };
+export type BrandId = "insize" | "mitutoyo" | "volkel" | "edgehoge";
+export type SizeGroup = { label: string; short: string; note?: string; sizes: string[]; img?: string };
 
 export type Product = {
   id: string;           // also the image file name
@@ -67,17 +68,19 @@ export type Product = {
 /* Card thumbnail: same 4:3 canvas and margin for every product (public/products/card). */
 export const thumb = (p: { img?: string }) => (p.img ? p.img.replace("/products/", "/products/card/") : undefined);
 
-export const brandName = (p: { brand?: BrandId }) => (p.brand === "mitutoyo" ? "Mitutoyo" : p.brand === "volkel" ? "Volkel" : "Insize");
+export const brandName = (p: { brand?: BrandId }) => (p.brand === "mitutoyo" ? "Mitutoyo" : p.brand === "volkel" ? "Volkel" : p.brand === "edgehoge" ? "Edge Hoge" : "Insize");
 
 /* Brand colours, from each maker's logo. Set on a wrapper so bg-accent / text-accent take the brand colour. */
 export const brandColors: Record<BrandId, { accent: string; soft: string }> = {
   insize: { accent: "#006848", soft: "#dcefe7" },
   mitutoyo: { accent: "#d94a00", soft: "#fdeadc" },
   volkel: { accent: "#111111", soft: "#ececec" },
+  edgehoge: { accent: "#a67c00", soft: "#fff6b8" },
 };
 export const brandInfo: Record<BrandId, { name: string; logo: string; origin: string; line: string; text: string }> = {
   insize: { name: "Insize", logo: "/brands/insize.png", origin: "Authorized Insize dealer in the UAE", line: "Precision measuring tools", text: "Calipers, micrometers, indicators, height and bore gauges, squares, protractors and welding gauges. Genuine Insize stock at our Sharjah shop, with same-day quotes." },
   mitutoyo: { name: "Mitutoyo", logo: "/brands/mitutoyo.png", origin: "Made in Japan", line: "Japanese precision measuring tools", text: "Absolute Digimatic calipers, micrometers, bore gauges, dial and test indicators, height gauges and magnetic stands. Ask us for price and stock, with same-day quotes." },
+  edgehoge: { name: "Edge Hoge", logo: "/brands/edgehoge.png", origin: "Edge Hoge, cutting tools", line: "Milling cutters", text: "HSS cobalt and CNC carbide end mills and round dies. Ask us for price and stock, with same-day quotes." },
   volkel: { name: "Volkel", logo: "/brands/volkel.png", origin: "Made in Germany", line: "Threading tools", text: "Hand taps, machine taps, dies, tap and die handles and complete sets in metric, imperial and pipe threads. Ask us for price and stock, with same-day quotes." },
 };
 
@@ -1780,7 +1783,426 @@ const volkelProducts: Product[] = [
   }
 ];
 
-export const products: Product[] = [...insizeProducts.map((p) => ({ ...p, ...insizeExtra[p.id] })), ...mitutoyoProducts, ...volkelProducts];
+const edgehogeProducts: Product[] = [
+  {
+    "id": "edgehoge-hss-co-end-mills",
+    "code": "",
+    "brand": "edgehoge",
+    "name": "HSS cobalt end mills",
+    "cat": "end-mills",
+    "short": "HSS cobalt end mills in 2, 3 and 4 flute, single-end and flat-end designs, for milling steel, stainless steel and cast iron.",
+    "about": [
+      "Edge Hoge HSS cobalt end mills are precision milling cutters made from high-speed steel alloyed with cobalt, for good hardness, strength, heat resistance and wear resistance. They are made for demanding metalworking: steady cutting, accurate material removal and dependable performance.",
+      "The cobalt makes them suitable for stainless steel, carbon steel, alloy steel, cast iron and other hard-to-machine materials. They come in different diameters, flute counts and cutting designs, for conventional milling machines, CNC machining centres and general workshop use."
+    ],
+    "features": [
+      "Cobalt alloy construction: Better hot hardness, strength and edge wear resistance",
+      "Heat resistance: Holds up at high cutting temperatures",
+      "2, 3 and 4 flute: 2 flute for chip clearance when slotting, 4 flute for finishing and side milling",
+      "Single-end and flat-end designs: Flat cutting end for slots, pockets and square shoulders",
+      "Precision cutting: Accurate dimensions and even material removal",
+      "Versatile: Slotting, profiling, pocketing, contouring and side milling",
+      "Machine compatibility: Conventional milling machines and CNC machining centres"
+    ],
+    "specs": [
+      [
+        "Material",
+        "HSS with cobalt alloy"
+      ],
+      [
+        "Flutes",
+        "2, 3 and 4 flute"
+      ],
+      [
+        "Designs",
+        "Single-end, flat-end"
+      ],
+      [
+        "Machines",
+        "Milling machines, CNC"
+      ],
+      [
+        "Suits",
+        "Steel, stainless, cast iron"
+      ],
+      [
+        "Brand",
+        "Edge Hoge"
+      ]
+    ],
+    "uses": [
+      [
+        "CNC machining",
+        "Machining centres and CNC mills."
+      ],
+      [
+        "Conventional milling",
+        "Manual and conventional milling machines."
+      ],
+      [
+        "General workshops",
+        "Everyday engineering work."
+      ],
+      [
+        "Tool and die",
+        "Tool and die manufacturing."
+      ],
+      [
+        "Metal fabrication",
+        "Fabricated parts and profiles."
+      ],
+      [
+        "Automotive",
+        "Component manufacturing."
+      ],
+      [
+        "Industrial equipment",
+        "Machinery and equipment parts."
+      ],
+      [
+        "Maintenance",
+        "Maintenance and repair workshops."
+      ]
+    ],
+    "tags": [
+      "end mill",
+      "endmill",
+      "milling cutter",
+      "hss",
+      "cobalt",
+      "hss co",
+      "milling",
+      "slotting",
+      "edge hoge",
+      "edgehoge",
+      "flute"
+    ],
+    "img": "/products/edgehoge-hss-co-end-mills.jpg",
+    "sizes": [
+      "2 mm (5/64\")",
+      "3 mm (1/8\")",
+      "4 mm (5/32\")",
+      "5 mm (3/16\")",
+      "6 mm (1/4\")",
+      "8 mm (5/16\")",
+      "10 mm (3/8\")",
+      "12 mm (1/2\")",
+      "14 mm (9/16\")",
+      "16 mm (5/8\")",
+      "18 mm (11/16\")",
+      "20 mm (3/4\")",
+      "22 mm (7/8\")",
+      "25 mm (1\")"
+    ]
+  },
+  {
+    "id": "edgehoge-cnc-carbide-end-mills",
+    "groupWord": "end mill type",
+    "code": "",
+    "brand": "edgehoge",
+    "name": "CNC carbide end mills",
+    "cat": "end-mills",
+    "short": "Solid carbide end mills for CNC milling: flat, ball nose, corner radius, roughing, tapered and engraving.",
+    "about": [
+      "Edge Hoge CNC solid carbide end mills are made for precision milling, profiling, slotting, pocketing, contouring and surface finishing on CNC milling machines and machining centres. Tungsten carbide gives hardness, rigidity, wear resistance and stable dimensions.",
+      "The range covers flat, ball nose, corner radius, roughing, tapered and engraving end mills, in 2 to 6 flutes, with TiN and AlTiN coatings."
+    ],
+    "features": [
+      "Flat end mills: Slots, pockets, shoulders and profiles",
+      "Ball nose end mills: 3D contours, moulds and curved surfaces",
+      "Corner radius end mills: Stronger cutting edge, R0.2 to R2.0",
+      "Tapered and engraving: Angled walls, moulds, V-grooves and fine detail",
+      "2 to 6 flutes: Chosen by material and chip clearance",
+      "Coatings: TiN and AlTiN for wear and heat resistance"
+    ],
+    "specs": [
+      [
+        "Material",
+        "Solid tungsten carbide"
+      ],
+      [
+        "Types",
+        "Flat, ball nose, corner radius, roughing, tapered, engraving"
+      ],
+      [
+        "Flutes",
+        "2, 3, 4, 5 and 6 flute"
+      ],
+      [
+        "Coatings",
+        "TiN, AlTiN"
+      ],
+      [
+        "Brand",
+        "Edge Hoge"
+      ]
+    ],
+    "uses": [
+      [
+        "CNC machining",
+        "Machining centres and CNC mills."
+      ],
+      [
+        "Mould and die",
+        "3D contours and cavities."
+      ],
+      [
+        "Precision engineering",
+        "Tight-tolerance parts."
+      ],
+      [
+        "Manufacturing",
+        "Production milling."
+      ],
+      [
+        "Steel and stainless",
+        "With suitable geometry and coating."
+      ],
+      [
+        "Aluminium and plastics",
+        "Sharp, polished flutes."
+      ]
+    ],
+    "tags": [
+      "end mill",
+      "endmill",
+      "carbide",
+      "solid carbide",
+      "cnc",
+      "ball nose",
+      "milling cutter",
+      "edge hoge",
+      "edgehoge",
+      "corner radius"
+    ],
+    "img": "/products/edgehoge-carbide-flat.jpg",
+    "sizeGroups": [
+      {
+        "label": "Flat / square end mill",
+        "short": "Flat",
+        "note": "Cutting diameter. 2 to 6 flute, depending on the series.",
+        "sizes": [
+          "0.5 mm",
+          "1 mm",
+          "1.5 mm",
+          "2 mm",
+          "2.5 mm",
+          "3 mm",
+          "3.5 mm",
+          "4 mm",
+          "5 mm",
+          "6 mm",
+          "7 mm",
+          "8 mm",
+          "9 mm",
+          "10 mm",
+          "11 mm",
+          "12 mm",
+          "14 mm",
+          "16 mm",
+          "18 mm",
+          "20 mm",
+          "22 mm",
+          "25 mm"
+        ],
+        "img": "/products/edgehoge-carbide-flat.jpg"
+      },
+      {
+        "label": "Ball nose end mill",
+        "short": "Ball nose",
+        "note": "Cutting diameter and ball radius (half the diameter).",
+        "sizes": [
+          "0.5 mm (R0.25)",
+          "1 mm (R0.5)",
+          "1.5 mm (R0.75)",
+          "2 mm (R1)",
+          "2.5 mm (R1.25)",
+          "3 mm (R1.5)",
+          "4 mm (R2)",
+          "5 mm (R2.5)",
+          "6 mm (R3)",
+          "8 mm (R4)",
+          "10 mm (R5)",
+          "12 mm (R6)",
+          "14 mm (R7)",
+          "16 mm (R8)",
+          "20 mm (R10)"
+        ],
+        "img": "/products/edgehoge-carbide-ball.jpg"
+      },
+      {
+        "label": "Corner radius end mill",
+        "short": "Corner radius",
+        "note": "Corner radius. Available radius depends on the cutting diameter and tool design.",
+        "sizes": [
+          "R0.2",
+          "R0.3",
+          "R0.5",
+          "R0.8",
+          "R1.0",
+          "R1.5",
+          "R2.0"
+        ],
+        "img": "/products/edgehoge-carbide-corner.jpg"
+      }
+    ]
+  },
+  {
+    "id": "edgehoge-round-dies",
+    "code": "",
+    "brand": "edgehoge",
+    "name": "Round dies",
+    "cat": "threading-tools",
+    "short": "Round dies for cutting external threads on rods, bolts and shafts, solid, adjustable and split, in metric coarse and fine threads.",
+    "about": [
+      "Edge Hoge round dies are precision thread-cutting tools for external threads on rods, shafts, studs, bolts and threaded bars. They are used with manual die stocks and adjustable die holders to cut or restore threads to the right diameter and pitch.",
+      "They suit engineering workshops, fabrication, automotive, maintenance, plumbing and general metalworking."
+    ],
+    "features": [
+      "Solid round dies: Fixed thread size for general external threading",
+      "Adjustable and split dies: Small change to the cutting diameter to control thread fit",
+      "Also in inch and pipe threads: UNC, UNF, UNEF, BSW, BSF, BSP and NPT on request",
+      "Grades: HSS, M2 HSS and cobalt M35 and M42 HSS-E",
+      "Thread repair: Restores damaged external threads",
+      "Fits manual die stocks: Works with compatible die holders"
+    ],
+    "specs": [
+      [
+        "Type",
+        "Solid, adjustable, split"
+      ],
+      [
+        "Grades",
+        "HSS, M2, M35, M42 HSS-E"
+      ],
+      [
+        "Other threads",
+        "UNC, UNF, UNEF, BSW, BSF, BSP, NPT"
+      ],
+      [
+        "Brand",
+        "Edge Hoge"
+      ]
+    ],
+    "uses": [
+      [
+        "Workshops",
+        "Engineering and metalworking."
+      ],
+      [
+        "Fasteners",
+        "Bolts, studs and threaded bars."
+      ],
+      [
+        "Automotive",
+        "Component manufacturing."
+      ],
+      [
+        "Plumbing",
+        "Pipe fitting threads."
+      ],
+      [
+        "Hydraulics",
+        "Fluid power fittings."
+      ],
+      [
+        "Maintenance",
+        "Thread repair and restoration."
+      ]
+    ],
+    "tags": [
+      "die",
+      "dies",
+      "round die",
+      "thread",
+      "threading",
+      "external thread",
+      "edge hoge",
+      "edgehoge",
+      "metric",
+      "hss"
+    ],
+    "img": "/products/edgehoge-round-dies.jpg",
+    "imgs": [
+      "/products/edgehoge-round-dies-2.jpg",
+      "/products/edgehoge-round-dies-3.jpg"
+    ],
+    "sizeGroups": [
+      {
+        "label": "Metric Coarse (M)",
+        "short": "M",
+        "note": "Standard coarse pitch",
+        "sizes": [
+          "M1 × 0.25",
+          "M1.2 × 0.25",
+          "M1.4 × 0.30",
+          "M1.6 × 0.35",
+          "M1.8 × 0.35",
+          "M2 × 0.40",
+          "M2.5 × 0.45",
+          "M3 × 0.50",
+          "M3.5 × 0.60",
+          "M4 × 0.70",
+          "M4.5 × 0.75",
+          "M5 × 0.80",
+          "M6 × 1.00",
+          "M7 × 1.00",
+          "M8 × 1.25",
+          "M9 × 1.25",
+          "M10 × 1.50",
+          "M11 × 1.50",
+          "M12 × 1.75",
+          "M14 × 2.00",
+          "M16 × 2.00",
+          "M18 × 2.50",
+          "M20 × 2.50",
+          "M22 × 2.50",
+          "M24 × 3.00",
+          "M27 × 3.00",
+          "M30 × 3.50",
+          "M33 × 3.50",
+          "M36 × 4.00",
+          "M39 × 4.00",
+          "M42 × 4.50",
+          "M45 × 4.50",
+          "M48 × 5.00",
+          "M52 × 5.00",
+          "M56 × 5.50",
+          "M60 × 5.50",
+          "M64 × 6.00"
+        ]
+      },
+      {
+        "label": "Metric Fine (MF)",
+        "short": "MF",
+        "note": "Common fine pitch options",
+        "sizes": [
+          "M2 × 0.25",
+          "M2.5 × 0.35",
+          "M3 × 0.35",
+          "M4 × 0.50",
+          "M5 × 0.50",
+          "M6 × 0.75",
+          "M8 × 1.00 / 0.75",
+          "M10 × 1.25 / 1.00 / 0.75",
+          "M12 × 1.50 / 1.25 / 1.00",
+          "M14 × 1.50 / 1.25 / 1.00",
+          "M16 × 1.50 / 1.00",
+          "M18 × 2.00 / 1.50 / 1.00",
+          "M20 × 2.00 / 1.50 / 1.00",
+          "M22 × 2.00 / 1.50 / 1.00",
+          "M24 × 2.00 / 1.50 / 1.00",
+          "M27 × 2.00 / 1.50 / 1.00",
+          "M30 × 2.00 / 1.50 / 1.00",
+          "M33 × 2.00 / 1.50",
+          "M36 × 3.00 / 2.00 / 1.50"
+        ]
+      }
+    ]
+  }
+];
+
+export const products: Product[] = [...insizeProducts.map((p) => ({ ...p, ...insizeExtra[p.id] })), ...mitutoyoProducts, ...volkelProducts, ...edgehogeProducts];
 
 export const byId = (id: string) => products.find((p) => p.id === id)!;
 
@@ -1790,6 +2212,7 @@ export const brands: Brand[] = [
   { id: "insize", name: "Insize", logo: "/brands/insize.png", live: true },
   { id: "mitutoyo", name: "Mitutoyo", logo: "/brands/mitutoyo.png", live: true },
   { id: "volkel", name: "Volkel", logo: "/brands/volkel.png", live: true },
+  { id: "edgehoge", name: "Edge Hoge", logo: "/brands/edgehoge.png", live: true },
   { id: "mitsubishi", name: "Mitsubishi", logo: "/brands/mitsubhishi.jpg" },
   { id: "kyocera", name: "Kyocera", logo: "/brands/kyocera.jpg" },
   { id: "loctite", name: "Loctite", logo: "/brands/loctite.jpg" },

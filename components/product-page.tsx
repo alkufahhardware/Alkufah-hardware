@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { brandName, company, tel, type Product, type SizeGroup } from "@/lib/data";
 import { Icon } from "./Icons";
 import { useStore, waLink, mailLink } from "./store";
@@ -16,8 +16,9 @@ export function SizeProvider({ children }: { children: ReactNode }) {
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export function Gallery({ src, extra = [], name }: { src?: string; extra?: string[]; name: string }) {
-  const all = [src, ...extra].filter(Boolean) as string[];
+export function Gallery({ src, extra = [], name, groups }: { src?: string; extra?: string[]; name: string; groups?: SizeGroup[] }) {
+  const all = Array.from(new Set([src, ...extra, ...(groups ?? []).map((g) => g.img)].filter(Boolean))) as string[];
+  const { group } = useContext(SizeContext);
   const [i, setI] = useState(0);
   const [z, setZ] = useState(1);
   const [off, setOff] = useState({ x: 0, y: 0 });
@@ -25,6 +26,7 @@ export function Gallery({ src, extra = [], name }: { src?: string; extra?: strin
   const ptrs = useRef(new Map<number, { x: number; y: number }>());
   const start = useRef<{ x: number; y: number; ox: number; oy: number; d: number; z: number } | null>(null);
   const n = all.length;
+  const multi = n > 1 && !groups?.some((g) => g.img);
   const cur = all[i] ?? src;
 
   const limit = (zz: number) => {
@@ -38,6 +40,12 @@ export function Gallery({ src, extra = [], name }: { src?: string; extra?: strin
     setOff(nz === 1 ? { x: 0, y: 0 } : { x: clamp(o.x, -mx, mx), y: clamp(o.y, -my, my) });
   };
   const show = (k: number) => { setI((k + n) % n); setZ(1); setOff({ x: 0, y: 0 }); };
+  useEffect(() => {
+    const im = group >= 0 ? groups?.[group]?.img : undefined;
+    const k = im ? all.indexOf(im) : -1;
+    if (k >= 0) { setI(k); setZ(1); setOff({ x: 0, y: 0 }); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [group]);
 
   const dist = () => { const v = [...ptrs.current.values()]; return v.length > 1 ? Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y) : 0; };
   const down = (e: React.PointerEvent) => {
@@ -57,7 +65,7 @@ export function Gallery({ src, extra = [], name }: { src?: string; extra?: strin
     if (ptrs.current.size === 0) start.current = null;
     if (!s0 || ptrs.current.size > 0) return;
     const dx = e.clientX - s0.x, dy = e.clientY - s0.y;
-    if (z === 1 && n > 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) show(i + (dx < 0 ? 1 : -1));
+    if (z === 1 && multi && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) show(i + (dx < 0 ? 1 : -1));
   };
   const nav = "absolute top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-xl text-ink shadow ring-1 ring-line transition hover:bg-white sm:grid";
   const ctl = "grid size-9 place-items-center rounded-full bg-white/95 text-lg font-semibold leading-none text-ink shadow ring-1 ring-line transition hover:bg-white disabled:opacity-40";
@@ -68,7 +76,7 @@ export function Gallery({ src, extra = [], name }: { src?: string; extra?: strin
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onDoubleClick={() => apply(z > 1 ? 1 : 2.5)}
         onWheel={(e) => { if (e.ctrlKey || z > 1) { e.preventDefault(); apply(z - e.deltaY * 0.004); } }}>
         {cur ? <img key={cur} src={cur} alt={name} draggable={false} fetchPriority="high" className="absolute inset-0 size-full object-contain p-[clamp(14px,3vw,36px)] mix-blend-multiply" style={{ transform: `translate(${off.x}px, ${off.y}px) scale(${z})`, transition: start.current ? "none" : "transform .2s ease" }} /> : <Icon name="box" size={48} className="text-muted" />}
-        {n > 1 && z === 1 && (
+        {multi && z === 1 && (
           <>
             <button type="button" aria-label="Previous image" className={`${nav} left-3`} {...stop} onClick={() => show(i - 1)}>‹</button>
             <button type="button" aria-label="Next image" className={`${nav} right-3`} {...stop} onClick={() => show(i + 1)}>›</button>
@@ -83,7 +91,7 @@ export function Gallery({ src, extra = [], name }: { src?: string; extra?: strin
           </div>
         )}
       </div>
-      {n > 1 && (
+      {multi && (
         <div className="flex gap-2.5 overflow-x-auto">
           {all.map((u, k) => (
             <button key={u} type="button" aria-label={`Show image ${k + 1}`} aria-pressed={k === i} onClick={() => show(k)} className={`relative size-[72px] shrink-0 overflow-hidden rounded-xl bg-white ring-1 transition sm:size-20 ${k === i ? "ring-2 ring-ink" : "ring-line hover:ring-ink"}`}>

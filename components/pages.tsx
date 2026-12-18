@@ -20,7 +20,7 @@ export function PageTop({ title, text, crumb }: { title: string; text: string; c
   );
 }
 
-const BRANDS: { id: BrandId; name: string }[] = [{ id: "insize", name: "Insize" }, { id: "mitutoyo", name: "Mitutoyo" }, { id: "volkel", name: "Volkel" }];
+const BRANDS: { id: BrandId; name: string }[] = [{ id: "insize", name: "Insize" }, { id: "mitutoyo", name: "Mitutoyo" }, { id: "volkel", name: "Volkel" }, { id: "edgehoge", name: "Edge Hoge" }];
 type Sort = "featured" | "name" | "code" | "brand";
 
 function Check({ label, count, checked, onChange }: { label: string; count: number; checked: boolean; onChange: () => void }) {
@@ -43,12 +43,12 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
-    const ok = ["insize", "mitutoyo", "volkel"];
+    const ok = ["insize", "mitutoyo", "volkel", "edgehoge"];
     const b = (sp.get("brand") ?? "").split(",").filter((x) => ok.includes(x)) as BrandId[];
     if (!brand && b.length) setSel(b);
     const g = sp.get("group");
     if (g === "threading") setCats(["threading-tools"]);
-    if (g === "measuring") setCats(categories.filter((x) => x.id !== "threading-tools").map((x) => x.id));
+    if (g === "measuring") setCats(categories.filter((x) => x.id !== "threading-tools" && x.id !== "end-mills").map((x) => x.id));
     const c = (sp.get("c") ?? "").split(",").filter((x) => categories.some((k) => k.id === x));
     if (c.length) setCats(c);
     const qq = sp.get("q"); if (qq) setQ(qq);
