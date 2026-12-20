@@ -4,14 +4,15 @@ import { brandName, company, tel, type Product, type SizeGroup } from "@/lib/dat
 import { Icon } from "./Icons";
 import { useStore, waLink, mailLink } from "./store";
 
-type Ctx = { size: string; setSize: (s: string) => void; needSize: boolean; setNeedSize: (b: boolean) => void; group: number; setGroup: (n: number) => void };
-const SizeContext = createContext<Ctx>({ size: "", setSize: () => {}, needSize: false, setNeedSize: () => {}, group: -1, setGroup: () => {} });
+type Ctx = { size: string; setSize: (s: string) => void; needSize: boolean; setNeedSize: (b: boolean) => void; group: number; setGroup: (n: number) => void; flute: string; setFlute: (s: string) => void };
+const SizeContext = createContext<Ctx>({ size: "", setSize: () => {}, needSize: false, setNeedSize: () => {}, group: -1, setGroup: () => {}, flute: "", setFlute: () => {} });
 
 export function SizeProvider({ children }: { children: ReactNode }) {
   const [size, setSize] = useState("");
   const [needSize, setNeedSize] = useState(false);
   const [group, setGroup] = useState(-1);
-  return <SizeContext.Provider value={{ size, setSize, needSize, setNeedSize, group, setGroup }}>{children}</SizeContext.Provider>;
+  const [flute, setFlute] = useState("");
+  return <SizeContext.Provider value={{ size, setSize, needSize, setNeedSize, group, setGroup, flute, setFlute }}>{children}</SizeContext.Provider>;
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -104,24 +105,42 @@ export function Gallery({ src, extra = [], name, groups }: { src?: string; extra
   );
 }
 
-export function SizeChooser({ sizes }: { sizes: string[] }) {
+export function SizeChooser({ sizes, flutes }: { sizes: string[]; flutes?: string[] }) {
   const { size, setSize, needSize, setNeedSize } = useContext(SizeContext);
   if (!sizes.length) return null;
   return (
+    <div className="flex flex-col gap-4">
+    {flutes && <FluteChooser flutes={flutes} step="1" />}
     <div id="size-chooser" className="flex flex-col gap-2" role="group" aria-label="Select size">
-      <span className="text-sm font-semibold">Select size</span>
+      <span className="text-sm font-semibold">{flutes ? "2. " : ""}Select size</span>
       <div className="flex flex-wrap gap-2">
         {sizes.map((s) => (
           <button key={s} type="button" aria-pressed={size === s} onClick={() => { setSize(s); setNeedSize(false); }} className={`rounded-lg border px-3 py-1.5 text-left text-sm transition ${size === s ? "border-ink bg-ink font-semibold text-white" : "border-line bg-white text-ink hover:border-ink"}`}>{s}</button>
         ))}
       </div>
-      {needSize && <span className="text-sm font-medium text-accent">Please select a size first.</span>}
+      {needSize && !size && <span className="text-sm font-medium text-accent">Please select a size first.</span>}
+    </div>
     </div>
   );
 }
 
-export function ThreadSizeChooser({ groups, word = "thread type" }: { groups: SizeGroup[]; word?: string }) {
-  const { size, setSize, needSize, setNeedSize, group, setGroup } = useContext(SizeContext);
+function FluteChooser({ flutes, step }: { flutes: string[]; step?: string }) {
+  const { flute, setFlute, needSize, setNeedSize } = useContext(SizeContext);
+  return (
+    <div id="flute-chooser" className="flex flex-col gap-2" role="group" aria-label="Select flutes">
+      <span className="text-sm font-semibold">{step ? `${step}. ` : ""}Select flutes</span>
+      <div className="flex flex-wrap gap-2">
+        {flutes.map((f) => (
+          <button key={f} type="button" aria-pressed={flute === f} onClick={() => { setFlute(f); setNeedSize(false); }} className={`rounded-lg border px-3 py-1.5 text-sm transition ${flute === f ? "border-ink bg-ink font-semibold text-white" : "border-line bg-white text-ink hover:border-ink"}`}>{f}</button>
+        ))}
+      </div>
+      {needSize && !flute && <span className="text-sm font-medium text-accent">Please select the flutes.</span>}
+    </div>
+  );
+}
+
+export function ThreadSizeChooser({ groups, word = "thread type", flutes }: { groups: SizeGroup[]; word?: string; flutes?: string[] }) {
+  const { size, setSize, needSize, setNeedSize, group, setGroup, flute } = useContext(SizeContext);
   const g = group >= 0 ? groups[group] : null;
   return (
     <div id="size-chooser" className="flex flex-col gap-4" role="group" aria-label={`Select ${word} and size`}>
@@ -133,9 +152,10 @@ export function ThreadSizeChooser({ groups, word = "thread type" }: { groups: Si
           ))}
         </div>
       </div>
+      {flutes && <FluteChooser flutes={flutes} step="2" />}
       <div className="flex flex-col gap-2" aria-live="polite">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="text-sm font-semibold">2. Select size{g ? `, ${g.label}` : ""}</span>
+          <span className="text-sm font-semibold">{flutes ? "3" : "2"}. Select size{g ? `, ${g.label}` : ""}</span>
           {g && <span className="shrink-0 text-[13px] text-muted">{g.sizes.length} sizes</span>}
         </div>
         {g ? (
@@ -150,7 +170,7 @@ export function ThreadSizeChooser({ groups, word = "thread type" }: { groups: Si
           </>
         ) : <p className="rounded-xl bg-chip px-3.5 py-3 text-sm text-muted">Pick a {word} above to see its sizes.</p>}
       </div>
-      {size && <p className="text-sm text-ink-2">Selected: <strong className="font-semibold text-ink">{size}</strong></p>}
+      {size && <p className="text-sm text-ink-2">Selected: <strong className="font-semibold text-ink">{size}{flute ? ` · ${flute}` : ""}</strong></p>}
       {needSize && <span className="text-sm font-medium text-accent">Please select a {word} and a size first.</span>}
     </div>
   );
@@ -159,10 +179,12 @@ export function ThreadSizeChooser({ groups, word = "thread type" }: { groups: Si
 export function QuoteBox({ p }: { p: Product }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const { size, setNeedSize } = useContext(SizeContext);
+  const { size: size0, flute, setNeedSize } = useContext(SizeContext);
   const { add, setPanel } = useStore();
+  const size = [size0, flute].filter(Boolean).join(" · ");
   const groups = p.sizeGroups;
   const sizes = groups ? groups.flatMap((g) => g.sizes.map((x) => `${x} · ${g.short}`)) : p.sizes ?? [];
+  const missing = (sizes.length > 0 && !size0) || (!!p.flutes && !flute);
   const title = `${brandName(p)} ${p.code} ${p.name}`.replace(/\s+/g, " ") + (size ? ` (${size})` : "");
   const msg = `Hello Al Kufah Hardware, I am interested in ${title}. Please share price and availability.\nhttps://alkufahhardware.com/products/${p.id}/`;
   const setSafe = (n: number) => setQty(Math.max(1, Math.min(9999, Math.round(n) || 1)));
@@ -174,9 +196,9 @@ export function QuoteBox({ p }: { p: Product }) {
         <span className="text-[22px] font-bold">Price on request</span>
         <span className="text-sm text-ink-2">Add to your quote list and we confirm price, stock and delivery the same working day.</span>
       </div>
-      {groups ? <ThreadSizeChooser groups={groups} word={p.groupWord} /> : <SizeChooser sizes={sizes} />}
+      {groups ? <ThreadSizeChooser groups={groups} word={p.groupWord} flutes={p.flutes} /> : <SizeChooser sizes={sizes} flutes={p.flutes} />}
       <div className="flex flex-col gap-2.5">
-        <button type="button" onClick={() => { if (sizes.length && !size) return need(); add(p.id, size, qty); setAdded(true); }} className="pill pill-lg fx justify-between bg-accent text-white hover:brightness-110">
+        <button type="button" onClick={() => { if (missing) return need(); add(p.id, size, qty); setAdded(true); }} className="pill pill-lg fx justify-between bg-accent text-white hover:brightness-110">
           <span className="flex items-center gap-2.5"><Icon name={added ? "check" : "cart"} size={18} />{added ? "Added to quote" : "Add to quote"}</span>
           <span className="pill-dot bg-white text-accent"><Icon name="arrow" size={15} strokeWidth={2.4} /></span>
         </button>
@@ -186,7 +208,7 @@ export function QuoteBox({ p }: { p: Product }) {
             <span className="pill-dot"><Icon name="chev" size={15} strokeWidth={2.2} /></span>
           </button>
         )}
-        <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (sizes.length && !size) { e.preventDefault(); need(); } }} className="pill pill-lg pill-outline justify-between">
+        <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (missing) { e.preventDefault(); need(); } }} className="pill pill-lg pill-outline justify-between">
           <span className="flex items-center gap-2.5"><Icon name="chat" size={18} />Enquire on WhatsApp</span>
           <span className="pill-dot"><Icon name="chev" size={15} strokeWidth={2.2} /></span>
         </a>

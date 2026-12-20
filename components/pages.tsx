@@ -48,7 +48,7 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
     if (!brand && b.length) setSel(b);
     const g = sp.get("group");
     if (g === "threading") setCats(["threading-tools"]);
-    if (g === "measuring") setCats(categories.filter((x) => x.id !== "threading-tools" && x.id !== "end-mills").map((x) => x.id));
+    if (g === "measuring") setCats(categories.filter((x) => !["threading-tools","end-mills","tool-bits","reamers","drilling-tools"].includes(x.id)).map((x) => x.id));
     const c = (sp.get("c") ?? "").split(",").filter((x) => categories.some((k) => k.id === x));
     if (c.length) setCats(c);
     const qq = sp.get("q"); if (qq) setQ(qq);
@@ -117,7 +117,7 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
             <nav aria-label="Breadcrumb" className="mb-6 text-[13.5px] text-muted"><a href="/" className="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/brands/" className="hover:text-ink">Brands</a> <span aria-hidden="true">/</span> <span className="text-ink-2">{info.name}</span></nav>
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-[640px]">
-                <span className="mb-5 grid h-16 w-48 place-items-center rounded-xl bg-white p-3 ring-1 ring-line-soft"><img src={info.logo} alt={info.name} className="max-h-full max-w-full object-contain" /></span>
+                <span className={`mb-5 grid h-16 place-items-center rounded-xl bg-white ring-1 ring-line-soft ${info.name === "Edge Hoge" ? "w-fit px-3 py-2" : "w-48 p-3"}`}><img src={info.logo} alt={info.name} className={info.name === "Edge Hoge" ? "h-10 w-auto" : "max-h-full max-w-full object-contain"} /></span>
                 <p className="eyebrow mb-2 text-accent">{info.origin}</p>
                 <h1 className="text-[clamp(30px,4vw,52px)] font-bold leading-[1.05] tracking-[-0.035em]">{info.name} products</h1>
                 <p className="mt-3 text-[16px] leading-relaxed text-muted">{info.text}</p>

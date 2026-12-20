@@ -12,6 +12,7 @@ export function ProductView() {
 function Inner({ id, close, add, openCart }: { id: string; close: () => void; add: (id: string, size?: string, qty?: number) => void; openCart: () => void }) {
   const p = byId(id);
   const [size, setSize] = useState("");
+  const [flute, setFlute] = useState("");
   const [qty, setQty] = useState(1);
   const [done, setDone] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -64,14 +65,23 @@ function Inner({ id, close, add, openCart }: { id: string; close: () => void; ad
                 </select>
               </label>
             )}
+            {p.flutes && (
+              <label className="block">
+                <span className="text-[13.5px] font-semibold">Flutes</span>
+                <select value={flute} onChange={(e) => setFlute(e.target.value)} className="mt-1 h-12 w-full bg-chip px-3">
+                  <option value="">Choose flutes</option>
+                  {p.flutes.map((f) => <option key={f} value={f}>{f}</option>)}
+                </select>
+              </label>
+            )}
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => { add(p.id, size, qty); setDone(true); }}
-                disabled={needSize && !size}
+                onClick={() => { add(p.id, [size, flute].filter(Boolean).join(" · "), qty); setDone(true); }}
+                disabled={(needSize && !size) || (!!p.flutes && !flute)}
                 className="h-12 flex-1 rounded-lg bg-accent px-6 font-semibold text-white hover:brightness-110 disabled:bg-chip disabled:text-muted"
               >
-                {needSize && !size ? "Choose a size to add" : "Add to quote"}
+                {(needSize && !size) || (p.flutes && !flute) ? "Choose options to add" : "Add to quote"}
               </button>
             </div>
             {done && (

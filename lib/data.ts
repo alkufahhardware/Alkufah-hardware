@@ -24,7 +24,7 @@ export const wa = (text: string) => `https://wa.me/${company.whatsapp}?text=${en
 /* ───────── Categories ───────── */
 export type CategoryId =
   | "digital-calipers" | "vernier-calipers" | "dial-calipers" | "outside-micrometers" | "inside-micrometers"
-  | "depth-thickness" | "height-gauges" | "indicators" | "magnetic-stands" | "squares-protractors" | "gauges" | "threading-tools" | "end-mills";
+  | "depth-thickness" | "height-gauges" | "indicators" | "magnetic-stands" | "squares-protractors" | "gauges" | "threading-tools" | "end-mills" | "tool-bits" | "reamers" | "drilling-tools";
 
 export const categories: { id: CategoryId; name: string; line: string }[] = [
   { id: "digital-calipers", name: "Digital calipers", line: "Direct digital readout, 0.01 mm" },
@@ -40,6 +40,9 @@ export const categories: { id: CategoryId; name: string; line: string }[] = [
   { id: "gauges", name: "Gauges", line: "Bore, telescoping, welding, wet film, sheet metal" },
   { id: "threading-tools", name: "Taps and dies", line: "Hand taps, dies and thread cutting sets" },
   { id: "end-mills", name: "End mills", line: "HSS cobalt and carbide milling cutters" },
+  { id: "tool-bits", name: "Tool bits", line: "HSS and carbide lathe tool bits" },
+  { id: "reamers", name: "Reamers", line: "Hand, machine and adjustable reamers" },
+  { id: "drilling-tools", name: "Drill bits and chucks", line: "Drill bits, drill chucks and arbors" },
 ];
 
 /* ───────── Products ───────── */
@@ -55,6 +58,7 @@ export type Product = {
   short: string;
   sizes?: string[];
   groupWord?: string;         // what the first step is called, default "thread type"
+  flutes?: string[];           // optional flute count choice
   sizeGroups?: SizeGroup[];   // thread type, then the sizes of that type
   features?: string[];
   specs?: [string, string][];
@@ -80,7 +84,7 @@ export const brandColors: Record<BrandId, { accent: string; soft: string }> = {
 export const brandInfo: Record<BrandId, { name: string; logo: string; origin: string; line: string; text: string }> = {
   insize: { name: "Insize", logo: "/brands/insize.png", origin: "Authorized Insize dealer in the UAE", line: "Precision measuring tools", text: "Calipers, micrometers, indicators, height and bore gauges, squares, protractors and welding gauges. Genuine Insize stock at our Sharjah shop, with same-day quotes." },
   mitutoyo: { name: "Mitutoyo", logo: "/brands/mitutoyo.png", origin: "Made in Japan", line: "Japanese precision measuring tools", text: "Absolute Digimatic calipers, micrometers, bore gauges, dial and test indicators, height gauges and magnetic stands. Ask us for price and stock, with same-day quotes." },
-  edgehoge: { name: "Edge Hoge", logo: "/brands/edgehoge.png", origin: "Edge Hoge, cutting tools", line: "Milling cutters", text: "HSS cobalt and CNC carbide end mills for milling machines and machining centres. Ask us for price and stock, with same-day quotes." },
+  edgehoge: { name: "Edge Hoge", logo: "/brands/edgehoge.png", origin: "Edge Hoge, cutting tools", line: "Cutting tools", text: "End mills, tool bits, taps, reamers, drill bits and chucks for workshops and machining centres. Ask us for price and stock, with same-day quotes." },
   volkel: { name: "Volkel", logo: "/brands/volkel.png", origin: "Made in Germany", line: "Threading tools", text: "Hand taps, machine taps, dies, tap and die handles and complete sets in metric, imperial and pipe threads. Ask us for price and stock, with same-day quotes." },
 };
 
@@ -1786,6 +1790,7 @@ const volkelProducts: Product[] = [
 const edgehogeProducts: Product[] = [
   {
     "id": "edgehoge-hss-co-end-mills",
+    "flutes": ["2 flute", "3 flute", "4 flute"],
     "code": "",
     "brand": "edgehoge",
     "name": "HSS cobalt end mills",
@@ -1897,6 +1902,7 @@ const edgehogeProducts: Product[] = [
   },
   {
     "id": "edgehoge-cnc-carbide-end-mills",
+  "flutes": ["2 flute", "3 flute", "4 flute", "5 flute", "6 flute"],
     "groupWord": "end mill type",
     "code": "",
     "brand": "edgehoge",
@@ -2046,7 +2052,1639 @@ const edgehogeProducts: Product[] = [
         "img": "/products/edgehoge-carbide-corner.jpg"
       }
     ]
-  }
+  },
+{
+  "id": "edgehoge-hss-tool-bits",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "HSS tool bits",
+  "cat": "tool-bits",
+  "short": "HSS square and rectangular tool bit blanks in M2, M35 and M42 grades, for lathe turning, facing, boring, threading and custom tool grinding.",
+  "about": [
+    "Edge Hoge HSS tool bits are made from high speed steel, which keeps its hardness at high cutting temperatures and gives good wear resistance, toughness and grindability.",
+    "They are used on lathes for turning, facing, boring, threading, grooving and parting, and they can be ground into different cutting shapes for the job."
+  ],
+  "features": [
+    "M2 HSS: Standard grade for general-purpose machining",
+    "M35 HSS: About 5% cobalt for better hot hardness and wear resistance",
+    "M42 HSS: About 8% cobalt for demanding, heat-heavy cutting",
+    "Easy to grind: Shape the edge for turning, boring, threading or form tools",
+    "Square and rectangular blanks: For lathe tool holders and tool rooms"
+  ],
+  "specs": [
+    [
+      "Material",
+      "HSS (M2, M35, M42)"
+    ],
+    [
+      "Shapes",
+      "Square, rectangular"
+    ],
+    [
+      "Used for",
+      "Turning, facing, boring, threading, grooving"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Lathe turning",
+      "Conventional and CNC lathes."
+    ],
+    [
+      "Boring",
+      "Internal machining and finishing bores."
+    ],
+    [
+      "Threading",
+      "Ground to cut internal and external threads."
+    ],
+    [
+      "Form tools",
+      "Custom-ground cutting profiles."
+    ],
+    [
+      "Tool rooms",
+      "Maintenance and repair."
+    ]
+  ],
+  "tags": [
+    "tool bit",
+    "hss",
+    "lathe",
+    "turning",
+    "blank",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-hss-tool-bits.jpg",
+  "sizeGroups": [
+    {
+      "label": "Square",
+      "short": "Square",
+      "note": "Section in mm",
+      "sizes": [
+        "3 × 3 mm",
+        "4 × 4 mm",
+        "5 × 5 mm",
+        "6 × 6 mm",
+        "8 × 8 mm",
+        "10 × 10 mm",
+        "12 × 12 mm",
+        "14 × 14 mm",
+        "16 × 16 mm",
+        "18 × 18 mm",
+        "20 × 20 mm",
+        "25 × 25 mm"
+      ]
+    },
+    {
+      "label": "Rectangular",
+      "short": "Rectangular",
+      "note": "Section in mm",
+      "sizes": [
+        "3 × 6 mm",
+        "4 × 8 mm",
+        "5 × 10 mm",
+        "6 × 12 mm",
+        "8 × 16 mm",
+        "10 × 20 mm",
+        "12 × 25 mm"
+      ]
+    }
+  ],
+  "groupWord": "shape"
+},
+{
+  "id": "edgehoge-parting-tool-bits",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Parting tool bits",
+  "cat": "tool-bits",
+  "short": "HSS and cobalt HSS parting tool blanks for cut-off and grooving on conventional and CNC lathes.",
+  "about": [
+    "Edge Hoge parting tool bits are made for cutting off finished or semi-finished parts from bar stock on conventional lathes and CNC turning machines.",
+    "They also cut narrow grooves. They come in different widths and cutting shapes, in HSS and cobalt HSS (M35, M42) grades."
+  ],
+  "features": [
+    "HSS parting blanks: General-purpose lathe cut-off",
+    "Cobalt HSS (M35, M42): Better hot hardness for demanding cuts",
+    "Narrow cutting widths: 1 mm to 8 mm",
+    "Can be ground and resharpened: Depending on the tool design"
+  ],
+  "specs": [
+    [
+      "Material",
+      "HSS, cobalt HSS (M35, M42)"
+    ],
+    [
+      "Use",
+      "Cut-off, grooving"
+    ],
+    [
+      "Machines",
+      "Conventional and CNC lathes"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Cut-off",
+      "Separating parts from bar stock."
+    ],
+    [
+      "Rods",
+      "Cutting metal rods and round work."
+    ],
+    [
+      "Grooving",
+      "External grooves and narrow slots."
+    ],
+    [
+      "Production",
+      "General and CNC turning."
+    ]
+  ],
+  "tags": [
+    "parting",
+    "cut off",
+    "tool bit",
+    "lathe",
+    "groove",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-parting-tool-bits.jpg",
+  "sizeGroups": [
+    {
+      "label": "Cutting width",
+      "short": "Width",
+      "note": "Cutting width in mm",
+      "sizes": [
+        "1 mm",
+        "1.5 mm",
+        "2 mm",
+        "2.5 mm",
+        "3 mm",
+        "4 mm",
+        "5 mm",
+        "6 mm",
+        "8 mm"
+      ]
+    },
+    {
+      "label": "Blank section",
+      "short": "Blank",
+      "note": "Width × height in mm",
+      "sizes": [
+        "3 × 12 mm",
+        "4 × 12 mm",
+        "5 × 16 mm",
+        "6 × 16 mm",
+        "8 × 20 mm",
+        "10 × 20 mm"
+      ]
+    }
+  ],
+  "groupWord": "size type"
+},
+{
+  "id": "edgehoge-round-tool-bits",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Round tool bits",
+  "cat": "tool-bits",
+  "short": "Round HSS, cobalt HSS and solid carbide tool blanks for custom tool grinding, form tools and profiling.",
+  "about": [
+    "Edge Hoge round tool bits are cylindrical cutting-tool blanks for making and grinding your own cutting tools, form tools and profiling tools.",
+    "They come in HSS and cobalt HSS (M35, M42) grades, and in solid carbide for precision tooling."
+  ],
+  "features": [
+    "Round HSS: For custom tool grinding and tool rooms",
+    "Round cobalt HSS: M35 and M42 for better hot hardness",
+    "Round solid carbide blanks: Precision and special tooling",
+    "Different diameters and lengths: By grade and specification"
+  ],
+  "specs": [
+    [
+      "Material",
+      "HSS, cobalt HSS, solid carbide"
+    ],
+    [
+      "Shape",
+      "Round blank"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Custom tools",
+      "Cutting-tool manufacturing."
+    ],
+    [
+      "Lathe tools",
+      "Tool grinding."
+    ],
+    [
+      "Form tools",
+      "Profile and contour tools."
+    ],
+    [
+      "Tool rooms",
+      "Maintenance and special machining."
+    ]
+  ],
+  "tags": [
+    "round tool bit",
+    "blank",
+    "hss",
+    "carbide",
+    "form tool",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-round-tool-bits.jpg",
+  "sizes": [
+    "2 mm",
+    "3 mm",
+    "4 mm",
+    "5 mm",
+    "6 mm",
+    "8 mm",
+    "10 mm",
+    "12 mm",
+    "14 mm",
+    "16 mm",
+    "18 mm",
+    "20 mm",
+    "22 mm",
+    "25 mm",
+    "30 mm",
+    "32 mm"
+  ]
+},
+{
+  "id": "edgehoge-carbide-tool-bits",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Carbide tool bits",
+  "cat": "tool-bits",
+  "short": "Tungsten carbide tool bits for turning steel, stainless steel and cast iron where hardness and long tool life matter.",
+  "about": [
+    "Edge Hoge carbide tool bits are made for machining that needs high hardness, wear resistance and stable dimensions, with longer cutting-tool life.",
+    "Tungsten carbide keeps a sharp edge under demanding machining conditions. Send us your section or grade and we will confirm availability."
+  ],
+  "features": [
+    "High hardness: Holds the cutting edge",
+    "Wear resistance: Longer tool life",
+    "Dimensional stability: Consistent cutting",
+    "For steel, stainless steel and cast iron: With the right grade and conditions"
+  ],
+  "specs": [
+    [
+      "Material",
+      "Tungsten carbide"
+    ],
+    [
+      "Used for",
+      "Turning, boring, profiling"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "CNC turning",
+      "Production machining."
+    ],
+    [
+      "Turning",
+      "Steel, stainless steel and cast iron."
+    ],
+    [
+      "Boring",
+      "Internal machining."
+    ],
+    [
+      "Precision",
+      "Aerospace and oil and gas parts."
+    ]
+  ],
+  "tags": [
+    "carbide",
+    "tool bit",
+    "turning",
+    "tungsten",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-carbide-tool-bits.jpg"
+},
+{
+  "id": "edgehoge-hand-taps",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Hand taps",
+  "cat": "threading-tools",
+  "short": "Taper, intermediate and bottoming hand taps, sold in 2-piece and 3-piece sets, for cutting internal threads by hand.",
+  "about": [
+    "Edge Hoge hand taps cut internal threads in pre-drilled holes by hand, using adjustable or ratchet tap wrenches.",
+    "A traditional set has three taps: a taper (first) tap with a long lead-in to start the thread, an intermediate (second) tap, and a bottoming (third) tap that cuts close to the bottom of a blind hole."
+  ],
+  "features": [
+    "Taper tap (first): Long chamfer to start threads",
+    "Intermediate tap (second): Continues the thread",
+    "Bottoming tap (third): Threads close to the bottom of blind holes",
+    "Grades: M2 HSS, M35 HSS-E, M42 HSS-E",
+    "Used with tap wrenches: Adjustable bar, T-handle or ratchet"
+  ],
+  "specs": [
+    [
+      "Type",
+      "Taper, intermediate, bottoming"
+    ],
+    [
+      "Sets",
+      "2-piece or 3-piece"
+    ],
+    [
+      "Grades",
+      "M2 HSS, M35 and M42 HSS-E"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Repair",
+      "Thread repair and maintenance."
+    ],
+    [
+      "Workshops",
+      "General engineering."
+    ],
+    [
+      "Fabrication",
+      "Industrial fabrication."
+    ],
+    [
+      "Hydraulics",
+      "Fittings and equipment."
+    ]
+  ],
+  "tags": [
+    "tap",
+    "hand tap",
+    "taps",
+    "thread",
+    "tap set",
+    "taper tap",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-hand-taps.jpg",
+  "imgs": [
+    "/products/edgehoge-hand-taps-2.jpg"
+  ],
+  "sizeGroups": [
+    {
+      "label": "Metric Coarse (M)",
+      "short": "M",
+      "note": "Standard coarse pitch",
+      "sizes": [
+        "M1 × 0.25",
+        "M1.2 × 0.25",
+        "M1.4 × 0.30",
+        "M1.6 × 0.35",
+        "M1.8 × 0.35",
+        "M2 × 0.40",
+        "M2.5 × 0.45",
+        "M3 × 0.50",
+        "M3.5 × 0.60",
+        "M4 × 0.70",
+        "M4.5 × 0.75",
+        "M5 × 0.80",
+        "M6 × 1.00",
+        "M7 × 1.00",
+        "M8 × 1.25",
+        "M9 × 1.25",
+        "M10 × 1.50",
+        "M11 × 1.50",
+        "M12 × 1.75",
+        "M14 × 2.00",
+        "M16 × 2.00",
+        "M18 × 2.50",
+        "M20 × 2.50",
+        "M22 × 2.50",
+        "M24 × 3.00",
+        "M27 × 3.00",
+        "M30 × 3.50",
+        "M33 × 3.50",
+        "M36 × 4.00",
+        "M39 × 4.00",
+        "M42 × 4.50",
+        "M45 × 4.50",
+        "M48 × 5.00",
+        "M52 × 5.00",
+        "M56 × 5.50",
+        "M60 × 5.50",
+        "M64 × 6.00"
+      ]
+    },
+    {
+      "label": "Metric Fine (MF)",
+      "short": "MF",
+      "note": "Common fine pitch options",
+      "sizes": [
+        "M2 × 0.25",
+        "M2.5 × 0.35",
+        "M3 × 0.35",
+        "M4 × 0.50",
+        "M5 × 0.50",
+        "M6 × 0.75",
+        "M8 × 1.00 / 0.75",
+        "M10 × 1.25 / 1.00 / 0.75",
+        "M12 × 1.50 / 1.25 / 1.00",
+        "M14 × 1.50 / 1.25 / 1.00",
+        "M16 × 1.50 / 1.00",
+        "M18 × 2.00 / 1.50 / 1.00",
+        "M20 × 2.00 / 1.50 / 1.00",
+        "M22 × 2.00 / 1.50 / 1.00",
+        "M24 × 2.00 / 1.50 / 1.00",
+        "M27 × 2.00 / 1.50 / 1.00",
+        "M30 × 2.00 / 1.50 / 1.00",
+        "M33 × 2.00 / 1.50",
+        "M36 × 3.00 / 2.00 / 1.50"
+      ]
+    }
+  ]
+},
+{
+  "id": "edgehoge-machine-taps",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Machine taps",
+  "cat": "threading-tools",
+  "short": "Spiral point, spiral flute, straight flute and forming machine taps for tapping machines, drilling machines and CNC.",
+  "about": [
+    "Edge Hoge machine taps are made for powered tapping on drilling machines, tapping machines and CNC machining centres, usually cutting the full thread in one pass.",
+    "Spiral point (gun) taps push chips forward for through holes. Spiral flute taps pull chips out of blind holes. Straight flute and forming (roll) taps are also in the range."
+  ],
+  "features": [
+    "Spiral point (gun) taps: Through-hole tapping",
+    "Spiral flute taps: Blind-hole tapping, in several helix angles",
+    "Straight flute taps: General-purpose tapping",
+    "Forming (roll) taps: Chipless threads in ductile materials",
+    "Long and short series: Extra reach or tight access",
+    "TiN coating: On coated series"
+  ],
+  "specs": [
+    [
+      "Type",
+      "Spiral point, spiral flute, straight flute, forming"
+    ],
+    [
+      "Grades",
+      "M2 HSS, M35 and M42 HSS-E, solid carbide"
+    ],
+    [
+      "Machines",
+      "Drilling, tapping, CNC"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "CNC tapping",
+      "Machining centres."
+    ],
+    [
+      "Production",
+      "Machine tapping."
+    ],
+    [
+      "Through holes",
+      "Spiral point taps."
+    ],
+    [
+      "Blind holes",
+      "Spiral flute taps."
+    ]
+  ],
+  "tags": [
+    "tap",
+    "machine tap",
+    "spiral tap",
+    "gun tap",
+    "thread",
+    "forming tap",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-machine-taps.jpg",
+  "imgs": [
+    "/products/edgehoge-machine-taps-2.jpg",
+    "/products/edgehoge-machine-taps-3.jpg",
+    "/products/edgehoge-machine-taps-4.jpg"
+  ],
+  "sizeGroups": [
+    {
+      "label": "Metric Coarse (M)",
+      "short": "M",
+      "note": "Standard coarse pitch",
+      "sizes": [
+        "M1 × 0.25",
+        "M1.2 × 0.25",
+        "M1.4 × 0.30",
+        "M1.6 × 0.35",
+        "M1.8 × 0.35",
+        "M2 × 0.40",
+        "M2.5 × 0.45",
+        "M3 × 0.50",
+        "M3.5 × 0.60",
+        "M4 × 0.70",
+        "M4.5 × 0.75",
+        "M5 × 0.80",
+        "M6 × 1.00",
+        "M7 × 1.00",
+        "M8 × 1.25",
+        "M9 × 1.25",
+        "M10 × 1.50",
+        "M11 × 1.50",
+        "M12 × 1.75",
+        "M14 × 2.00",
+        "M16 × 2.00",
+        "M18 × 2.50",
+        "M20 × 2.50",
+        "M22 × 2.50",
+        "M24 × 3.00",
+        "M27 × 3.00",
+        "M30 × 3.50",
+        "M33 × 3.50",
+        "M36 × 4.00",
+        "M39 × 4.00",
+        "M42 × 4.50",
+        "M45 × 4.50",
+        "M48 × 5.00",
+        "M52 × 5.00",
+        "M56 × 5.50",
+        "M60 × 5.50",
+        "M64 × 6.00"
+      ]
+    },
+    {
+      "label": "Metric Fine (MF)",
+      "short": "MF",
+      "note": "Common fine pitch options",
+      "sizes": [
+        "M2 × 0.25",
+        "M2.5 × 0.35",
+        "M3 × 0.35",
+        "M4 × 0.50",
+        "M5 × 0.50",
+        "M6 × 0.75",
+        "M8 × 1.00 / 0.75",
+        "M10 × 1.25 / 1.00 / 0.75",
+        "M12 × 1.50 / 1.25 / 1.00",
+        "M14 × 1.50 / 1.25 / 1.00",
+        "M16 × 1.50 / 1.00",
+        "M18 × 2.00 / 1.50 / 1.00",
+        "M20 × 2.00 / 1.50 / 1.00",
+        "M22 × 2.00 / 1.50 / 1.00",
+        "M24 × 2.00 / 1.50 / 1.00",
+        "M27 × 2.00 / 1.50 / 1.00",
+        "M30 × 2.00 / 1.50 / 1.00",
+        "M33 × 2.00 / 1.50",
+        "M36 × 3.00 / 2.00 / 1.50"
+      ]
+    }
+  ]
+},
+{
+  "id": "edgehoge-hand-reamers",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Hand reamers",
+  "cat": "reamers",
+  "short": "Straight flute, spiral flute, taper and Morse taper hand reamers for finishing holes by hand.",
+  "about": [
+    "Edge Hoge hand reamers finish pre-drilled and pre-machined holes by hand, using a tap wrench or hand reamer holder.",
+    "They are used for precision fitting, repair, dowel pin holes, bush and sleeve fitting and taper pin holes."
+  ],
+  "features": [
+    "Straight flute: General-purpose hole finishing",
+    "Spiral flute: Smoother cutting, chip control",
+    "Taper and taper pin: For tapered holes and taper pins",
+    "Morse taper: Finishing Morse taper sockets",
+    "HSS, cobalt HSS and solid carbide: Choose by material"
+  ],
+  "specs": [
+    [
+      "Types",
+      "Straight, spiral, taper, taper pin, Morse taper"
+    ],
+    [
+      "Materials",
+      "HSS, cobalt HSS, solid carbide"
+    ],
+    [
+      "Used with",
+      "Tap wrench or reamer holder"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Fitting",
+      "Precision fitting and assembly."
+    ],
+    [
+      "Repair",
+      "Maintenance and repair."
+    ],
+    [
+      "Dowel holes",
+      "Dowel pin hole finishing."
+    ],
+    [
+      "Taper pins",
+      "Taper pin hole finishing."
+    ]
+  ],
+  "tags": [
+    "reamer",
+    "hand reamer",
+    "hole finishing",
+    "taper reamer",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-hand-reamers.jpg",
+  "imgs": [
+    "/products/edgehoge-hand-reamers-2.jpg",
+    "/products/edgehoge-hand-reamers-3.jpg"
+  ],
+  "sizes": [
+    "1 mm",
+    "1.5 mm",
+    "2 mm",
+    "2.5 mm",
+    "3 mm",
+    "3.5 mm",
+    "4 mm",
+    "4.5 mm",
+    "5 mm",
+    "5.5 mm",
+    "6 mm",
+    "6.5 mm",
+    "7 mm",
+    "7.5 mm",
+    "8 mm",
+    "8.5 mm",
+    "9 mm",
+    "9.5 mm",
+    "10 mm",
+    "10.5 mm",
+    "11 mm",
+    "11.5 mm",
+    "12 mm",
+    "12.5 mm",
+    "13 mm",
+    "13.5 mm",
+    "14 mm",
+    "14.5 mm",
+    "15 mm",
+    "15.5 mm",
+    "16 mm",
+    "16.5 mm",
+    "17 mm",
+    "17.5 mm",
+    "18 mm",
+    "18.5 mm",
+    "19 mm",
+    "19.5 mm",
+    "20 mm",
+    "21 mm",
+    "22 mm",
+    "23 mm",
+    "24 mm",
+    "25 mm",
+    "26 mm",
+    "28 mm"
+  ]
+},
+{
+  "id": "edgehoge-machine-reamers",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Machine reamers",
+  "cat": "reamers",
+  "short": "Straight flute, spiral flute, taper and Morse taper machine reamers for drilling machines, milling machines, lathes and CNC.",
+  "about": [
+    "Edge Hoge machine reamers finish drilled, bored or machined holes to size and surface finish on drilling machines, milling machines, CNC machining centres and lathes.",
+    "They come in different shank designs, flute shapes and cutting materials."
+  ],
+  "features": [
+    "Straight flute machine reamers: General hole finishing",
+    "Spiral flute: Smooth cutting in interrupted holes",
+    "Machine taper and Morse taper: For taper holes and sockets",
+    "Shank options: Straight and taper shanks",
+    "HSS, cobalt HSS and solid carbide: Choose by material"
+  ],
+  "specs": [
+    [
+      "Types",
+      "Straight, spiral, machine taper, Morse taper"
+    ],
+    [
+      "Materials",
+      "HSS, cobalt HSS, solid carbide"
+    ],
+    [
+      "Machines",
+      "Drilling, milling, CNC, lathe"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "CNC",
+      "Machining centres."
+    ],
+    [
+      "Production",
+      "Hole finishing to size."
+    ],
+    [
+      "Lathes",
+      "Turning machines."
+    ],
+    [
+      "Workshops",
+      "General engineering."
+    ]
+  ],
+  "tags": [
+    "reamer",
+    "machine reamer",
+    "morse taper reamer",
+    "hole finishing",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-machine-reamers.jpg",
+  "imgs": [
+    "/products/edgehoge-machine-reamers-2.jpg"
+  ],
+  "sizes": [
+    "1 mm",
+    "1.5 mm",
+    "2 mm",
+    "2.5 mm",
+    "3 mm",
+    "3.5 mm",
+    "4 mm",
+    "4.5 mm",
+    "5 mm",
+    "5.5 mm",
+    "6 mm",
+    "6.5 mm",
+    "7 mm",
+    "7.5 mm",
+    "8 mm",
+    "8.5 mm",
+    "9 mm",
+    "9.5 mm",
+    "10 mm",
+    "10.5 mm",
+    "11 mm",
+    "11.5 mm",
+    "12 mm",
+    "12.5 mm",
+    "13 mm",
+    "13.5 mm",
+    "14 mm",
+    "14.5 mm",
+    "15 mm",
+    "15.5 mm",
+    "16 mm",
+    "16.5 mm",
+    "17 mm",
+    "17.5 mm",
+    "18 mm",
+    "18.5 mm",
+    "19 mm",
+    "19.5 mm",
+    "20 mm",
+    "21 mm",
+    "22 mm",
+    "23 mm",
+    "24 mm",
+    "25 mm",
+    "26 mm",
+    "28 mm"
+  ]
+},
+{
+  "id": "edgehoge-adjustable-reamers",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Adjustable reamers",
+  "cat": "reamers",
+  "short": "Adjustable hand reamers with a small range of cutting diameter, for custom hole sizes and repair work.",
+  "about": [
+    "Edge Hoge adjustable hand reamers are for work that needs a small change of cutting diameter, such as non-standard sizes and repair.",
+    "One reamer covers a range of diameters, so you can set it to the hole size you need."
+  ],
+  "features": [
+    "Adjustable cutting diameter: Fine size control",
+    "Replaceable blades: Depending on the design",
+    "Hand operated: Used with a tap wrench",
+    "One tool, several sizes: Useful for repair and maintenance"
+  ],
+  "specs": [
+    [
+      "Type",
+      "Adjustable hand reamer"
+    ],
+    [
+      "Materials",
+      "HSS, cobalt HSS"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Repair",
+      "Non-standard hole sizes."
+    ],
+    [
+      "Maintenance",
+      "Workshop repair."
+    ],
+    [
+      "Fitting",
+      "Custom fits."
+    ]
+  ],
+  "tags": [
+    "reamer",
+    "adjustable reamer",
+    "expansion reamer",
+    "hole finishing",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-adjustable-reamers.jpg",
+  "imgs": [
+    "/products/edgehoge-adjustable-reamers-2.jpg"
+  ]
+},
+{
+  "id": "edgehoge-tap-handles",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Tap handles",
+  "cat": "threading-tools",
+  "short": "Adjustable bar, T-handle and ratchet tap wrenches for holding hand taps in sizes M1 to M36.",
+  "about": [
+    "Edge Hoge tap handles grip the square shank of hand taps and give you the leverage to cut internal threads by hand.",
+    "The handle number sets the tap size range. Capacities are a guide, so always check the square shank of your tap."
+  ],
+  "features": [
+    "Adjustable bar-type: Sliding jaws hold different tap sizes",
+    "T-handle: Compact, better control in tight spots",
+    "Ratchet: Forward and reverse tapping",
+    "Small and long-handle types: For small taps or extra leverage"
+  ],
+  "specs": [
+    [
+      "Types",
+      "Bar, T-handle, ratchet, small, long handle"
+    ],
+    [
+      "Range",
+      "M1 to M36"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Hand tapping",
+      "Internal threads."
+    ],
+    [
+      "Maintenance",
+      "Thread repair."
+    ],
+    [
+      "Workshops",
+      "General engineering."
+    ]
+  ],
+  "tags": [
+    "tap handle",
+    "tap wrench",
+    "handle",
+    "ratchet tap wrench",
+    "t handle",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-tap-handles.jpg",
+  "imgs": [
+    "/products/edgehoge-tap-handles-2.jpg",
+    "/products/edgehoge-tap-handles-3.jpg"
+  ],
+  "sizes": [
+    "No. 0 (M1 – M5)",
+    "No. 1 (M1 – M8)",
+    "No. 2 (M4 – M12)",
+    "No. 3 (M5 – M20)",
+    "No. 4 (M9 – M27)",
+    "No. 5 (M13 – M36)"
+  ]
+},
+{
+  "id": "edgehoge-die-handles",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Die handles",
+  "cat": "threading-tools",
+  "short": "Round die stocks and holders for cutting external threads on rods, shafts and bolts, 16 mm to 65 mm.",
+  "about": [
+    "Edge Hoge die handles hold round dies firmly while you cut external threads on rods, shafts, studs and bolts.",
+    "Choose the stock by the outside diameter of your round die."
+  ],
+  "features": [
+    "Fixed round die stock: Simple, rigid holder",
+    "Adjustable die stock: Works with adjustable dies",
+    "Split die holder: For split round dies",
+    "Heavy-duty die stock: For harder work"
+  ],
+  "specs": [
+    [
+      "Types",
+      "Fixed, adjustable, split, heavy-duty"
+    ],
+    [
+      "Outside diameters",
+      "16 to 65 mm"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Rods",
+      "External threads on rods."
+    ],
+    [
+      "Bolts and studs",
+      "Thread cutting."
+    ],
+    [
+      "Maintenance",
+      "Thread repair."
+    ]
+  ],
+  "tags": [
+    "die handle",
+    "die stock",
+    "round die holder",
+    "handle",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-die-handles.jpg",
+  "imgs": [
+    "/products/edgehoge-die-handles-2.jpg",
+    "/products/edgehoge-die-handles-3.jpg"
+  ],
+  "sizes": [
+    "16 mm",
+    "20 mm",
+    "25 mm",
+    "25.4 mm (1\")",
+    "30 mm",
+    "38 mm",
+    "38.1 mm (1½\")",
+    "45 mm",
+    "50 mm",
+    "55 mm",
+    "65 mm"
+  ]
+},
+{
+  "id": "edgehoge-drill-chucks",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Drill chucks",
+  "cat": "drilling-tools",
+  "short": "Keyed, keyless, heavy-duty and precision drill chucks, with chuck keys and Morse taper, Jacobs taper and threaded arbors.",
+  "about": [
+    "Edge Hoge drill chucks hold drill bits securely on bench drills, pillar drills, portable drills and industrial drilling machines.",
+    "Keyed and keyless chucks come in several gripping capacities. Chuck keys and arbors (Morse taper, Jacobs taper, straight shank and threaded) are available to match."
+  ],
+  "features": [
+    "Keyed chucks: Tightened with a chuck key",
+    "Keyless chucks: Single and double sleeve",
+    "Heavy-duty and precision chucks: For industrial and toolroom drilling",
+    "Chuck keys and arbors: Check the taper and pinion size when ordering",
+    "Morse taper MT0 to MT6 and Jacobs taper JT0 to JT6"
+  ],
+  "specs": [
+    [
+      "Types",
+      "Keyed, keyless, heavy-duty, precision, self-tightening"
+    ],
+    [
+      "Arbors",
+      "Morse taper, Jacobs taper, straight shank, threaded"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Drilling machines",
+      "Bench and pillar drills."
+    ],
+    [
+      "Portable drills",
+      "Keyless chucks."
+    ],
+    [
+      "Workshops",
+      "Fabrication and maintenance."
+    ],
+    [
+      "Toolrooms",
+      "Precision drilling."
+    ]
+  ],
+  "tags": [
+    "drill chuck",
+    "chuck",
+    "keyless chuck",
+    "chuck key",
+    "arbor",
+    "morse taper",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-drill-chucks.jpg",
+  "imgs": [
+    "/products/edgehoge-drill-chucks-2.jpg",
+    "/products/edgehoge-drill-chucks-3.jpg",
+    "/products/edgehoge-drill-chucks-4.jpg",
+    "/products/edgehoge-drill-chucks-5.jpg",
+    "/products/edgehoge-drill-chucks-6.jpg"
+  ],
+  "sizes": [
+    "0.5–6.5 mm (1/64\"–1/4\")",
+    "1–10 mm (1/32\"–3/8\")",
+    "1–13 mm (1/32\"–1/2\")",
+    "1.5–13 mm (1/16\"–1/2\")",
+    "3–16 mm (1/8\"–5/8\")",
+    "5–20 mm (3/16\"–3/4\")",
+    "5–25 mm (3/16\"–1\")"
+  ]
+},
+{
+  "id": "edgehoge-hss-drill-bits",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "HSS drill bits",
+  "cat": "drilling-tools",
+  "short": "HSS twist drill bits from 0.2 mm to 100 mm: ground, jobber, long, extra-long and reduced-shank types.",
+  "about": [
+    "Edge Hoge HSS drill bits are general-purpose metal-cutting drills made from high speed steel, for drilling holes in steel, stainless steel, cast iron, aluminium and other engineering materials.",
+    "The range covers micro drills, standard sizes and large diameters, and different lengths, shanks and point shapes."
+  ],
+  "features": [
+    "HSS-G ground drill bits: Precision-ground edges and flutes",
+    "Jobber length (DIN 338): Standard twist drill",
+    "Long series (DIN 340) and extra-long: For deep holes",
+    "Reduced-shank: Large drills in smaller chucks",
+    "Metric, fractional inch, number and letter sizes"
+  ],
+  "specs": [
+    [
+      "Material",
+      "High speed steel"
+    ],
+    [
+      "Types",
+      "Ground, jobber, long, extra-long, reduced shank"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Workshops",
+      "Machine drilling."
+    ],
+    [
+      "Fabrication",
+      "Metal fabrication."
+    ],
+    [
+      "Maintenance",
+      "Repair work."
+    ],
+    [
+      "Industry",
+      "Engineering and manufacturing."
+    ]
+  ],
+  "tags": [
+    "drill bit",
+    "drill",
+    "hss drill",
+    "twist drill",
+    "jobber",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-hss-drill-bits.jpg",
+  "sizeGroups": [
+    {
+      "label": "0.2 – 3.0 mm",
+      "short": "0.2 – 3.0 mm",
+      "sizes": [
+        "0.2 mm",
+        "0.3 mm",
+        "0.4 mm",
+        "0.5 mm",
+        "0.6 mm",
+        "0.7 mm",
+        "0.8 mm",
+        "0.9 mm",
+        "1 mm",
+        "1.1 mm",
+        "1.2 mm",
+        "1.3 mm",
+        "1.4 mm",
+        "1.5 mm",
+        "1.6 mm",
+        "1.7 mm",
+        "1.8 mm",
+        "1.9 mm",
+        "2 mm",
+        "2.1 mm",
+        "2.2 mm",
+        "2.3 mm",
+        "2.4 mm",
+        "2.5 mm",
+        "2.6 mm",
+        "2.7 mm",
+        "2.8 mm",
+        "2.9 mm",
+        "3 mm"
+      ]
+    },
+    {
+      "label": "3.1 – 6.0 mm",
+      "short": "3.1 – 6.0 mm",
+      "sizes": [
+        "3.1 mm",
+        "3.2 mm",
+        "3.3 mm",
+        "3.4 mm",
+        "3.5 mm",
+        "3.6 mm",
+        "3.7 mm",
+        "3.8 mm",
+        "3.9 mm",
+        "4 mm",
+        "4.1 mm",
+        "4.2 mm",
+        "4.3 mm",
+        "4.4 mm",
+        "4.5 mm",
+        "4.6 mm",
+        "4.7 mm",
+        "4.8 mm",
+        "4.9 mm",
+        "5 mm",
+        "5.1 mm",
+        "5.2 mm",
+        "5.3 mm",
+        "5.4 mm",
+        "5.5 mm",
+        "5.6 mm",
+        "5.7 mm",
+        "5.8 mm",
+        "5.9 mm",
+        "6 mm"
+      ]
+    },
+    {
+      "label": "6.1 – 10.0 mm",
+      "short": "6.1 – 10.0 mm",
+      "sizes": [
+        "6.1 mm",
+        "6.2 mm",
+        "6.3 mm",
+        "6.4 mm",
+        "6.5 mm",
+        "6.6 mm",
+        "6.7 mm",
+        "6.8 mm",
+        "6.9 mm",
+        "7 mm",
+        "7.1 mm",
+        "7.2 mm",
+        "7.3 mm",
+        "7.4 mm",
+        "7.5 mm",
+        "7.6 mm",
+        "7.7 mm",
+        "7.8 mm",
+        "7.9 mm",
+        "8 mm",
+        "8.1 mm",
+        "8.2 mm",
+        "8.3 mm",
+        "8.4 mm",
+        "8.5 mm",
+        "8.6 mm",
+        "8.7 mm",
+        "8.8 mm",
+        "8.9 mm",
+        "9 mm",
+        "9.1 mm",
+        "9.2 mm",
+        "9.3 mm",
+        "9.4 mm",
+        "9.5 mm",
+        "9.6 mm",
+        "9.7 mm",
+        "9.8 mm",
+        "9.9 mm",
+        "10 mm"
+      ]
+    },
+    {
+      "label": "10.5 – 20 mm",
+      "short": "10.5 – 20 mm",
+      "sizes": [
+        "10.5 mm",
+        "11 mm",
+        "11.5 mm",
+        "12 mm",
+        "12.5 mm",
+        "13 mm",
+        "13.5 mm",
+        "14 mm",
+        "14.5 mm",
+        "15 mm",
+        "15.5 mm",
+        "16 mm",
+        "16.5 mm",
+        "17 mm",
+        "17.5 mm",
+        "18 mm",
+        "18.5 mm",
+        "19 mm",
+        "19.5 mm",
+        "20 mm"
+      ]
+    },
+    {
+      "label": "21 – 50 mm",
+      "short": "21 – 50 mm",
+      "sizes": [
+        "21 mm",
+        "22 mm",
+        "23 mm",
+        "24 mm",
+        "25 mm",
+        "26 mm",
+        "27 mm",
+        "28 mm",
+        "29 mm",
+        "30 mm",
+        "31 mm",
+        "32 mm",
+        "33 mm",
+        "34 mm",
+        "35 mm",
+        "36 mm",
+        "37 mm",
+        "38 mm",
+        "39 mm",
+        "40 mm",
+        "41 mm",
+        "42 mm",
+        "43 mm",
+        "44 mm",
+        "45 mm",
+        "46 mm",
+        "47 mm",
+        "48 mm",
+        "49 mm",
+        "50 mm"
+      ]
+    },
+    {
+      "label": "51 – 100 mm",
+      "short": "51 – 100 mm",
+      "sizes": [
+        "51 mm",
+        "52 mm",
+        "53 mm",
+        "54 mm",
+        "55 mm",
+        "56 mm",
+        "57 mm",
+        "58 mm",
+        "59 mm",
+        "60 mm",
+        "61 mm",
+        "62 mm",
+        "63 mm",
+        "64 mm",
+        "65 mm",
+        "66 mm",
+        "67 mm",
+        "68 mm",
+        "69 mm",
+        "70 mm",
+        "71 mm",
+        "72 mm",
+        "73 mm",
+        "74 mm",
+        "75 mm",
+        "76 mm",
+        "77 mm",
+        "78 mm",
+        "79 mm",
+        "80 mm",
+        "81 mm",
+        "82 mm",
+        "83 mm",
+        "84 mm",
+        "85 mm",
+        "86 mm",
+        "87 mm",
+        "88 mm",
+        "89 mm",
+        "90 mm",
+        "91 mm",
+        "92 mm",
+        "93 mm",
+        "94 mm",
+        "95 mm",
+        "96 mm",
+        "97 mm",
+        "98 mm",
+        "99 mm",
+        "100 mm"
+      ]
+    }
+  ],
+  "groupWord": "size range"
+},
+{
+  "id": "edgehoge-cobalt-drill-bits",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "HSS-Co cobalt drill bits",
+  "cat": "drilling-tools",
+  "short": "M35 (5% cobalt) and M42 (8% cobalt) drill bits for stainless steel, alloy steel and heat-resistant metals.",
+  "about": [
+    "Edge Hoge HSS-Co cobalt drill bits are made from cobalt-alloyed high speed steel for better hot hardness and cutting performance in demanding drilling.",
+    "They suit stainless steel, alloy steel, heat-resistant steel and other tough engineering metals."
+  ],
+  "features": [
+    "M35 (5% cobalt): Better heat resistance than standard HSS",
+    "M42 (8% cobalt): For harder and heat-resistant materials",
+    "Stainless and alloy steel drilling: Industrial metalworking",
+    "Larger, inch, number and letter sizes: Depending on the series"
+  ],
+  "specs": [
+    [
+      "Material",
+      "HSS-Co (M35, M42)"
+    ],
+    [
+      "Used for",
+      "Stainless, alloy steel, heat-resistant steel"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "Stainless steel",
+      "Heavy-duty drilling."
+    ],
+    [
+      "Alloy steel",
+      "Tough materials."
+    ],
+    [
+      "Fabrication",
+      "Maintenance and repair."
+    ],
+    [
+      "Machine shops",
+      "Production drilling."
+    ]
+  ],
+  "tags": [
+    "drill bit",
+    "cobalt drill",
+    "hss co",
+    "m35",
+    "m42",
+    "stainless",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-cobalt-drill-bits.jpg",
+  "imgs": [
+    "/products/edgehoge-cobalt-drill-bits-2.jpg"
+  ],
+  "sizes": [
+    "0.5 mm",
+    "0.8 mm",
+    "1 mm",
+    "1.2 mm",
+    "1.5 mm",
+    "1.6 mm",
+    "2 mm",
+    "2.2 mm",
+    "2.4 mm",
+    "2.5 mm",
+    "2.8 mm",
+    "3 mm",
+    "3.2 mm",
+    "3.3 mm",
+    "3.5 mm",
+    "3.8 mm",
+    "4 mm",
+    "4.2 mm",
+    "4.5 mm",
+    "4.8 mm",
+    "5 mm",
+    "5.2 mm",
+    "5.5 mm",
+    "5.8 mm",
+    "6 mm",
+    "6.2 mm",
+    "6.5 mm",
+    "7 mm",
+    "7.2 mm",
+    "7.5 mm",
+    "7.8 mm",
+    "8 mm",
+    "8.2 mm",
+    "8.5 mm",
+    "9 mm",
+    "9.2 mm",
+    "9.5 mm",
+    "9.8 mm",
+    "10 mm",
+    "10.2 mm",
+    "10.5 mm",
+    "11 mm",
+    "11.5 mm",
+    "12 mm",
+    "12.5 mm",
+    "13 mm"
+  ]
+},
+{
+  "id": "edgehoge-carbide-drill-bits",
+  "code": "",
+  "brand": "edgehoge",
+  "name": "Carbide drill bits",
+  "cat": "drilling-tools",
+  "short": "Solid carbide, CNC and carbide-tipped drill bits from 1 to 20 mm for precision and production drilling.",
+  "about": [
+    "Edge Hoge carbide drill bits are made for precision drilling and high-performance machining, with high hardness, wear resistance and heat resistance.",
+    "Solid carbide and CNC solid carbide drills suit compatible CNC machining centres. Carbide-tipped drills are for selected industrial drilling."
+  ],
+  "features": [
+    "Solid carbide: Carbide through the whole body",
+    "CNC solid carbide: Different flute and overall lengths",
+    "Carbide-tipped: Carbide tip on a supporting body",
+    "Production machining: Needs a rigid machine and the right conditions"
+  ],
+  "specs": [
+    [
+      "Material",
+      "Solid carbide, carbide-tipped"
+    ],
+    [
+      "Machines",
+      "CNC machining centres"
+    ],
+    [
+      "Brand",
+      "Edge Hoge"
+    ]
+  ],
+  "uses": [
+    [
+      "CNC drilling",
+      "Production machining."
+    ],
+    [
+      "Precision",
+      "Tight-tolerance holes."
+    ],
+    [
+      "Industrial",
+      "Demanding applications."
+    ]
+  ],
+  "tags": [
+    "drill bit",
+    "carbide drill",
+    "solid carbide",
+    "cnc drill",
+    "edge hoge",
+    "edgehoge"
+  ],
+  "img": "/products/edgehoge-carbide-drill-bits.jpg",
+  "imgs": [
+    "/products/edgehoge-carbide-drill-bits-2.jpg"
+  ],
+  "sizes": [
+    "1 mm",
+    "1.5 mm",
+    "2 mm",
+    "2.5 mm",
+    "3 mm",
+    "3.2 mm",
+    "3.5 mm",
+    "4 mm",
+    "4.5 mm",
+    "5 mm",
+    "5.5 mm",
+    "6 mm",
+    "6.5 mm",
+    "7 mm",
+    "7.5 mm",
+    "8 mm",
+    "8.5 mm",
+    "9 mm",
+    "9.5 mm",
+    "10 mm",
+    "10.5 mm",
+    "11 mm",
+    "11.5 mm",
+    "12 mm",
+    "12.5 mm",
+    "13 mm",
+    "14 mm",
+    "15 mm",
+    "16 mm",
+    "18 mm",
+    "20 mm"
+  ]
+}
 ];
 
 export const products: Product[] = [...insizeProducts.map((p) => ({ ...p, ...insizeExtra[p.id] })), ...mitutoyoProducts, ...volkelProducts, ...edgehogeProducts];

@@ -86,7 +86,6 @@ export default async function ProductPage({ params }: Params) {
                 <QuoteBox p={p} />
 
                 <ul className="flex flex-col gap-3.5 text-sm text-ink-2">
-                  <li className="flex items-start gap-3"><Icon name="truck" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Delivery across the UAE.</strong> Free over AED 500.</span></li>
                   {p.brand === "edgehoge"
                     ? <li className="flex items-start gap-3"><Icon name="shield" size={20} className="shrink-0 text-ink" /><span><strong className="font-semibold text-ink">Edge Hoge cutting tools.</strong> Ask us for the price and stock of the size you need.</span></li>
                     : p.brand === "volkel"
