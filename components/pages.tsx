@@ -48,7 +48,7 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
     if (!brand && b.length) setSel(b);
     const g = sp.get("group");
     if (g === "threading") setCats(["threading-tools"]);
-    if (g === "measuring") setCats(categories.filter((x) => !["threading-tools","end-mills","tool-bits","reamers","drilling-tools"].includes(x.id)).map((x) => x.id));
+    if (g === "measuring") setCats(categories.filter((x) => !["threading-tools","end-mills","tool-bits","reamers","drilling-tools","lathe-chucks"].includes(x.id)).map((x) => x.id));
     const c = (sp.get("c") ?? "").split(",").filter((x) => categories.some((k) => k.id === x));
     if (c.length) setCats(c);
     const qq = sp.get("q"); if (qq) setQ(qq);
@@ -112,12 +112,12 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
       {info ? (
         <section className="relative overflow-hidden border-b border-line-soft bg-white pb-10 pt-6 sm:pt-8">
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-accent" />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-[0.18em] right-[-0.04em] select-none text-[clamp(110px,17vw,260px)] font-extrabold leading-none tracking-[-0.06em] text-accent/[0.07]">{info.name}</span>
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-[0.18em] right-[0.03em] select-none whitespace-nowrap text-[clamp(52px,12vw,190px)] font-extrabold leading-none tracking-[-0.06em] text-accent/[0.07]">{info.name}</span>
           <div className="wrap relative">
             <nav aria-label="Breadcrumb" className="mb-6 text-[13.5px] text-muted"><a href="/" className="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/brands/" className="hover:text-ink">Brands</a> <span aria-hidden="true">/</span> <span className="text-ink-2">{info.name}</span></nav>
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-[640px]">
-                <span className={`mb-5 grid h-16 place-items-center rounded-xl bg-white ring-1 ring-line-soft ${info.name === "Edge Hoge" ? "w-fit px-3 py-2" : "w-48 p-3"}`}><img src={info.logo} alt={info.name} className={info.name === "Edge Hoge" ? "h-10 w-auto" : "max-h-full max-w-full object-contain"} /></span>
+                <span className={`mb-5 grid h-16 place-items-center rounded-xl bg-white ring-1 ring-line-soft ${info.name === "Edge Hoge" ? "w-fit overflow-hidden" : "w-48 p-3"}`}><img src={info.logo} alt={info.name} className={info.name === "Edge Hoge" ? "h-16 w-auto max-w-none" : "max-h-full max-w-full object-contain"} /></span>
                 <p className="eyebrow mb-2 text-accent">{info.origin}</p>
                 <h1 className="text-[clamp(30px,4vw,52px)] font-bold leading-[1.05] tracking-[-0.035em]">{info.name} products</h1>
                 <p className="mt-3 text-[16px] leading-relaxed text-muted">{info.text}</p>
@@ -565,7 +565,7 @@ export function BrandsPage() {
               <li key={b.id} style={brandVars({ brand: b.id }) as CSSProperties}>
                 <a href={`/brands/${b.id}/`} className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white p-6 ring-1 ring-line-soft transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(21,23,26,.35)] sm:p-8">
                   <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-accent" />
-                  <span className="grid h-14 w-44 place-items-center rounded-lg bg-white p-2 ring-1 ring-line-soft"><img src={info.logo} alt={info.name} className="max-h-full max-w-full object-contain" /></span>
+                  <span className={`block h-14 overflow-hidden rounded-lg bg-white ring-1 ring-line-soft ${info.name === "Edge Hoge" ? "w-fit" : "w-44 p-2"}`}><img src={info.logo} alt={info.name} className={info.name === "Edge Hoge" ? "h-full w-auto" : "h-full w-full object-contain"} /></span>
                   <p className="eyebrow mt-6 text-accent">{info.origin}</p>
                   <h2 className="mt-1 text-[28px] font-bold tracking-[-0.02em]">{info.name}</h2>
                   <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{info.text}</p>

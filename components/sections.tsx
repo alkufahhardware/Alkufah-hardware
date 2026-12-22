@@ -175,7 +175,7 @@ export function BrandEdit() {
               <span>{b.live ? b.tag : "Coming soon"}</span>
             </span>
             <div className="relative">
-              {logo && <span className="mb-5 grid h-14 w-40 place-items-center rounded-lg bg-white p-2 ring-1 ring-line-soft"><img src={logo.logo} alt="" className="max-h-full max-w-full object-contain" /></span>}
+              {logo && <span className={`mb-5 block h-14 overflow-hidden rounded-lg bg-white ring-1 ring-line-soft ${logo.id === "edgehoge" ? "w-fit" : "w-40 p-2"}`}><img src={logo.logo} alt="" className={logo.id === "edgehoge" ? "h-full w-auto" : "h-full w-full object-contain"} /></span>}
               <h3 className="text-[clamp(34px,4.4vw,56px)] font-bold leading-none tracking-[-0.04em]">{b.name}</h3>
               <p className="mt-3 max-w-[360px] text-[15.5px] leading-relaxed text-ink-2">{b.note}</p>
               {b.live ? (

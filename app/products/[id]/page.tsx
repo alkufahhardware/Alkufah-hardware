@@ -56,9 +56,9 @@ export default async function ProductPage({ params }: Params) {
         </div>
 
         <section className="pb-16 pt-6">
-          <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
             <SizeProvider>
-            <Gallery src={p.img} extra={p.imgs} name={`${bn} ${p.code} ${p.name}`} groups={p.sizeGroups} />
+            <Gallery src={p.img} extra={p.imgs} name={`${bn} ${p.code} ${p.name}`} groups={p.sizeGroups} fluteImgs={p.fluteImgs} />
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-3">
                   <a href={`/brands/${bid}/`} className="eyebrow self-start text-accent hover:underline">{bn}</a>
@@ -101,7 +101,7 @@ export default async function ProductPage({ params }: Params) {
         </section>
 
         <section className="border-y border-line bg-white py-14">
-          <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
             <div className="flex min-w-0 flex-col gap-12">
               {p.about && p.about.length > 0 && (
                 <div>

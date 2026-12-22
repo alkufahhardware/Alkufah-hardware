@@ -17,9 +17,9 @@ export function SizeProvider({ children }: { children: ReactNode }) {
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export function Gallery({ src, extra = [], name, groups }: { src?: string; extra?: string[]; name: string; groups?: SizeGroup[] }) {
-  const all = Array.from(new Set([src, ...extra, ...(groups ?? []).map((g) => g.img)].filter(Boolean))) as string[];
-  const { group } = useContext(SizeContext);
+export function Gallery({ src, extra = [], name, groups, fluteImgs }: { src?: string; extra?: string[]; name: string; groups?: SizeGroup[]; fluteImgs?: Record<string, string> }) {
+  const all = Array.from(new Set([src, ...extra, ...(groups ?? []).map((g) => g.img), ...Object.values(fluteImgs ?? {})].filter(Boolean))) as string[];
+  const { group, flute } = useContext(SizeContext);
   const [i, setI] = useState(0);
   const [z, setZ] = useState(1);
   const [off, setOff] = useState({ x: 0, y: 0 });
@@ -42,11 +42,18 @@ export function Gallery({ src, extra = [], name, groups }: { src?: string; extra
   };
   const show = (k: number) => { setI((k + n) % n); setZ(1); setOff({ x: 0, y: 0 }); };
   useEffect(() => {
-    const im = group >= 0 ? groups?.[group]?.img : undefined;
+    const g = group >= 0 ? groups?.[group] : undefined;
+    const im = g?.img ?? (g?.flutes?.[0] ? fluteImgs?.[g.flutes[0]] : undefined);
     const k = im ? all.indexOf(im) : -1;
     if (k >= 0) { setI(k); setZ(1); setOff({ x: 0, y: 0 }); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [group]);
+  useEffect(() => {
+    const im = flute ? fluteImgs?.[flute] : undefined;
+    const k = im ? all.indexOf(im) : -1;
+    if (k >= 0) { setI(k); setZ(1); setOff({ x: 0, y: 0 }); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [flute]);
 
   const dist = () => { const v = [...ptrs.current.values()]; return v.length > 1 ? Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y) : 0; };
   const down = (e: React.PointerEvent) => {
@@ -105,12 +112,14 @@ export function Gallery({ src, extra = [], name, groups }: { src?: string; extra
   );
 }
 
-export function SizeChooser({ sizes, flutes }: { sizes: string[]; flutes?: string[] }) {
-  const { size, setSize, needSize, setNeedSize } = useContext(SizeContext);
-  if (!sizes.length) return null;
+export function SizeChooser({ sizes: allSizes, flutes, fword, byFlute }: { sizes: string[]; flutes?: string[]; fword?: string; byFlute?: Record<string, string[]> }) {
+  const { size, setSize, needSize, setNeedSize, flute } = useContext(SizeContext);
+  const sizes = (flute && byFlute?.[flute]) || allSizes;
+  useEffect(() => { if (size && !sizes.includes(size)) setSize(""); }, [sizes, size, setSize]);
+  if (!allSizes.length) return null;
   return (
     <div className="flex flex-col gap-4">
-    {flutes && <FluteChooser flutes={flutes} step="1" />}
+    {flutes && <FluteChooser flutes={flutes} step="1" word={fword} />}
     <div id="size-chooser" className="flex flex-col gap-2" role="group" aria-label="Select size">
       <span className="text-sm font-semibold">{flutes ? "2. " : ""}Select size</span>
       <div className="flex flex-wrap gap-2">
@@ -124,38 +133,46 @@ export function SizeChooser({ sizes, flutes }: { sizes: string[]; flutes?: strin
   );
 }
 
-function FluteChooser({ flutes, step }: { flutes: string[]; step?: string }) {
+function FluteChooser({ flutes, step, word = "flutes" }: { flutes: string[]; step?: string; word?: string }) {
   const { flute, setFlute, needSize, setNeedSize } = useContext(SizeContext);
   return (
-    <div id="flute-chooser" className="flex flex-col gap-2" role="group" aria-label="Select flutes">
-      <span className="text-sm font-semibold">{step ? `${step}. ` : ""}Select flutes</span>
+    <div id="flute-chooser" className="flex flex-col gap-2" role="group" aria-label={`Select ${word}`}>
+      <span className="text-sm font-semibold">{step ? `${step}. ` : ""}Select {word}</span>
       <div className="flex flex-wrap gap-2">
         {flutes.map((f) => (
           <button key={f} type="button" aria-pressed={flute === f} onClick={() => { setFlute(f); setNeedSize(false); }} className={`rounded-lg border px-3 py-1.5 text-sm transition ${flute === f ? "border-ink bg-ink font-semibold text-white" : "border-line bg-white text-ink hover:border-ink"}`}>{f}</button>
         ))}
       </div>
-      {needSize && !flute && <span className="text-sm font-medium text-accent">Please select the flutes.</span>}
+      {needSize && !flute && <span className="text-sm font-medium text-accent">Please select the {word}.</span>}
     </div>
   );
 }
 
-export function ThreadSizeChooser({ groups, word = "thread type", flutes }: { groups: SizeGroup[]; word?: string; flutes?: string[] }) {
-  const { size, setSize, needSize, setNeedSize, group, setGroup, flute } = useContext(SizeContext);
-  const g = group >= 0 ? groups[group] : null;
+export function ThreadSizeChooser({ groups, word = "thread type", flutes, fword, ffirst, byFlute }: { groups: SizeGroup[]; word?: string; flutes?: string[]; fword?: string; ffirst?: boolean; byFlute?: Record<string, string[]> }) {
+  const { size, setSize, needSize, setNeedSize, group, setGroup, flute, setFlute } = useContext(SizeContext);
+  const g0 = group >= 0 ? groups[group] : null;
+  const fs = g0 && flute ? (byFlute?.[`${flute}|${g0.short}`] ?? byFlute?.[flute]) : undefined;
+  const g = g0 && fs ? { ...g0, sizes: fs } : g0;
+  const noF = !!g0?.noFlutes;
+  const hid = (x: SizeGroup) => !!x.onlyFlutes && !(flute && x.onlyFlutes.includes(flute));
+  const gf = g0?.flutes ?? flutes;
+  useEffect(() => { if (g0 && hid(g0)) { setGroup(-1); setSize(""); } }, [flute]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (size && g && !g.sizes.some((x) => `${x} · ${g.short}` === size)) setSize(""); }, [g, size, setSize]);
   return (
     <div id="size-chooser" className="flex flex-col gap-4" role="group" aria-label={`Select ${word} and size`}>
+      {flutes && ffirst && <FluteChooser flutes={flutes} step="1" word={fword} />}
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-semibold">1. Select {word}</span>
+        <span className="text-sm font-semibold">{flutes && ffirst ? "2" : "1"}. Select {word}</span>
         <div className="flex flex-wrap gap-2">
-          {groups.map((x, k) => (
-            <button key={x.label} type="button" aria-pressed={group === k} onClick={() => { setGroup(k); setSize(""); setNeedSize(false); }} className={`rounded-lg border px-3 py-1.5 text-left text-sm transition ${group === k ? "border-accent bg-accent font-semibold text-white" : "border-line bg-white text-ink hover:border-accent hover:text-accent"}`}>{x.label}</button>
+          {groups.map((x, k) => hid(x) ? null : (
+            <button key={x.label} type="button" aria-pressed={group === k} onClick={() => { setGroup(k); setSize(""); if (!ffirst) setFlute(""); setNeedSize(false); }} className={`rounded-lg border px-3 py-1.5 text-left text-sm transition ${group === k ? "border-accent bg-accent font-semibold text-white" : "border-line bg-white text-ink hover:border-accent hover:text-accent"}`}>{x.label}</button>
           ))}
         </div>
       </div>
-      {flutes && <FluteChooser flutes={flutes} step="2" />}
+      {flutes && !ffirst && !noF && <FluteChooser flutes={gf!} step="2" word={fword} />}
       <div className="flex flex-col gap-2" aria-live="polite">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="text-sm font-semibold">{flutes ? "3" : "2"}. Select size{g ? `, ${g.label}` : ""}</span>
+          <span className="text-sm font-semibold">{flutes && !noF ? "3" : "2"}. Select size{g ? `, ${g.label}` : ""}</span>
           {g && <span className="shrink-0 text-[13px] text-muted">{g.sizes.length} sizes</span>}
         </div>
         {g ? (
@@ -170,7 +187,7 @@ export function ThreadSizeChooser({ groups, word = "thread type", flutes }: { gr
           </>
         ) : <p className="rounded-xl bg-chip px-3.5 py-3 text-sm text-muted">Pick a {word} above to see its sizes.</p>}
       </div>
-      {size && <p className="text-sm text-ink-2">Selected: <strong className="font-semibold text-ink">{size}{flute ? ` · ${flute}` : ""}</strong></p>}
+      {size && <p className="text-sm text-ink-2">Selected: <strong className="font-semibold text-ink">{size}{flute && !noF ? ` · ${flute}` : ""}</strong></p>}
       {needSize && <span className="text-sm font-medium text-accent">Please select a {word} and a size first.</span>}
     </div>
   );
@@ -179,12 +196,14 @@ export function ThreadSizeChooser({ groups, word = "thread type", flutes }: { gr
 export function QuoteBox({ p }: { p: Product }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const { size: size0, flute, setNeedSize } = useContext(SizeContext);
+  const { size: size0, flute: flute0, group: grp, setNeedSize } = useContext(SizeContext);
+  const nf = !!(p.sizeGroups && grp >= 0 && p.sizeGroups[grp]?.noFlutes);
+  const flute = nf ? "" : flute0;
   const { add, setPanel } = useStore();
   const size = [size0, flute].filter(Boolean).join(" · ");
   const groups = p.sizeGroups;
   const sizes = groups ? groups.flatMap((g) => g.sizes.map((x) => `${x} · ${g.short}`)) : p.sizes ?? [];
-  const missing = (sizes.length > 0 && !size0) || (!!p.flutes && !flute);
+  const missing = (sizes.length > 0 && !size0) || (!!p.flutes && !nf && !flute);
   const title = `${brandName(p)} ${p.code} ${p.name}`.replace(/\s+/g, " ") + (size ? ` (${size})` : "");
   const msg = `Hello Al Kufah Hardware, I am interested in ${title}. Please share price and availability.\nhttps://alkufahhardware.com/products/${p.id}/`;
   const setSafe = (n: number) => setQty(Math.max(1, Math.min(9999, Math.round(n) || 1)));
@@ -196,7 +215,7 @@ export function QuoteBox({ p }: { p: Product }) {
         <span className="text-[22px] font-bold">Price on request</span>
         <span className="text-sm text-ink-2">Add to your quote list and we confirm price, stock and delivery the same working day.</span>
       </div>
-      {groups ? <ThreadSizeChooser groups={groups} word={p.groupWord} flutes={p.flutes} /> : <SizeChooser sizes={sizes} flutes={p.flutes} />}
+      {groups ? <ThreadSizeChooser groups={groups} word={p.groupWord} flutes={p.flutes} fword={p.flutesWord} ffirst={p.flutesFirst} byFlute={p.sizesByFlute} /> : <SizeChooser sizes={sizes} flutes={p.flutes} fword={p.flutesWord} byFlute={p.sizesByFlute} />}
       <div className="flex flex-col gap-2.5">
         <button type="button" onClick={() => { if (missing) return need(); add(p.id, size, qty); setAdded(true); }} className="pill pill-lg fx justify-between bg-accent text-white hover:brightness-110">
           <span className="flex items-center gap-2.5"><Icon name={added ? "check" : "cart"} size={18} />{added ? "Added to quote" : "Add to quote"}</span>

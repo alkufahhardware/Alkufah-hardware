@@ -19,8 +19,13 @@ function Inner({ id, close, add, openCart }: { id: string; close: () => void; ad
   useEffect(() => { btn.current?.focus(); }, []);
   const cat = categories.find((c) => c.id === p.cat)!;
   const related = products.filter((x) => x.cat === p.cat && x.id !== p.id && brandName(x) === brandName(p)).slice(0, 3);
-  const opts = p.sizeGroups ? p.sizeGroups.flatMap((g) => g.sizes.map((x) => `${x} · ${g.short}`)) : p.sizes ?? [];
-  const needSize = opts.length > 0;
+  const allOpts = p.sizeGroups ? p.sizeGroups.filter((g) => !g.onlyFlutes || g.onlyFlutes.includes(flute)).flatMap((g) => g.sizes.map((x) => `${x} · ${g.short}`)) : p.sizes ?? [];
+  const bf = p.sizesByFlute;
+  const opts = flute && bf ? (p.sizeGroups ? p.sizeGroups.filter((g) => !g.onlyFlutes || g.onlyFlutes.includes(flute)).flatMap((g) => (bf[`${flute}|${g.short}`] ?? bf[flute] ?? g.sizes).map((x) => `${x} · ${g.short}`)) : bf[flute] ?? allOpts) : allOpts;
+  const needSize = allOpts.length > 0;
+  const sg = p.sizeGroups?.find((g) => size.endsWith(` · ${g.short}`));
+  const nf = !!sg?.noFlutes;
+  const fopts = sg?.flutes ?? p.flutes;
   const { open } = useStore();
   return (
     <div className="fixed inset-0 z-50 overflow-auto bg-ink/70 sm:p-6" role="dialog" aria-modal="true" aria-label={p.name}>
@@ -65,23 +70,23 @@ function Inner({ id, close, add, openCart }: { id: string; close: () => void; ad
                 </select>
               </label>
             )}
-            {p.flutes && (
+            {p.flutes && !nf && (
               <label className="block">
-                <span className="text-[13.5px] font-semibold">Flutes</span>
-                <select value={flute} onChange={(e) => setFlute(e.target.value)} className="mt-1 h-12 w-full bg-chip px-3">
-                  <option value="">Choose flutes</option>
-                  {p.flutes.map((f) => <option key={f} value={f}>{f}</option>)}
+                <span className="text-[13.5px] font-semibold">{p.flutesWord ? p.flutesWord[0].toUpperCase() + p.flutesWord.slice(1) : "Flutes"}</span>
+                <select value={flute} onChange={(e) => { setFlute(e.target.value); setSize(""); }} className="mt-1 h-12 w-full bg-chip px-3">
+                  <option value="">Choose {p.flutesWord ?? "flutes"}</option>
+                  {(fopts ?? []).map((f) => <option key={f} value={f}>{f}</option>)}
                 </select>
               </label>
             )}
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => { add(p.id, [size, flute].filter(Boolean).join(" · "), qty); setDone(true); }}
-                disabled={(needSize && !size) || (!!p.flutes && !flute)}
+                onClick={() => { add(p.id, [size, nf ? "" : flute].filter(Boolean).join(" · "), qty); setDone(true); }}
+                disabled={(needSize && !size) || (!!p.flutes && !nf && !flute)}
                 className="h-12 flex-1 rounded-lg bg-accent px-6 font-semibold text-white hover:brightness-110 disabled:bg-chip disabled:text-muted"
               >
-                {(needSize && !size) || (p.flutes && !flute) ? "Choose options to add" : "Add to quote"}
+                {(needSize && !size) || (p.flutes && !nf && !flute) ? "Choose options to add" : "Add to quote"}
               </button>
             </div>
             {done && (
