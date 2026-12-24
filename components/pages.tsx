@@ -33,6 +33,11 @@ function Check({ label, count, checked, onChange }: { label: string; count: numb
   );
 }
 
+const EH_GROUPS: { name: string; ids: string[] }[] = [
+  { name: "Threading", ids: ["threading-tools"] },
+  { name: "CNC and Lathe tools", ids: ["end-mills", "tool-bits", "reamers", "drilling-tools", "lathe-chucks"] },
+];
+
 export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState<BrandId[]>(brand ? [brand] : []);
@@ -98,8 +103,10 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
       )}
       <div>
         <h2 className="mb-2 text-[17px] font-semibold">Category</h2>
-        {shownCats.map((c) => <Check key={c.id} label={c.name} count={catCount(c.id)} checked={cats.includes(c.id)} onChange={() => toggle(c.id, cats, setCats)} />)}
-        {usedCats.length > 8 && (
+        {brand === "edgehoge"
+          ? EH_GROUPS.map((g) => <Check key={g.name} label={g.name} count={g.ids.reduce((n, id) => n + catCount(id), 0)} checked={g.ids.every((id) => cats.includes(id))} onChange={() => setCats(g.ids.every((id) => cats.includes(id)) ? cats.filter((x) => !g.ids.includes(x)) : Array.from(new Set([...cats, ...g.ids])))} />)
+          : shownCats.map((c) => <Check key={c.id} label={c.name} count={catCount(c.id)} checked={cats.includes(c.id)} onChange={() => toggle(c.id, cats, setCats)} />)}
+        {brand !== "edgehoge" && usedCats.length > 8 && (
           <button type="button" onClick={() => setShowAllCats((v) => !v)} className="mt-2 text-left text-[14.5px] font-semibold text-accent hover:underline">{showAllCats ? "Show less" : "Show all"}</button>
         )}
       </div>
@@ -124,7 +131,11 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
               </div>
             </div>
             <ul className="mt-7 flex flex-wrap gap-2">
-              {brandCats.length > 1 && brandCats.map((c) => (
+              {brand === "edgehoge" && EH_GROUPS.map((g) => {
+                const on = g.ids.every((id) => cats.includes(id));
+                return <li key={g.name}><button type="button" onClick={() => setCats(on ? [] : g.ids)} className={`h-9 rounded-full px-3.5 text-[14px] font-semibold transition ${on ? "bg-accent text-white" : "bg-accent-soft text-accent hover:brightness-95"}`}>{g.name}</button></li>;
+              })}
+              {brand !== "edgehoge" && brandCats.length > 1 && brandCats.map((c) => (
                 <li key={c.id}><button type="button" onClick={() => setCats(cats.includes(c.id) ? cats.filter((x) => x !== c.id) : [c.id])} className={`h-9 rounded-full px-3.5 text-[14px] font-semibold transition ${cats.includes(c.id) ? "bg-accent text-white" : "bg-accent-soft text-accent hover:brightness-95"}`}>{c.name}</button></li>
               ))}
               {brand === "volkel" && [["volkel-hand-taps", "Hand taps"], ["volkel-machine-taps", "Machine taps"], ["volkel-dies", "Dies"], ["volkel-tap-handles", "Tap handles"], ["volkel-die-handles", "Die handles"], ["volkel-tap-die-sets", "Tap & die sets"]].map(([id, label]) => (
