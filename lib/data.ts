@@ -1909,7 +1909,8 @@ const edgehogeProducts: Product[] = [
   {
     "id": "edgehoge-cnc-carbide-end-mills",
   "sizesByFlute": {"Single flute / freezing bits|Flat": ["2 mm", "2.5 mm", "3 mm", "3.5 mm", "4 mm", "5 mm", "6 mm", "7 mm", "8 mm", "9 mm", "10 mm", "11 mm", "12 mm", "14 mm", "15 mm"], "Single flute / freezing bits|Ball nose": ["2 mm (R1)", "2.5 mm (R1.25)", "3 mm (R1.5)", "4 mm (R2)", "5 mm (R2.5)", "6 mm (R3)", "8 mm (R4)", "10 mm (R5)", "12 mm (R6)", "14 mm (R7)", "15 mm (R7.5)"]},
-  "flutes": ["Single flute / freezing bits", "2 flute", "3 flute", "4 flute", "5 flute", "6 flute"],
+  "flutes": ["Single flute / freezing bits", "2 flute", "3 flute", "4 flute", "6 flute"],
+  "fluteImgs": {"Single flute / freezing bits": "/products/edgehoge-single-flute-end-mill.jpg"},
     "groupWord": "end mill type",
     "code": "",
     "brand": "edgehoge",
@@ -1918,14 +1919,14 @@ const edgehogeProducts: Product[] = [
     "short": "Solid carbide end mills for CNC milling: flat, ball nose, corner radius, roughing, tapered and engraving.",
     "about": [
       "Edge Hoge CNC solid carbide end mills are made for precision milling, profiling, slotting, pocketing, contouring and surface finishing on CNC milling machines and machining centres. Tungsten carbide gives hardness, rigidity, wear resistance and stable dimensions.",
-      "The range covers flat, ball nose, corner radius, roughing, tapered and engraving end mills, in single, 2, 3, 4, 5 and 6 flutes, with TiN and AlTiN coatings."
+      "The range covers flat, ball nose, corner radius, roughing, tapered and engraving end mills, in single, 2, 3, 4 and 6 flutes, with TiN and AlTiN coatings."
     ],
     "features": [
       "Flat end mills: Slots, pockets, shoulders and profiles",
       "Ball nose end mills: 3D contours, moulds and curved surfaces",
       "Corner radius end mills: Stronger cutting edge, R0.2 to R2.0",
       "Tapered and engraving: Angled walls, moulds, V-grooves and fine detail",
-      "Single, 2, 3, 4, 5 and 6 flutes: Chosen by material and chip clearance",
+      "Single, 2, 3, 4 and 6 flutes: Chosen by material and chip clearance",
       "Coatings: TiN and AlTiN for wear and heat resistance"
     ],
     "specs": [
@@ -1939,7 +1940,7 @@ const edgehogeProducts: Product[] = [
       ],
       [
         "Flutes",
-        "Single (freezing bits), 2, 3, 4, 5 and 6 flute"
+        "Single (freezing bits), 2, 3, 4 and 6 flute"
       ],
       [
         "Coatings",
@@ -4330,7 +4331,7 @@ const edgehogeProducts: Product[] = [
   "brand": "edgehoge",
   "name": "Lathe chucks, jaws and keys",
   "cat": "lathe-chucks",
-  "short": "3-jaw and 4-jaw lathe chucks from 80 mm to 500 mm, hard, soft and reversible jaws, and T-handle chuck keys.",
+  "short": "3-jaw and 4-jaw lathe chucks from 80 mm to 500 mm, CNC power chucks, hard, soft and reversible jaws, and T-handle chuck keys.",
   "about": [
     "Edge Hoge lathe chucks mount on the lathe spindle and hold and rotate the workpiece for turning, facing, boring, drilling and threading.",
     "Chuck diameters, mounting types and jaw designs vary to suit different lathes. Tell us your spindle mounting and we will confirm the match.",
@@ -4348,12 +4349,17 @@ const edgehogeProducts: Product[] = [
     "Soft jaws: Bored to the workpiece, with less marking on suitable parts",
     "Reversible jaws: Internal and external gripping on compatible chucks",
     "Standard T-handle: Comfortable grip for manual operation",
-    "Square drive 6 mm to 16 mm: Match it to the chuck socket"
+    "Square drive 6 mm to 16 mm: Match it to the chuck socket",
+    "CNC power chucks: Hydraulic or pneumatic jaw operation, 3-jaw or 4-jaw, hollow or solid, for CNC turning centres"
   ],
   "specs": [
     [
       "Chuck types",
       "3-jaw self-centering, 4-jaw independent"
+    ],
+    [
+      "CNC chucks",
+      "Hydraulic, pneumatic, hollow, solid"
     ],
     [
       "Chuck diameters",
@@ -4400,6 +4406,10 @@ const edgehogeProducts: Product[] = [
     [
       "Spares",
       "Replacing a lost chuck key."
+    ],
+    [
+      "CNC turning centres",
+      "High-volume and automated machining."
     ]
   ],
   "tags": [
@@ -4412,10 +4422,15 @@ const edgehogeProducts: Product[] = [
     "chuck key",
     "lathe",
     "edge hoge",
-    "edgehoge"
+    "edgehoge",
+    "cnc chuck",
+    "power chuck",
+    "hydraulic chuck",
+    "pneumatic chuck"
   ],
   "img": "/products/edgehoge-lathe-chucks.jpg",
   "imgs": [
+    "/products/edgehoge-cnc-chucks.jpg",
     "/products/edgehoge-lathe-chucks-2.jpg",
     "/products/edgehoge-lathe-chucks-3.jpg",
     "/products/edgehoge-lathe-chucks-4.jpg",
@@ -4429,7 +4444,13 @@ const edgehogeProducts: Product[] = [
     "Hard jaws",
     "Soft jaws",
     "Reversible jaws",
-    "T-handle chuck key"
+    "T-handle chuck key",
+    "Hydraulic power chuck",
+    "Pneumatic power chuck",
+    "3-jaw power chuck",
+    "4-jaw power chuck",
+    "Hollow power chuck",
+    "Solid power chuck"
   ],
   "flutesWord": "style",
   "fluteImgs": {
@@ -4438,7 +4459,13 @@ const edgehogeProducts: Product[] = [
     "Hard jaws": "/products/edgehoge-lathe-chuck-jaws.jpg",
     "Soft jaws": "/products/edgehoge-lathe-chuck-jaws.jpg",
     "Reversible jaws": "/products/edgehoge-lathe-chuck-jaws.jpg",
-    "T-handle chuck key": "/products/edgehoge-lathe-chuck-keys.jpg"
+    "T-handle chuck key": "/products/edgehoge-lathe-chuck-keys.jpg",
+    "Hydraulic power chuck": "/products/edgehoge-cnc-chucks.jpg",
+    "Pneumatic power chuck": "/products/edgehoge-cnc-chucks.jpg",
+    "3-jaw power chuck": "/products/edgehoge-cnc-chucks.jpg",
+    "4-jaw power chuck": "/products/edgehoge-cnc-chucks.jpg",
+    "Hollow power chuck": "/products/edgehoge-cnc-chucks.jpg",
+    "Solid power chuck": "/products/edgehoge-cnc-chucks.jpg"
   },
   "groupWord": "type",
   "sizeGroups": [
@@ -4462,6 +4489,22 @@ const edgehogeProducts: Product[] = [
       "flutes": [
         "3-jaw self-centering",
         "4-jaw independent"
+      ]
+    },
+    {
+      "label": "CNC chucks",
+      "short": "CNC",
+      "note": "Power chucks for CNC and production lathes. Tell us your lathe and spindle and we confirm the chuck.",
+      "sizes": [
+        "Size on request"
+      ],
+      "flutes": [
+        "Hydraulic power chuck",
+        "Pneumatic power chuck",
+        "3-jaw power chuck",
+        "4-jaw power chuck",
+        "Hollow power chuck",
+        "Solid power chuck"
       ]
     },
     {
@@ -4631,6 +4674,7 @@ export const heroSlides = [
   { image: "/banners/insize.webp", mobile: "/banners/insize-m.webp", brand: "insize", soon: false, label: "Authorized Insize dealer in UAE", title1: "Genuine Insize tools,", title2: "authorized UAE dealer", text: "Calipers, micrometers, indicators, gauges and more. Genuine Insize stock at our Sharjah shop, with same-day quotes.", name: "Insize products", pid: "1108" },
   { image: "/banners/mitutoyo.webp", mobile: "/banners/mitutoyo-m.webp", brand: "mitutoyo", soon: false, label: "Mitutoyo, made in Japan", title1: "Mitutoyo measuring", title2: "tools, now in Sharjah", text: "Digimatic calipers, micrometers, bore gauges, indicators and height gauges. Ask us for price and stock, with same-day quotes.", name: "Mitutoyo products", pid: "mitutoyo-500-196-30" },
   { image: "/banners/volkel.webp", mobile: "/banners/volkel-m.webp", brand: "volkel", soon: false, label: "Volkel, made in Germany", title1: "Volkel threading", title2: "tools, now in Sharjah", text: "Hand taps, machine taps, dies, tap and die handles and complete sets in metric, imperial and pipe threads. Ask us for price and stock, with same-day quotes.", name: "Volkel products", pid: "volkel-hand-taps" },
+  { image: "/banners/edgehoge.webp", mobile: "/banners/edgehoge-m.webp", brand: "edgehoge", soon: false, label: "Edge Hoge cutting tools", title1: "Edge Hoge cutting", title2: "tools, now in Sharjah", text: "End mills, drill bits, taps, dies, reamers and chucks for workshops and CNC machines. Ask us for price and stock, with same-day quotes.", name: "Edge Hoge products", pid: "edgehoge-cnc-carbide-end-mills" },
   { image: "", mobile: "", brand: "", soon: true, label: "Next brand", title1: "Next brand", title2: "coming soon", text: "We are adding more brands to this website. Ask us on WhatsApp for anything you need today.", name: "new brands", pid: "" }
 ];
 

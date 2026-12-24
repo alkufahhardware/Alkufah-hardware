@@ -43,7 +43,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       aria-roledescription="carousel"
       className="relative isolate w-full overflow-clip bg-white text-ink lg:h-[clamp(460px,42vw,700px)]"
-      style={s.brand === "mitutoyo" || s.brand === "volkel" ? (brandVars({ brand: s.brand }) as CSSProperties) : undefined}
+      style={s.brand === "mitutoyo" || s.brand === "volkel" || s.brand === "edgehoge" ? (brandVars({ brand: s.brand }) as CSSProperties) : undefined}
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocusCapture={() => setHold(true)}

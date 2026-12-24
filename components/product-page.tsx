@@ -49,9 +49,12 @@ export function Gallery({ src, extra = [], name, groups, fluteImgs }: { src?: st
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [group]);
   useEffect(() => {
-    const im = flute ? fluteImgs?.[flute] : undefined;
+    const g = group >= 0 ? groups?.[group] : undefined;
+    const gim = g?.img ?? (g?.flutes?.[0] ? fluteImgs?.[g.flutes[0]] : undefined);
+    const im = (flute ? fluteImgs?.[flute] : undefined) ?? (flute === "" || flute === undefined || fluteImgs?.[flute] === undefined ? g?.img : undefined);
     const k = im ? all.indexOf(im) : -1;
     if (k >= 0) { setI(k); setZ(1); setOff({ x: 0, y: 0 }); }
+    void gim;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flute]);
 
