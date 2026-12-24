@@ -53,6 +53,7 @@ export function ProductsPage({ brand }: { brand?: BrandId } = {}) {
     if (!brand && b.length) setSel(b);
     const g = sp.get("group");
     if (g === "threading") setCats(["threading-tools"]);
+    if (g === "cnc") setCats(["end-mills", "tool-bits", "reamers", "drilling-tools", "lathe-chucks"]);
     if (g === "measuring") setCats(categories.filter((x) => !["threading-tools","end-mills","tool-bits","reamers","drilling-tools","lathe-chucks"].includes(x.id)).map((x) => x.id));
     const c = (sp.get("c") ?? "").split(",").filter((x) => categories.some((k) => k.id === x));
     if (c.length) setCats(c);

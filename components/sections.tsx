@@ -71,10 +71,11 @@ export function Categories() {
     <section id="categories" aria-labelledby="cat-h" className="home-canvas pb-12 pt-4 sm:pb-20 sm:pt-6">
       <div className="wrap">
         <Head eyebrow="Shop by category" title="Categories" id="cat-h" />
-        <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5">
+        <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
           {[
-            { href: "/products/?group=measuring", title: "Measuring tools", sub: "Insize and Mitutoyo", ids: ["1108", "mitutoyo-103-137", "3203"], n: products.filter((p) => p.cat !== "threading-tools").length },
-            { href: "/products/?group=threading", title: "Threading tools", sub: "Volkel taps and dies", ids: ["volkel-hand-taps", "volkel-dies", "volkel-tap-die-sets"], n: products.filter((p) => p.cat === "threading-tools").length },
+            { href: "/products/?group=measuring", title: "Measuring tools", sub: "Insize and Mitutoyo", ids: ["1108", "mitutoyo-103-137", "3203"], n: products.filter((p) => (p.brand ?? "insize") !== "edgehoge" && p.cat !== "threading-tools").length },
+            { href: "/products/?group=threading", title: "Threading tools", sub: "Volkel and Edge Hoge taps and dies", ids: ["volkel-hand-taps", "volkel-dies", "volkel-tap-die-sets"], n: products.filter((p) => p.cat === "threading-tools").length },
+            { href: "/products/?group=cnc", title: "CNC and Lathe tools", sub: "Edge Hoge end mills, drills and chucks", ids: ["edgehoge-cnc-carbide-end-mills", "edgehoge-drill-bits", "edgehoge-lathe-chucks"], n: products.filter((p) => p.brand === "edgehoge" && p.cat !== "threading-tools").length },
           ].map((c) => (
             <li key={c.title} className="col-span-3 sm:col-span-2">
               <a href={c.href} className="group flex h-full min-h-[220px] flex-col justify-between gap-5 sm:min-h-[270px] rounded-2xl bg-white p-4 ring-1 ring-line-soft transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(21,23,26,.35)] sm:p-5">
@@ -88,7 +89,7 @@ export function Categories() {
               </a>
             </li>
           ))}
-          {Array.from({ length: 4 }, (_, i) => (
+          {Array.from({ length: 2 }, (_, i) => (
             <li key={i} className="grid aspect-square place-items-center rounded-2xl border border-dashed border-line bg-white/50 p-2 text-center text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted sm:text-[12.5px] sm:tracking-[0.14em]">Adding soon</li>
           ))}
           <li>
@@ -116,7 +117,7 @@ export function Featured() {
     <section id="products" aria-labelledby="feat-h" className="bg-white py-14 sm:py-20">
       <div className="wrap">
         <Head
-          eyebrow="Insize and Mitutoyo"
+          eyebrow="Insize, Mitutoyo, Volkel and Edge Hoge"
           title={all ? "All products" : "Featured tools"}
           id="feat-h"
           action={

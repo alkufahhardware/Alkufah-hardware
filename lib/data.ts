@@ -4684,7 +4684,7 @@ export const features = [
   { title: "Help choosing a tool", short: "Tell us what you measure and we suggest the model.", icon: "help" as const }
 ];
 
-export const featuredIds = ["1108", "mitutoyo-500-196-30", "volkel-hand-taps", "3203", "mitutoyo-103-137", "volkel-dies", "2103", "mitutoyo-511-723", "volkel-tap-die-sets"];
+export const featuredIds = ["1108", "mitutoyo-500-196-30", "volkel-hand-taps", "3203", "mitutoyo-103-137", "volkel-dies", "2103", "mitutoyo-511-723", "volkel-tap-die-sets", "edgehoge-cnc-carbide-end-mills", "edgehoge-hand-taps", "edgehoge-drill-bits"];
 
 export const brandEdit = [
   { brand: "insize", name: "Insize", tag: "Genuine range", note: "Precision measuring tools: calipers, micrometers, gauges and indicators.", ids: [["1108", "Digital calipers 150 to 300 mm"], ["3203", "Outside micrometers 0 to 800 mm"], ["2103", "Digital dial indicator"]] as [string, string][], live: true },
